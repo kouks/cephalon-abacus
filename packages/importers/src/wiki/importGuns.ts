@@ -15,6 +15,7 @@ import type { LuaTable } from './lua';
 import { luaModule } from './lua';
 import type { Mapped, Override } from './overrides';
 import { applyOverride, formAttacksOf, staleAttacks } from './overrides';
+import { ABILITY_COMBOS } from './abilityCombos';
 import { THROUGH_BODIES } from './throughBodies';
 import { WIDTHS } from './widths';
 import type { Note, Notes } from './read';
@@ -47,7 +48,7 @@ export type Imported = {
 };
 
 const patched = (mapped: Mapped, overrides: readonly Override[], notes: Notes) =>
-  [...overrides, ...THROUGH_BODIES, ...WIDTHS]
+  [...overrides, ...THROUGH_BODIES, ...WIDTHS, ...ABILITY_COMBOS]
     .filter(({ weapon }) => weapon === mapped['id'])
     .reduce<Mapped>((weapon, override) => {
       for (const id of staleAttacks(weapon, override)) notes.add('override', `no attack "${id}"`);

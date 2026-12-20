@@ -24,6 +24,11 @@ export const attackFlagSchema = z.enum([
   'bounce',
   /** A heavy attack the combo multiplier doesn't reach, though it spends it: Argo & Vel's (ABA-471). */
   'noCombo',
+  /**
+   * A cast of an ability with a combo counter: × the combo multiplier, which it doesn't spend, and its
+   * combo points are once a cast, however many it hits: Shattered Lash's 20 (ABA-539).
+   */
+  'abilityCombo',
   /** An attack an augment gives its weapon: Concentrated Arrow's (ABA-529), Wild Frenzy's. */
   'augment',
   /** No mod or ability changes how fast it fires: Wild Frenzy's burst (its page, ABA-535). */

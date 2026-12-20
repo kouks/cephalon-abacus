@@ -1,5 +1,5 @@
 import type { BuiltAttack } from '@/build/buildAttack';
-import { isHeavy } from '@/build/combo';
+import { isAbilityCombo, isHeavy } from '@/build/combo';
 import { stanceFactors } from '@/build/stanceHit';
 import type { ModdedStat } from '@/build/stats/moddedStat';
 import type { Factor } from '@/trace/hitTrace';
@@ -54,10 +54,12 @@ const critFactors = ({ chance, multiplier, raised, boosted, critOnly, expected }
 /**
  * A heavy attack deals × the combo multiplier it is at (the wiki's Melee page), but one marked
  * `noCombo` (ABA-471), and so does a stance's slam hit, which doesn't spend it (T-79: 300, 900 and
- * 1,703 at 1x, 3x and 6x).
+ * 1,703 at 1x, 3x and 6x) and an ability's cast with a combo counter (ABA-539).
  */
 const isMultiplied = ({ attack, stance }: BuiltAttack) =>
-  (isHeavy(attack) && attack.flags?.includes('noCombo') !== true) || stance?.kind === 'slam';
+  (isHeavy(attack) && attack.flags?.includes('noCombo') !== true) ||
+  isAbilityCombo(attack) ||
+  stance?.kind === 'slam';
 
 const comboFactors = (built: BuiltAttack) =>
   isMultiplied(built) && built.combo !== undefined ? [factor('combo', built.combo)] : [];

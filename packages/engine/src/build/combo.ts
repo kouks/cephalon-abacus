@@ -53,6 +53,10 @@ export const keptCount = (share: number, whole: boolean): number =>
 /** A heavy attack or heavy slam: × the combo multiplier, and it spends the combo (BIBLE §12). */
 export const isHeavy = ({ flags }: Attack): boolean => flags?.includes('heavy') === true;
 
+/** A cast of an ability with a combo counter: × the multiplier, which it keeps (Landslide, ABA-539). */
+export const isAbilityCombo = ({ flags }: Attack): boolean =>
+  flags?.includes('abilityCombo') === true;
+
 /** A heavy attack on a Tennokai opportunity, which keeps the combo (BIBLE §12). */
 export const isTennokai = ({ flags }: Attack): boolean => flags?.includes('tennokai') === true;
 
