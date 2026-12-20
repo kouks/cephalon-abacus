@@ -1484,6 +1484,32 @@
           }
         ]
       }
+    },
+    {
+      "module": "concealed-explosives",
+      "reason": "An 80% chance a thrown projectile explodes for 250 Blast, which no base damage or elemental mod raises but faction mods do, so faction counts once; it can't crit or inflict a status (its page). Its page reports a bug, that a projectile which hits an enemy directly doesn't explode; the library follows the mod's text [Pavel, 2026-12-17, ABA-528]. It fits the weapons its page lists: the Aegrit and the Cantare can hold it too, but it does nothing on them.",
+      "fields": {
+        "compat": {
+          "families": ["despair", "fusilai", "hikou", "kunai", "spira"]
+        },
+        "effects": [],
+        "spawns": [
+          {
+            "id": "concealed-explosives",
+            "pct": 1,
+            "damageType": "blast",
+            "flat": 250,
+            "chance": 0.8,
+            "filter": {
+              "attackTags": ["projectile"],
+              "exceptTags": ["linked"]
+            },
+            "procRule": "never",
+            "critRule": "never",
+            "factionRule": "once"
+          }
+        ]
+      }
     }
   ],
   "leftOut": [

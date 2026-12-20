@@ -65,6 +65,7 @@ describe('the seed modules that make extra hits (BIBLE §13)', () => {
         "Xata's Whisper r3 | primary secondary melee archgun | extra hit of 26% as void, procs statusChance, off Blast detonations too, × ability strength",
         "Resupply r3 | primary secondary | extra hit of 25% as chosen, procs always, doubled for sniper, cleared by a reload, not on batteries, × ability strength",
         "Gastroparesis (5 enemies eaten) r- | primary secondary | extra hit of 75% as gas, procs always, not of incarnon",
+        "Concealed Explosives r3 | secondary | extra hit of 250 flat as blast, procs never, on 80% of hits, of projectile, not of linked",
         "Thunderbolt r3 | primary | extra hit of 250 flat as blast, procs never, on 30% of hits, of projectile, not of linked",
       ]
     `);

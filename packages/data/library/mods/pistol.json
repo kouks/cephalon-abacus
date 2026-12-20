@@ -231,6 +231,39 @@
       ]
     },
     {
+      "id": "concealed-explosives",
+      "name": "Concealed Explosives",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/ThrowingExplosionChanceMod",
+      "source": "https://wiki.warframe.com/w/Concealed_Explosives",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "madurai",
+      "description": ["+80% Chance to Explode (Use with Caution)"],
+      "compat": {
+        "slots": ["secondary"],
+        "classes": ["thrown"],
+        "families": ["despair", "fusilai", "hikou", "kunai", "spira"]
+      },
+      "exclusiveGroup": "energizing-shot",
+      "effects": [],
+      "spawns": [
+        {
+          "id": "concealed-explosives",
+          "pct": 1,
+          "damageType": "blast",
+          "flat": 250,
+          "chance": 0.8,
+          "filter": { "attackTags": ["projectile"], "exceptTags": ["linked"] },
+          "procRule": "never",
+          "critRule": "never",
+          "factionRule": "once"
+        }
+      ]
+    },
+    {
       "id": "concussion-rounds",
       "name": "Concussion Rounds",
       "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponImpactDamageMod",
