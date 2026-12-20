@@ -1093,7 +1093,10 @@
       "module": "shotgun-chipflip",
       "reason": "Its text counts the pellets of a shot, which no rule reads. Hotfix 45.0.4 reworked it: 3 pellets of a shot on weak points give +150% critical chance for 5 s, and 3 elsewhere +150% critical damage for 5 s, each added to its mods and on every hit of the shotgun (its page, and DE's notes). Its ranks lower the pellets it takes from 8 to 3, not its bonuses: below max rank it still takes 3 here. It has no effect on an archgun, which can hold it.",
       "fields": {
-        "rank": { "max": 5, "perRank": [1, 1, 1, 1, 1, 1] },
+        "rank": {
+          "max": 5,
+          "perRank": [1, 1, 1, 1, 1, 1]
+        },
         "compat": {
           "slots": ["primary"],
           "classes": ["shotgun"]
@@ -1126,6 +1129,33 @@
                 "perTrigger": 1,
                 "decay": "all",
                 "duration": 5
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "primary-darkshot",
+      "reason": "Its text names two conditions at once. Its page: \"a Critical Chance buff while the player is Invisible and damaging Overguard\", +300% for 24 s, whose duration grows with its rank as its chance does, 4 s to 24 s: below max rank it lasts 24 s here. Its hits on Overguard earn it, and the player's invisibility is a switch. Its page doesn't say how the bonus joins the mods: it adds to them, as arcanes' do. It can't go on an archgun.",
+      "fields": {
+        "compat": {
+          "slots": ["primary"]
+        },
+        "effects": [
+          {
+            "bucket": "crit.chance",
+            "op": "STACKING_MULTIPLY",
+            "value": 3,
+            "condition": {
+              "trigger": "onOverguardHit",
+              "requires": ["whileInvisible"],
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "all",
+                "duration": 24
               }
             }
           }
@@ -1245,10 +1275,6 @@
     {
       "module": "melee-scourge",
       "reason": "Its 7 random statuses on 15% of melee hits while the combo is under 5x need a hook: no rule picks statuses at random (ABA-491)."
-    },
-    {
-      "module": "primary-darkshot",
-      "reason": "Its +300% critical chance needs the player invisible while damaging Overguard, which no switch says (ABA-491)."
     },
     {
       "module": "secondary-dauntless",

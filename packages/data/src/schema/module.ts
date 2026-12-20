@@ -1,9 +1,11 @@
 import { z } from 'zod';
 
-import { attackTriggerSchema, forcedProcSchema } from './attack';
+import { forcedProcSchema } from './attack';
+import { compatSchema } from './compat';
 import { convertSchema } from './convert';
 import { bucketNameSchema, effectSchema, spawnInstanceSchema } from './effect';
 import { enemyFlagSchema } from './enemy';
+import { moduleAttackSchema } from './moduleAttack';
 import { checkSharedStacks } from './sharedStacks';
 import {
   hookRefSchema,
@@ -16,7 +18,6 @@ import {
   slugSchema,
 } from './primitives';
 import { shardSchema } from './shard';
-import { compatTagSchema, slotSchema, weaponClassSchema } from './weaponClass';
 
 const rankSchema = object({
   max: nonNegativeInt,
@@ -30,24 +31,6 @@ const rankSchema = object({
 }).refine(({ max, perRank }) => perRank === 'linear' || perRank.length === max + 1, {
   path: ['perRank'],
   error: 'Expected one share for each rank from 0 to max',
-});
-
-const compatSchema = object({
-  slots: z.array(slotSchema).min(1).readonly(),
-  classes: list(weaponClassSchema).exactOptional(),
-  tags: list(compatTagSchema).exactOptional(),
-  /** The weapon families it fits, by a weapon's `family`: a riven fits its weapon and its variants. */
-  families: list(slugSchema).exactOptional(),
-  /** The weapons it fits, by id, where its page names fewer than a family: Gilded Truth's Burston Prime. */
-  weapons: list(slugSchema).exactOptional(),
-  /** The weapons of those it would fit that its page says it doesn't: Split Flights' Lenz. */
-  exceptWeapons: list(slugSchema).exactOptional(),
-  /** The triggers every attack its weapon fires must have: the Cannonades' semi-auto (their pages). */
-  triggers: list(attackTriggerSchema).exactOptional(),
-  /** The least base magazine its weapon must have, whatever mods make it: Synth Charge's 6. */
-  minMagazine: positive.exactOptional(),
-  /** The weapons that take it with a smaller one, as the game lets them: Synth Charge's Kulstar. */
-  anyMagazine: list(slugSchema).exactOptional(),
 });
 
 /** A mod's or a slot's polarity. A universal slot takes every mod at half its drain (Gotva Prime). */
@@ -104,6 +87,9 @@ export const moduleSchema = object({
   /** Buckets nothing may change while this is equipped. Acuity locks multishot. */
   locks: list(bucketNameSchema).exactOptional(),
   spawns: list(spawnInstanceSchema).exactOptional(),
+  attacks: list(moduleAttackSchema).exactOptional(),
+  /** How much stronger it makes auras: for everyone, and again for the player (Coaction Drift). */
+  auras: object({ strength: positive, effectiveness: positive }).exactOptional(),
   /**
    * Status stacks it puts on the enemy for each proc of a status the weapon inflicts (BIBLE §13):
    * Secondary Cryogenic's 3 Cold (freeze) for each Puncture (weakened). Scaled by rank. `reach`:

@@ -931,6 +931,78 @@
       "effects": [{ "bucket": "multishot", "op": "STACKING_MULTIPLY", "value": 2 }]
     },
     {
+      "id": "sentient-barrage",
+      "name": "Sentient Barrage",
+      "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveBattacorAugmentMod",
+      "source": "https://wiki.warframe.com/w/Sentient_Barrage",
+      "gameVersion": "45.0.5.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 2,
+      "polarity": "madurai",
+      "description": [
+        "Discharge from Alt-Fire now has infinite Body Punch Through but no longer explodes on contact. Each enemy hit will refill one charge, and reaching a full charge will increase the Critical Chance and Critical Damage of the next discharge by 300%."
+      ],
+      "compat": { "slots": ["primary"], "families": ["battacor"] },
+      "effects": [
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 3,
+          "condition": {
+            "trigger": "onThirdEnemyHit",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "decay": "spent" }
+          },
+          "filter": { "attackTags": ["augment"] }
+        },
+        {
+          "bucket": "crit.damage",
+          "op": "STACKING_MULTIPLY",
+          "value": 3,
+          "condition": {
+            "trigger": "onThirdEnemyHit",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "decay": "spent" }
+          },
+          "filter": { "attackTags": ["augment"] }
+        },
+        {
+          "bucket": "damage.multiplier.charges",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": {
+            "trigger": "onSecondEnemyHit",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "decay": "spent" }
+          },
+          "filter": { "attackTags": ["augment"] },
+          "perRank": [1, 1, 1, 1, 1, 1]
+        },
+        {
+          "bucket": "damage.multiplier.charges",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": {
+            "trigger": "onThirdEnemyHit",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "decay": "spent" }
+          },
+          "filter": { "attackTags": ["augment"] },
+          "perRank": [1, 1, 1, 1, 1, 1]
+        }
+      ],
+      "attacks": [
+        {
+          "from": "secondary-fire",
+          "throughBodies": "all",
+          "linkedAttacks": [],
+          "flags": ["augment"]
+        }
+      ]
+    },
+    {
       "id": "sentient-surge",
       "name": "Sentient Surge",
       "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Event/Nightwave/NightwaveOcucorAugmentMod",
@@ -1079,6 +1151,35 @@
           "op": "STACKING_MULTIPLY",
           "value": 1.75,
           "condition": { "trigger": "whileInvisible", "target": "self" }
+        }
+      ]
+    },
+    {
+      "id": "wild-frenzy",
+      "name": "Wild Frenzy",
+      "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Event/Arbitration/GrnAssaultRifleArbitrationMod",
+      "source": "https://wiki.warframe.com/w/Wild_Frenzy",
+      "gameVersion": "45.0.5.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "naramon",
+      "description": [
+        "Secondary Fire will shoot with +400% Fire Rate until the magazine is empty. Killing 2 or more enemies will refund 100% of the ammo."
+      ],
+      "compat": { "slots": ["primary"], "families": ["grakata"] },
+      "effects": [],
+      "attacks": [
+        {
+          "from": "normal",
+          "id": "wild-frenzy",
+          "name": "Wild Frenzy",
+          "trigger": "burst",
+          "fireRate": 80,
+          "burstCount": "magazine",
+          "burstDelay": 0.0125,
+          "flags": ["augment", "fixedFireRate", "noAiming"]
         }
       ]
     },

@@ -10,4 +10,9 @@ export const SHOT_TRIGGERS = [
   /** A shot's pellets hit weak points three times or more, or elsewhere as often: Shotgun Chipflip. */
   'onThreeWeakPointHits',
   'onThreeOtherHits',
+  /** A shot goes through to a second enemy, or a third, once each: Sentient Barrage's charges. */
+  'onSecondEnemyHit',
+  'onThirdEnemyHit',
+  /** A hit lands on Overguard: Primary Darkshot. */
+  'onOverguardHit',
 ] as const;

@@ -4,15 +4,18 @@ import type { Attack } from '@abacus/data/schema/attack';
 import { mergesMultishot } from '@/resolve/merged';
 
 import type { TimelineEvent } from './events';
-import { amountOf, isOwn } from './ownHits';
+import { amountOf, anyOf, isOwn } from './ownHits';
 import type { PelletHit } from './pellet';
+import type { HitOn } from './shotHits';
 
-/** How likely three or more of some things happen, each as likely as its chance, apart from the rest. */
-const threeOf = (chances: readonly number[]): number => {
+type Counts = readonly (readonly [Trigger, number])[];
+
+/** How likely `least` or more of some things happen, each as likely as its chance, apart from the rest. */
+const manyOf = (least: number, chances: readonly number[]): number => {
   const fewer = chances.reduce<readonly number[]>(
     (ways, chance) =>
       ways.map((way, count) => way * (1 - chance) + (ways[count - 1] ?? 0) * chance),
-    [1, 0, 0],
+    Array.from({ length: least }, (_, count) => (count === 0 ? 1 : 0)),
   );
   return Math.max(1 - fewer.reduce((sum, way) => sum + way, 0), 0);
 };
@@ -36,25 +39,43 @@ const shareOf = (hits: readonly PelletHit[], weight: number) => {
   if (mergesMultishot(first.built.attack)) return Math.min(amountOf(hits), weight);
   const pellets = Map.groupBy(hits, ({ pellet, built }) => `${String(pellet)} ${built.attack.id}`);
   const chances = [...pellets.values()].map((each) => Math.min(amountOf(each) / weight, 1));
-  return weight * threeOf(chances);
+  return weight * manyOf(3, chances);
+};
+
+/** Three or more of its pellets on weak points, and as many elsewhere (Shotgun Chipflip's page). */
+const pelletCounts = (hits: readonly HitOn[], fired: Attack, weight: number): Counts => {
+  const shot = hits.filter(isOf(fired));
+  const elsewhere = shot.filter((hit) => !onWeakPoint(hit));
+  return [
+    ['onThreeWeakPointHits', shareOf(shot.filter(onWeakPoint), weight)],
+    ['onThreeOtherHits', shareOf(elsewhere, weight)],
+  ];
+};
+
+/** A second and a third enemy its pellets hit themselves (Sentient Barrage's charges). */
+const enemyCounts = (hits: readonly HitOn[], { id }: Attack, weight: number): Counts => {
+  const direct = hits.filter(({ built }) => built.attack.id === id);
+  const enemies = [...Map.groupBy(direct, ({ enemy }) => enemy).values()];
+  const chances = enemies.map((on) => anyOf(on, weight) / weight);
+  return [
+    ['onSecondEnemyHit', weight * manyOf(2, chances)],
+    ['onThirdEnemyHit', weight * manyOf(3, chances)],
+  ];
 };
 
 /**
- * A shot with three or more pellets on weak points, and one with as many elsewhere, each once a shot,
- * which can be both (Shotgun Chipflip's page): of the attack fired, whose direct hits start it.
- * shortcut: a delayed explosion's hits count for none, as they are a shot of their own (ABA-412).
+ * What a shot meets by where its hits land: each on Overguard (Primary Darkshot), and, once a shot,
+ * by how many of its pellets land in one place, or enemies it hits: of the attack fired, whose direct
+ * hits start it.
+ * shortcut: a delayed explosion's pellets aren't counted, as they are a shot of their own (ABA-412).
  */
-export const shotCounts = (
-  event: TimelineEvent,
-  hits: readonly PelletHit[],
-): readonly (readonly [Trigger, number])[] => {
+export const shotCounts = (event: TimelineEvent, hits: readonly HitOn[]): Counts => {
   const own = hits.filter(isOwn);
+  const onOverguard = own.filter(({ hit }) => hit.trace.layer === 'overguard');
+  const overguard = ['onOverguardHit', amountOf(onOverguard)] as const;
   const [first] = own;
-  if (event.kind !== 'fire' || first === undefined) return [];
-  const shot = own.filter(isOf(first.built.attack));
-  const elsewhere = shot.filter((hit) => !onWeakPoint(hit));
-  return [
-    ['onThreeWeakPointHits', shareOf(shot.filter(onWeakPoint), event.weight)],
-    ['onThreeOtherHits', shareOf(elsewhere, event.weight)],
-  ];
+  if (event.kind !== 'fire' || first === undefined) return [overguard];
+  const { attack } = first.built;
+  const { weight } = event;
+  return [overguard, ...pelletCounts(own, attack, weight), ...enemyCounts(own, attack, weight)];
 };

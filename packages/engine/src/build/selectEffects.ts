@@ -57,6 +57,11 @@ const reaches = ({ scope: reach, bodyPart }: Bucket, { scope, bodyParts }: Selec
 const matches = <Value>(wanted: readonly Value[] | undefined, has: (value: Value) => boolean) =>
   wanted?.some(has) ?? true;
 
+/** An attack that can't be aimed takes nothing that needs aiming: Wild Frenzy's (its page). */
+const isOutOfAim = ({ condition }: CollectedEffect, { attackTags }: Selection) =>
+  attackTags.has('noAiming') &&
+  (condition?.trigger === 'whileAiming' || condition?.requires?.includes('whileAiming') === true);
+
 const passesFilter = ({ filter = {} }: CollectedEffect, selection: Selection) => {
   const parts = filter.bodyPart === undefined ? undefined : [filter.bodyPart];
   return (
@@ -77,5 +82,5 @@ export const selectEffects = (
     const bucket = findBucket(effect.bucket, reference);
     if (bucket === undefined || !reaches(bucket, selection)) return false;
     const isInScope = effect.scope?.includes(selection.scope) ?? true;
-    return isInScope && passesFilter(effect, selection);
+    return isInScope && passesFilter(effect, selection) && !isOutOfAim(effect, selection);
   });

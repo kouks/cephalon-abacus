@@ -14,6 +14,8 @@ const MET: Partial<Record<Trigger, string>> = {
   onWeakPointKill: 'A weak point kill',
   onThreeWeakPointHits: '3 pellets landed on weak points',
   onThreeOtherHits: '3 pellets landed off weak points',
+  onSecondEnemyHit: 'A shot went through 2 enemies',
+  onThirdEnemyHit: 'A shot went through 3 enemies',
   onCrit: 'A crit landed',
   onPlainHit: 'A hit landed that neither crit nor procced',
   onNormalMeleeHit: 'A normal melee attack landed',

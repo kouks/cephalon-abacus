@@ -4,6 +4,7 @@ import { must } from '#data/assert.ts';
 import { scenarioSchema } from '#data/schema/scenario.ts';
 import { scenario } from '#data/testing/fixtures.ts';
 import { evaluate } from '#engine/api.ts';
+import { makeLoadout } from '#engine/build/loadout.ts';
 import { buildMetrics } from '#engine/metrics/buildMetrics.ts';
 
 import { realLibrary as library } from './realAttack.ts';
@@ -62,5 +63,28 @@ describe('the auras that reach a weapon (ABA-239)', () => {
     expect(chanceOf('heavy', ['empowered-blades']) / chanceOf('heavy', [])).toBeCloseTo(1.6, 9);
     expect(chanceOf('heavy-slam', ['empowered-blades'])).toBe(chanceOf('heavy-slam', []));
     expect(chanceOf('normal', ['empowered-blades'])).toBe(chanceOf('normal', []));
+  });
+
+  it('Coaction Drift makes Steel Charge’s 60% 1.3225 times as much, as its page has it', () => {
+    expect(raised('skana', ['steel-charge', 'coaction-drift'])).toBeCloseTo(1 + 0.6 * 1.15 ** 2, 9);
+    expect(raised('skana', ['coaction-drift'])).toBe(1);
+  });
+
+  it('Coaction Drift gives what an aura takes off enemies its strength alone', () => {
+    const armorOf = (modules: readonly string[]) =>
+      must(must(evaluate(parse('braton', modules), library).trace[0], 'A hit').armor, 'Armor');
+    const stripped = armorOf(['corrosive-projection', 'coaction-drift']);
+    expect(stripped).toBe(Math.floor(armorOf([]) * (1 - 0.18 * 1.15)));
+  });
+
+  it('Coaction Drift leaves Melee Guidance’s cost as it is, as its table has it', () => {
+    const { effects } = makeLoadout(
+      parse('skana', ['melee-guidance', 'coaction-drift']),
+      library,
+    ).collected;
+    expect(effects.map(({ bucket, value }) => [bucket, value])).toContainEqual([
+      'combo.duration',
+      -6,
+    ]);
   });
 });
