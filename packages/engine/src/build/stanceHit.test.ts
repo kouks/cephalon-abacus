@@ -77,6 +77,9 @@ describe('a stance hit as the firing mode’s attack (BIBLE §12)', () => {
     expect(stanceAttackOf(knocks, { ...slam, attack: 'tremor' }, own).comboPoints).toBe(0);
     const wave = { ...slam, kind: 'ranged' as const, attack: 'wave' };
     expect(stanceAttackOf(knocks, wave, own).comboPoints).toBe(1);
+    // No bonus to base damage reaches a slam, named or not (T-103, the Korumm's page).
+    expect(stanceAttackOf(knocks, slam, own).flags).toContain('stanceSlam');
+    expect(stanceAttackOf(knocks, wave, own).flags ?? []).not.toContain('stanceSlam');
   });
 
   it('sets off nothing: the wave the firing mode sets off is the stance’s other hits', () => {

@@ -41,11 +41,16 @@ const pointsOf = (attack: Attack, base: Attack, hit: StanceHit) => {
   return base.comboPoints ?? (hit.kind === 'ranged' ? 1 : 0);
 };
 
+/** A slam's flags, with the one that keeps bonuses to base damage off it (T-103). */
+const slamFlags = ({ flags = [] }: Attack, { kind }: StanceHit): Pick<Attack, 'flags'> =>
+  kind === 'slam' ? { flags: [...flags, 'stanceSlam'] } : {};
+
 /**
  * A stance hit as an attack (BIBLE §12): the firing mode's, for a slam the weapon's slam attack at
  * the weapon's damage, "the area-of-effect component of the melee slam attack" (the wiki's
  * Module:Stances/data), which T-79 read at 300 Impact or less on Gram Prime at 1x, and for a ranged
- * hit the weapon's wave or a gunblade's shot (ABA-470). It lands as many times as the stance says,
+ * hit the weapon's wave or a gunblade's shot (ABA-470). No bonus to base damage reaches a slam: T-103
+ * read the same 300 with Primed Pressure Point, and the Korumm's and Azothane's pages say so of theirs. It lands as many times as the stance says,
  * with the attack's forced procs and its own, and sets off nothing: what the firing mode sets off,
  * Exalted Blade's wave, is the stance's other hits. One that `setsOff` does: Hate's spectral blade.
  */
@@ -54,6 +59,7 @@ export const stanceAttackOf = (attack: Attack, hit: SwungHit, weapon: Weapon): A
   return {
     ...base,
     ...(isWeaponSlam(hit) && base !== attack && { damage: halved(base.damage) }),
+    ...slamFlags(base, hit),
     multishot: base.multishot * hit.count,
     forcedProcs: [...(base.forcedProcs ?? []), ...(hit.forcedProcs ?? [])],
     comboPoints: pointsOf(attack, base, hit),
