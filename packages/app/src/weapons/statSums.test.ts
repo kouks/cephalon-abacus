@@ -1,5 +1,5 @@
 import { must } from '@abacus/data/assert';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 
 import { evaluateNow } from '@/engine/evaluateNow';
 import { FEATURED_LINKS } from '@/landing/featuredLinks';
@@ -10,6 +10,9 @@ import { library, weaponOf } from '@/testing/library';
 
 import { ownDamageOf } from './valence';
 import { attackRowsOf } from './weaponText';
+
+// It evaluates every featured build on the main thread: with coverage, CI takes over 5 s.
+vi.setConfig({ testTimeout: 20_000 });
 
 type Fight = Pick<Awaited<ReturnType<typeof featuredFightOf>>, 'scenario' | 'library'>;
 
