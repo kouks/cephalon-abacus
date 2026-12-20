@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "gameVersion": "45.0.3",
+  "gameVersion": "45.0.5.1",
   "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
   "items": [
     {
       "id": "comboChance",
       "name": "Additional Combo Count Chance",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Laci",
       "suffix": "Nus",
       "coefficients": { "melee": 0.00653 }
@@ -16,14 +16,14 @@
       "id": "comboGainChance",
       "name": "Chance to Gain Combo Count",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "coefficients": { "melee": -0.01165 }
     },
     {
       "id": "ammoMax",
       "name": "Ammo Maximum",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Ampi",
       "suffix": "Bin",
       "coefficients": { "rifle": 0.00555, "shotgun": 0.01, "pistol": 0.01, "archgun": 0.0111 }
@@ -32,7 +32,7 @@
       "id": "corpus",
       "name": "Damage to Corpus",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Manti",
       "suffix": "Tron",
       "coefficients": {
@@ -47,7 +47,7 @@
       "id": "grineer",
       "name": "Damage to Grineer",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Argi",
       "suffix": "Con",
       "coefficients": {
@@ -62,7 +62,7 @@
       "id": "infested",
       "name": "Damage to Infested",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Pura",
       "suffix": "Ada",
       "coefficients": {
@@ -77,7 +77,7 @@
       "id": "cold",
       "name": "Cold",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Geli",
       "suffix": "Do",
       "coefficients": {
@@ -92,7 +92,7 @@
       "id": "comboDuration",
       "name": "Combo Duration",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Tempi",
       "suffix": "Nem",
       "coefficients": { "melee": 0.09 }
@@ -101,7 +101,7 @@
       "id": "critChance",
       "name": "Critical Chance",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Crita",
       "suffix": "Cron",
       "coefficients": { "rifle": 0.016666, "shotgun": 0.01, "pistol": 0.016666, "archgun": 0.0111 }
@@ -110,7 +110,7 @@
       "id": "critChanceHeavy",
       "name": "Critical Chance (x2 for Heavy Attacks)",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Crita",
       "suffix": "Cron",
       "coefficients": { "melee": 0.02 }
@@ -119,7 +119,7 @@
       "id": "slideCritChance",
       "name": "Critical Chance on Slide Attack",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Pleci",
       "suffix": "Nent",
       "coefficients": { "melee": 0.013334 }
@@ -128,7 +128,7 @@
       "id": "critDamage",
       "name": "Critical Damage",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Acri",
       "suffix": "Tis",
       "coefficients": {
@@ -143,7 +143,7 @@
       "id": "damage",
       "name": "Damage",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Visi",
       "suffix": "Ata",
       "coefficients": {
@@ -158,7 +158,7 @@
       "id": "electricity",
       "name": "Electricity",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Vexi",
       "suffix": "Tio",
       "coefficients": {
@@ -173,7 +173,7 @@
       "id": "heat",
       "name": "Heat",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Igni",
       "suffix": "Pha",
       "coefficients": {
@@ -188,7 +188,7 @@
       "id": "finisherDamage",
       "name": "Finisher Damage",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Exi",
       "suffix": "Cta",
       "coefficients": { "melee": 0.0133 }
@@ -197,7 +197,7 @@
       "id": "fireRate",
       "name": "Fire Rate",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Croni",
       "suffix": "Dra",
       "coefficients": { "rifle": 0.00667, "shotgun": 0.01, "pistol": 0.0083, "archgun": 0.00667 }
@@ -206,7 +206,7 @@
       "id": "attackSpeed",
       "name": "Attack Speed",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Croni",
       "suffix": "Dra",
       "coefficients": { "melee": 0.0061 }
@@ -215,7 +215,7 @@
       "id": "projectileSpeed",
       "name": "Projectile Speed",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Conci",
       "suffix": "Nak",
       "coefficients": { "rifle": 0.01, "shotgun": 0.01, "pistol": 0.01 }
@@ -224,7 +224,7 @@
       "id": "initialCombo",
       "name": "Initial Combo",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Para",
       "suffix": "Um",
       "coefficients": { "melee": 0.27224 }
@@ -233,7 +233,7 @@
       "id": "impact",
       "name": "Impact",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Magna",
       "suffix": "Ton",
       "coefficients": {
@@ -248,7 +248,7 @@
       "id": "magazine",
       "name": "Magazine Capacity",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Arma",
       "suffix": "Tin",
       "coefficients": {
@@ -262,7 +262,7 @@
       "id": "heavyEfficiency",
       "name": "Heavy Attack Efficiency",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Forti",
       "suffix": "Us",
       "coefficients": { "melee": 0.00816 }
@@ -271,7 +271,7 @@
       "id": "multishot",
       "name": "Multishot",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Sati",
       "suffix": "Can",
       "coefficients": { "rifle": 0.01, "shotgun": 0.0133, "pistol": 0.0133, "archgun": 0.0067 }
@@ -280,7 +280,7 @@
       "id": "toxin",
       "name": "Toxin",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Toxi",
       "suffix": "Tox",
       "coefficients": {
@@ -295,7 +295,7 @@
       "id": "punchThrough",
       "name": "Punch Through",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Lexi",
       "suffix": "Nok",
       "coefficients": { "rifle": 0.03, "shotgun": 0.03, "pistol": 0.03, "archgun": 0.03 }
@@ -304,7 +304,7 @@
       "id": "puncture",
       "name": "Puncture",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Insi",
       "suffix": "Cak",
       "coefficients": {
@@ -319,7 +319,7 @@
       "id": "reloadSpeed",
       "name": "Reload Speed",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Feva",
       "suffix": "Tak",
       "coefficients": {
@@ -333,7 +333,7 @@
       "id": "range",
       "name": "Range",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Locti",
       "suffix": "Tor",
       "coefficients": { "melee": 0.02158 }
@@ -342,7 +342,7 @@
       "id": "slash",
       "name": "Slash",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Sci",
       "suffix": "Sus",
       "coefficients": {
@@ -357,7 +357,7 @@
       "id": "statusChance",
       "name": "Status Chance",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Hexa",
       "suffix": "Dex",
       "coefficients": {
@@ -372,7 +372,7 @@
       "id": "statusDuration",
       "name": "Status Duration",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Deci",
       "suffix": "Des",
       "coefficients": {
@@ -387,7 +387,7 @@
       "id": "recoil",
       "name": "Weapon Recoil",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Zeti",
       "suffix": "Mag",
       "coefficients": { "rifle": -0.01, "shotgun": -0.01, "pistol": -0.01, "archgun": -0.01 }
@@ -396,7 +396,7 @@
       "id": "zoom",
       "name": "Zoom",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Hera",
       "suffix": "Lis",
       "coefficients": {
@@ -410,7 +410,7 @@
       "id": "ammoEfficiency",
       "name": "Ammo Efficiency",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Parci",
       "suffix": "Pia",
       "coefficients": { "rifle": -0.005, "shotgun": -0.005, "pistol": -0.005, "archgun": -0.005 }
@@ -419,7 +419,7 @@
       "id": "blast",
       "name": "Blast",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Fraga",
       "suffix": "Tus",
       "coefficients": {
@@ -434,7 +434,7 @@
       "id": "corrosive",
       "name": "Corrosive",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Cori",
       "suffix": "Or",
       "coefficients": {
@@ -449,7 +449,7 @@
       "id": "orokin",
       "name": "Damage to Orokin",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Effi",
       "suffix": "Tas",
       "coefficients": {
@@ -464,7 +464,7 @@
       "id": "scaldra",
       "name": "Damage to Scaldra",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Exsi",
       "suffix": "Llo",
       "coefficients": {
@@ -479,7 +479,7 @@
       "id": "techrot",
       "name": "Damage to Techrot",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Muti",
       "suffix": "Gia",
       "coefficients": {
@@ -494,7 +494,7 @@
       "id": "gas",
       "name": "Gas",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Cali",
       "suffix": "Fel",
       "coefficients": {
@@ -509,7 +509,7 @@
       "id": "heavyWindUp",
       "name": "Heavy Attack Wind Up Speed",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Uti",
       "suffix": "Tia",
       "coefficients": { "melee": 0.0133 }
@@ -518,7 +518,7 @@
       "id": "magnetic",
       "name": "Magnetic",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Magni",
       "suffix": "Bra",
       "coefficients": {
@@ -533,7 +533,7 @@
       "id": "heavyDamage",
       "name": "Heavy Attack Damage",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Tori",
       "suffix": "Bo",
       "coefficients": { "melee": 0.0133 }
@@ -542,7 +542,7 @@
       "id": "parryAngle",
       "name": "Parry Angle",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Defi",
       "suffix": "So",
       "coefficients": { "melee": 0.009 }
@@ -551,7 +551,7 @@
       "id": "radiation",
       "name": "Radiation",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Radi",
       "suffix": "Lo",
       "coefficients": {
@@ -566,7 +566,7 @@
       "id": "reloadWhileHolstered",
       "name": "Reload Speed While Holstered",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Parci",
       "suffix": "Pia",
       "coefficients": { "rifle": 0.01, "shotgun": 0.01, "pistol": 0.01 }
@@ -575,7 +575,7 @@
       "id": "slamDamage",
       "name": "Slam Damage",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Proci",
       "suffix": "Lam",
       "coefficients": { "melee": 0.0133 }
@@ -584,7 +584,7 @@
       "id": "statusDamage",
       "name": "Status Damage",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Plaga",
       "suffix": "Mna",
       "coefficients": {
@@ -599,7 +599,7 @@
       "id": "viral",
       "name": "Viral",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Cari",
       "suffix": "Sco",
       "coefficients": {
@@ -614,7 +614,7 @@
       "id": "weakPointDamage",
       "name": "Weak Point Damage",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Eni",
       "suffix": "Vo",
       "coefficients": { "rifle": 0.025, "shotgun": 0.025, "pistol": 0.025, "archgun": 0.025 }
@@ -623,7 +623,7 @@
       "id": "weakPointCritChance",
       "name": "Weak Point Critical Chance",
       "source": "https://wiki.warframe.com/w/Riven_Mods?oldid=2831449",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "prefix": "Exiti",
       "suffix": "Eus",
       "coefficients": { "rifle": 0.0275, "shotgun": 0.0275, "pistol": 0.0275, "archgun": 0.0275 }

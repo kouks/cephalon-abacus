@@ -1,7 +1,7 @@
 import type { TopBarProps } from './TopBar';
 
 /**
- * The version as players know it: "Update 45 · 45.0.3", the element the name is, and Rivens,
+ * The version as players know it: "Update 45 · 45.0.5.1", the element the name is, and Rivens,
  * which opens the riven manager.
  */
 export const useTopBar = ({ gameVersion, isTitle = true, rivens }: TopBarProps) => ({

@@ -53,7 +53,7 @@ it('counts the library and the in-game tests in its words', async () => {
   expect(
     screen.getByText(new RegExp(`All ${String(inGameTests.count)} run on every change`)),
   ).toBeTruthy();
-  expect(screen.getAllByText('Update 45, Hotfix 45.0.3', { exact: false })).toHaveLength(2);
+  expect(screen.getAllByText('Update 45, Hotfix 45.0.5.1', { exact: false })).toHaveLength(2);
 });
 
 it('links each in-game test shown to its issue', async () => {

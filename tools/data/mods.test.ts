@@ -159,7 +159,7 @@ describe('the seed mods', () => {
 
   it('come from the official wiki, checked against one version', () => {
     for (const { source } of mods) expect(source).toMatch(/^https:\/\/wiki\.warframe\.com\/w\//);
-    expect(new Set(mods.map(({ gameVersion: v }) => v))).toEqual(new Set(['45.0.3']));
+    expect(new Set(mods.map(({ gameVersion: v }) => v))).toEqual(new Set(['45.0.5.1']));
   });
 });
 
