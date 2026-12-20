@@ -501,7 +501,7 @@
       "drain": 4,
       "polarity": "naramon",
       "description": ["+140% Projectile Speed", "+1 'Entropy'"],
-      "compat": { "slots": ["melee"], "weapons": ["kestrel"] },
+      "compat": { "slots": ["melee"], "families": ["kestrel"] },
       "effects": [{ "bucket": "projectileSpeed", "op": "STACKING_MULTIPLY", "value": 1.4 }]
     },
     {
@@ -1025,7 +1025,7 @@
       "drain": 4,
       "polarity": "vazarin",
       "description": ["+200% Magazine Capacity", "+1 'Blight'"],
-      "compat": { "slots": ["secondary"], "weapons": ["kunai"] },
+      "compat": { "slots": ["secondary"], "families": ["kunai"] },
       "effects": [{ "bucket": "magazine", "op": "STACKING_MULTIPLY", "value": 2 }]
     },
     {
