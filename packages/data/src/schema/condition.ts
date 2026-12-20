@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { damageTypeSchema } from './damageType';
 import { EVOLUTION_TRIGGERS } from './evolutionTriggers';
 import { list, object, positive, positiveInt } from './primitives';
+import { SHOT_TRIGGERS } from './shotTriggers';
 
 /**
  * What switches a conditional on (BIBLE §13). How many status types are on the target, or the combo
@@ -22,15 +23,8 @@ const namedTriggerSchema = z.enum([
   'onNormalMeleeHit',
   /** A shot of the weapon's own gets to the enemy: once a shot, or once a pellet of a projectile (Split Flights). */
   'onHit',
-  /**
-   * Hits of the weapon's own that land together, once however many, but once an enemy a projectile
-   * hits, or Blast stacks whose fuse runs out: Secondary Enervate (Pavel, ABA-609).
-   */
-  'onHitTogether',
   /** A hit procs a status, of any type: Spring-Loaded Blade. */
   'onStatus',
-  /** Hits that land together have an orange crit or higher, once however many: Secondary Enervate's reset. */
-  'onBigCrit',
   'onReload',
   'onShieldBreak',
   'onDamaged',
@@ -108,6 +102,7 @@ const namedTriggerSchema = z.enum([
    */
   'whileOutsideField',
   'incarnonFormActive',
+  ...SHOT_TRIGGERS,
   ...EVOLUTION_TRIGGERS,
 ]);
 

@@ -1088,6 +1088,49 @@
           }
         ]
       }
+    },
+    {
+      "module": "shotgun-chipflip",
+      "reason": "Its text counts the pellets of a shot, which no rule reads. Hotfix 45.0.4 reworked it: 3 pellets of a shot on weak points give +150% critical chance for 5 s, and 3 elsewhere +150% critical damage for 5 s, each added to its mods and on every hit of the shotgun (its page, and DE's notes). Its ranks lower the pellets it takes from 8 to 3, not its bonuses: below max rank it still takes 3 here. It has no effect on an archgun, which can hold it.",
+      "fields": {
+        "rank": { "max": 5, "perRank": [1, 1, 1, 1, 1, 1] },
+        "compat": {
+          "slots": ["primary"],
+          "classes": ["shotgun"]
+        },
+        "effects": [
+          {
+            "bucket": "crit.chance",
+            "op": "STACKING_MULTIPLY",
+            "value": 1.5,
+            "condition": {
+              "trigger": "onThreeWeakPointHits",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "all",
+                "duration": 5
+              }
+            }
+          },
+          {
+            "bucket": "crit.damage",
+            "op": "STACKING_MULTIPLY",
+            "value": 1.5,
+            "condition": {
+              "trigger": "onThreeOtherHits",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "all",
+                "duration": 5
+              }
+            }
+          }
+        ]
+      }
     }
   ],
   "leftOut": [
@@ -1214,10 +1257,6 @@
     {
       "module": "secondary-targe",
       "reason": "No effect on damage: shields for the wearer."
-    },
-    {
-      "module": "shotgun-chipflip",
-      "reason": "Its crit bonuses turn on 3 pellets of a shot hitting a weak point, or hitting off it, which a fight doesn't count (ABA-491, ABA-614)."
     },
     {
       "module": "magus-aggress",
