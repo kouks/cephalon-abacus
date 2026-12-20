@@ -25,7 +25,10 @@ export const noted = style([
   { textDecoration: `underline dotted ${theme.color.text.muted}`, textUnderlineOffset: '3px' },
 ]);
 
+/** The blocks, further apart than the rows in one, so each sum reads with those above it (ABA-633). */
 export const sums = style({
+  display: 'grid',
+  gap: theme.space[4],
   width: '20rem',
   maxWidth: '100%',
   paddingBlock: theme.space[1],
@@ -57,10 +60,9 @@ export const amount = style({ flex: 'none' });
 export const sum = style([
   row,
   {
-    marginBlock: theme.space[1],
+    marginBlockStart: theme.space[1],
     paddingBlockStart: theme.space[1],
     borderTop: `1px solid ${theme.color.line.strong}`,
-    selectors: { '&:last-child': { marginBlockEnd: 0 } },
   },
 ]);
 
