@@ -85,7 +85,7 @@ const tileOf = (slots: Layout, slot: number, library: Library) => {
 const groupOf = (scenario: Scenario, library: Library) => {
   const group = formedIn(scenario);
   if (group === undefined) return {};
-  const makeUp = makeUpOf(layoutIn(group, scenario.distance, library));
+  const makeUp = makeUpOf(layoutIn(group, scenario, library));
   return {
     group: {
       formation: group.formation,

@@ -125,10 +125,12 @@ export const enemiesOf = (fight: SimulationResult, library: Library) => {
     layout: {
       enemies: group.enemies.map(({ id, role, place }) => ({ id, role, ...place })),
       first: group.target[0]?.value ?? 0,
+      ...(group.beside !== undefined && { beside: group.beside }),
     },
     run,
     kinds: kindsOf(group, ended, library),
-    columns: COLUMNS,
+    // A melee player moves to each target, so none is a distance from them (ABA-620).
+    columns: group.beside === undefined ? COLUMNS : COLUMNS.filter(({ id }) => id !== 'distance'),
     rows: ended.map((each) => rowOf(each, library)),
     words: targetLaneOf(fight, library)?.summary ?? '',
   };

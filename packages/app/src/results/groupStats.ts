@@ -19,7 +19,7 @@ const LABELS: Readonly<Record<Role, string>> = {
 export const groupStatsOf = (scenario: Scenario, library: Library): readonly EnemyStat[] => {
   const group = formedIn(scenario);
   if (group === undefined) return [];
-  const makeUp = makeUpOf(layoutIn(group, scenario.distance, library));
+  const makeUp = makeUpOf(layoutIn(group, scenario, library));
   const health = [...kindCounts(group)].reduce(
     (sum, [id, count]) => sum + count * (healthOfKind(scenario, id, library) ?? 0),
     0,

@@ -3,7 +3,7 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import { patchedBuild } from '@/combat/combat';
-import { MELEE_AIM } from '@/melee/meleeSetup';
+import { MELEE_AIM, MELEE_DISTANCE } from '@/melee/meleeSetup';
 import { startingStance } from '@/melee/meleeWrites';
 import { distanceAfter } from '@/target/distance';
 
@@ -17,7 +17,7 @@ type Settings = Builds['shared'];
 
 /**
  * A build's scenario, with its tab's settings (`settingsOf`). A melee weapon's hits land as melee
- * hits do, wherever the guns aim, and a build with nothing in its stance slot swings its class's
+ * hits do, wherever the guns aim, from beside the target, however far off they are (ABA-620), and a build with nothing in its stance slot swings its class's
  * own combos, as the Melee dialog's None does (ABA-383).
  */
 export const scenarioOf = (
@@ -28,7 +28,12 @@ export const scenarioOf = (
   const weapon = library?.weapons.get(build.weaponId);
   if (library === undefined || weapon?.melee === undefined) return { ...settings, build };
   const stance = build.stance ?? startingStance({ weapon, stances: [...library.stances.values()] });
-  return { ...settings, aim: MELEE_AIM, build: patchedBuild(build, { stance }) };
+  return {
+    ...settings,
+    aim: MELEE_AIM,
+    distance: MELEE_DISTANCE,
+    build: patchedBuild(build, { stance }),
+  };
 };
 
 const merged = new WeakMap<Settings, WeakMap<Target, Settings>>();

@@ -31,7 +31,7 @@ export const GroupSetup = (props: GroupSetupProps) => {
       )}
       <div className={styles.pair}>
         <NumberField {...level} />
-        <NumberField {...distance} />
+        {distance !== undefined && <NumberField {...distance} />}
       </div>
       <div className={control.field}>
         {/* The control says its own name to screen readers. */}

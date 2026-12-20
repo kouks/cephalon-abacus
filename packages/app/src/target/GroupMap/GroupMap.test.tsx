@@ -9,7 +9,7 @@ import { library } from '@/testing/library';
 import { GroupMap } from './GroupMap';
 
 it('says who is where, and what each mark is', () => {
-  render(<GroupMap layout={layoutIn(GROUP, 10, library)} />);
+  render(<GroupMap layout={layoutIn(GROUP, { distance: 10 }, library)} />);
   expect(screen.getByRole('img').getAttribute('aria-label')).toBe(
     '18 enemies from above, 10 to 30 m ahead of you. The first target is 15 m away.',
   );
@@ -30,7 +30,9 @@ const circles = (container: HTMLElement) =>
 
 it('draws what is ahead to the right by its scale, and density’s radius around the first target', () => {
   const group = { ...GROUP, count: 1, roster: [{ id: 'lancer', count: 1 }] };
-  const { container } = render(<GroupMap layout={layoutIn(group, 20, library)} radius={5} />);
+  const { container } = render(
+    <GroupMap layout={layoutIn(group, { distance: 20 }, library)} radius={5} />,
+  );
   const labels = screen
     .getAllByText(/^\d+( m)?$/)
     .map((each) => [each.textContent, Number(each.getAttribute('x'))]);
@@ -42,7 +44,7 @@ it('draws what is ahead to the right by its scale, and density’s radius around
 });
 
 it('numbers a run’s enemies in the order they died, rings the one picked, and picks by a press (ABA-601)', async () => {
-  const layout = layoutIn({ ...GROUP, count: 2 }, 10, library);
+  const layout = layoutIn({ ...GROUP, count: 2 }, { distance: 10 }, library);
   const handlePick = vi.fn<(index: number) => void>();
   const enemies = [{ order: 1, isHollow: true }, { isHollow: false }];
   const map = (picked?: number) => (
@@ -67,4 +69,17 @@ it('numbers a run’s enemies in the order they died, rings the one picked, and 
   expect(marks[1]?.getAttribute('transform')).toBe(
     `translate(${String(ring?.[0])} ${String(ring?.[1])})`,
   );
+});
+
+it('leaves out the player and the distances from them where a melee weapon moves to each target (ABA-620)', () => {
+  const praedos = { distance: 10, build: { weaponId: 'praedos' } };
+  const { container } = render(<GroupMap layout={layoutIn(GROUP, praedos, library)} />);
+  expect(screen.getByRole('img').getAttribute('aria-label')).toBe(
+    '18 enemies from above. You move to each target.',
+  );
+  const legend = within(screen.getByRole('list', { name: 'On the map' }));
+  const entries = legend.getAllByRole('listitem').map(({ textContent }) => textContent);
+  expect(entries[0]).toBe('2 Eximus');
+  expect(entries.at(-1)).toBe('You move to each target');
+  expect(container.querySelectorAll('[role="img"] > path')).toHaveLength(1);
 });

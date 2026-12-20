@@ -1,3 +1,4 @@
+import { besideOf } from '@/group/standing';
 import type { Fought } from '@/timeline/fight';
 import type { FoeRecord } from '@/timeline/groupRecord';
 
@@ -18,6 +19,8 @@ export type GroupTimeline = {
   readonly alive: readonly Step[];
   /** The target, by its place among the enemies. */
   readonly target: readonly Step[];
+  /** Where the player moves to each target, how far from it they fought: a melee weapon (ABA-620). */
+  readonly beside?: number;
 };
 
 type Left = FoeRecord['layers'][number]['left'];
@@ -49,6 +52,12 @@ const aliveOf = (foes: readonly FoeRecord[]): readonly Step[] => {
   return steps;
 };
 
+/** Where the player moved to each target, how far from it they fought (ABA-620). */
+const besideIn = ({ scenario, library }: Showing) => {
+  const beside = besideOf(library.weapons.get(scenario.build.weaponId));
+  return beside === undefined ? {} : { beside };
+};
+
 /** A group fight's enemies, their kinds and the group over time, as the fight shown went (BIBLE §18). */
 export const groupTimelineOf = (
   fought: Fought,
@@ -60,4 +69,5 @@ export const groupTimelineOf = (
   left: leftOf(group.foes),
   alive: aliveOf(group.foes),
   target: group.targets.map(({ at, target }) => ({ t: at, value: target })),
+  ...besideIn(showing),
 });

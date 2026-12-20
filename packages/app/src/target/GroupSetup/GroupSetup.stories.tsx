@@ -20,7 +20,7 @@ const meta = {
     scenario: { ...lancerFight, group: GROUP },
     library,
     onChange: fn(),
-    layout: layoutIn(GROUP, 10, library),
+    layout: layoutIn(GROUP, { distance: 10 }, library),
   },
   // As wide as the target dialog's last step.
   decorators: [
@@ -43,7 +43,7 @@ export const Density: Story = {
   args: {
     group: DENSE,
     scenario: { ...lancerFight, group: DENSE },
-    layout: layoutIn(DENSE, 10, library),
+    layout: layoutIn(DENSE, { distance: 10 }, library),
   },
 };
 

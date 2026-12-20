@@ -39,8 +39,15 @@ const axisOf = (scale: number, { end, axis }: Size) => {
   return { line, ticks, labelsAt: axis + 17 };
 };
 
-/** "18 enemies from above, 10 to 22.5 m ahead of you. The first target is 12.5 m away." */
-const wordsOf = ({ enemies, first }: GroupMapProps['layout']) => {
+/** A melee player moves to each target, so the map gives no distance from them (ABA-620). */
+const MOVES = 'You move to each target';
+
+/**
+ * "18 enemies from above, 10 to 22.5 m ahead of you. The first target is 12.5 m away.", or "18
+ * enemies from above. You move to each target." for a melee weapon.
+ */
+const wordsOf = ({ enemies, first, beside }: GroupMapProps['layout']) => {
+  if (beside !== undefined) return `${enemiesOf(enemies.length)} from above. ${MOVES}.`;
   const far = enemies.map(({ x, y }) => Math.hypot(x, y));
   const [nearest, farthest] = [Math.min(...far), Math.max(...far)].map(formatStat);
   const range = nearest === farthest ? nearest : `${nearest ?? ''} to ${farthest ?? ''}`;
@@ -50,10 +57,14 @@ const wordsOf = ({ enemies, first }: GroupMapProps['layout']) => {
 
 /** What the marks are: a run's ring is on the one picked, where one is. */
 const legendOf = ({ layout, run }: GroupMapProps) => ({
+  hasYou: layout.beside === undefined,
   makeUp: makeUpOf(layout),
   ring: run === undefined ? 'First target' : run.picked === undefined ? undefined : 'Picked',
   hasHollow: run?.enemies.some(({ isHollow }) => isHollow) === true,
-  note: run && 'Numbered in the order they died',
+  notes: [
+    ...(layout.beside === undefined ? [] : [MOVES]),
+    ...(run === undefined ? [] : ['Numbered in the order they died']),
+  ],
 });
 
 /** The engine's places, the player at the origin facing along y, turned so that ahead is right. */
@@ -75,7 +86,10 @@ export const useGroupMap = (props: GroupMapProps) => {
     words: wordsOf(layout),
     box: {
       viewBox: `0 0 ${String(box.width)} ${String(box.height)}`,
-      player: `translate(${String(LEFT)} ${String(box.middle)})`,
+      player:
+        layout.beside === undefined
+          ? `translate(${String(LEFT)} ${String(box.middle)})`
+          : undefined,
     },
     axis: axisOf(scale, box),
     marks: placed.map(({ role, cx, cy }, id) => ({

@@ -45,6 +45,13 @@ const radiusField = (context: GroupContext) => {
   };
 };
 
+/** How far off the group stands: none for a melee weapon, which moves to each target (ABA-620). */
+const distanceField = (context: GroupContext) => {
+  const { scenario, library } = context;
+  const isMelee = library.weapons.get(scenario.build.weaponId)?.melee !== undefined;
+  return isMelee ? undefined : effortFields(context).distance;
+};
+
 /** What a whole group shares: its level, how far off it stands, and how the next target is picked. */
 export const groupFields = (context: GroupContext) => {
   const { group } = context;
@@ -52,7 +59,7 @@ export const groupFields = (context: GroupContext) => {
   const write = writeTo(context);
   return {
     level: levelField(context),
-    distance: effortFields(context).distance,
+    distance: distanceField(context),
     targeting: {
       label: 'Targeting',
       options: RULES,

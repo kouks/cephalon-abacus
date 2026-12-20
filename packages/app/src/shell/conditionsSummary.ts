@@ -38,9 +38,12 @@ const aimingWords = ({ build }: Scenario, weapon: Weapon) => {
 const shotWords = ({ head, weakPoint }: Scenario['aim']) =>
   head > 0 ? `${capitalised(weakPoint ?? 'head')} ${formatShare(head)}` : 'Body shots';
 
-/** "Body shots at 10 m", "Head 25% at 20 m", then "Misses by 2 m" where they miss. */
-const effortWords = ({ aim, distance }: Scenario) => [
-  `${shotWords(aim)} at ${formatStat(distance)} m`,
+/**
+ * "Body shots at 10 m", "Head 25% at 20 m", then "Misses by 2 m" where they miss. A melee weapon's
+ * have no distance, as it moves to each target (ABA-620): "Head 15%".
+ */
+const effortWords = ({ aim, distance }: Scenario, weapon: Weapon) => [
+  weapon.melee === undefined ? `${shotWords(aim)} at ${formatStat(distance)} m` : shotWords(aim),
   ...(aim.missBy !== undefined && aim.missBy > 0 ? [`Misses by ${formatStat(aim.missBy)} m`] : []),
 ];
 
@@ -51,7 +54,7 @@ const effortWords = ({ aim, distance }: Scenario) => [
 export const combatPartsOf = (scenario: Scenario, weapon: Weapon) => [
   ...aimingWords(scenario, weapon),
   ...(scenario.build.incarnonForm === true ? ['Incarnon form'] : []),
-  ...effortWords(scenario),
+  ...effortWords(scenario, weapon),
 ];
 
 /** "Not aiming · Body shots at 10 m". */

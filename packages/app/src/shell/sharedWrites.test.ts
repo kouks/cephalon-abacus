@@ -31,6 +31,12 @@ it('lands a melee build’s hits on the head 15% of the time, wherever the guns 
   expect(scenarioOf(shared, buildOf('soma-prime'), library).aim).toEqual(shared.aim);
 });
 
+it('fights a melee build from beside its target, however far off the guns are (ABA-620)', () => {
+  const far = { ...shared, distance: 30 };
+  expect(scenarioOf(far, buildOf('gram-prime'), library).distance).toBe(1);
+  expect(scenarioOf(far, buildOf('soma-prime'), library).distance).toBe(30);
+});
+
 it('swings the class’s own combos where nothing is in the stance slot', () => {
   const bare = scenarioOf(shared, buildOf('gram-prime'), library).build;
   expect(bare.stance).toEqual({ id: 'stanceless-heavy-blade', combo: 'neutral' });

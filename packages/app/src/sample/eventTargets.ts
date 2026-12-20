@@ -37,13 +37,16 @@ const killWords = ({ enemy, foe, t }: Of, library: Library) => {
   return `By ${blowWords(enemy, library)} · ${target}`;
 };
 
-const newTarget = ({ enemy, foe, t }: Of, isFirst: boolean) => {
-  const left = formatShare(isFirst ? 1 : leftAt(enemy, t));
+type Targeting = { readonly isFirst: boolean; readonly moves: boolean };
+
+/** "12.5 m away · 40% of its health left", without the distance where a melee player moves up (ABA-620). */
+const newTarget = ({ enemy, foe, t }: Of, { isFirst, moves }: Targeting) => {
+  const left = `${formatShare(isFirst ? 1 : leftAt(enemy, t))} of its health left`;
   return {
     // The first is the target before the first shot; the next come after the kill.
     order: isFirst ? -1 : 7,
     label: 'New target',
-    what: `${formatStat(foe.distance)} m away · ${left} of its health left`,
+    what: moves ? left : `${formatStat(foe.distance)} m away · ${left}`,
   };
 };
 
@@ -76,7 +79,8 @@ export const targetRows = ({ fight, library }: Context, range: Range): readonly 
       const isNever = foe?.isHollow === true && kind === 'target';
       if (enemy === undefined || foe === undefined || isNever) return [];
       const of = { enemy, foe, t };
-      const happened = kind === 'target' ? newTarget(of, at === first) : kill(of, library);
+      const targeting = { isFirst: at === first, moves: group.beside !== undefined };
+      const happened = kind === 'target' ? newTarget(of, targeting) : kill(of, library);
       return [row({ id, kind: 'targets', t, foe, stacks: [], ...happened })];
     });
 };
