@@ -1,0 +1,1019 @@
+{
+  "id": "T-103",
+  "question": "What do a Gram build's swings show with Blood Rush, the Gladiator set and Arcane Fury?",
+  "bible": "§12",
+  "gameVersion": "45.0.5",
+  "reports": [
+    {
+      "on": "2026-12-20",
+      "words": "Version: 45.0.5\nWeapon used: Gram Prime with suggested mod configuration.\n\n1x: 4517 white, 6023 white, 48974 + 1951 both yellows. 13551 white, 39179 yellow, 22548 white. 4517 white, 6023 white, 22584 white + 246 white. 29834 slash yellow, 6023 slash white, 7528 white + 300 white.\n\n3x: 17631 yellow, 39179 yellow, 48974 slash yellow. 4517 white, 39179 yellow, 293845 yellow. 29384 yellow, 39179 slash yellow, 48974 slash yellow. 2710 slash white, 39179 yellow, 48974 yellow.\n\nData format = combo count, damage number.\n3x heavy: 46, 176307 yellow. 40 and 43, 27101 white. 41, 16261 white.\n\n3x fury: 43875, 58501, target dead. 26325 yellow, 8993 slash white, 438754 yellow. 43875 yellow, 8993 puncture white, 73126 yellow.\n\nVideo: https://youtu.be/t-WYMK0uOic"
+    }
+  ],
+  "notes": "Read by rho-94 on 45.0.5, with a video, in https://github.com/kouks/cephalon-abacus/issues/273, and confirmed by Pavel on 2026-12-20. The issue's build: a rank 30 Gram Prime with Cleaving Whirlwind and Primed Pressure Point, Blood Rush, Organ Shatter, Gladiator Might, Rush and Vice, Spoiled Strike and Primed Fury at max rank, at a level 200 Infested Runner in melee range, Steel Path off. The neutral combo's swings are 300%, 400% and 500%, the same at 1x and 3x combo, and the heavy attack's is x 3 at 3x. Arcane Fury's +180% adds to Primed Pressure Point and Spoiled Strike: x (3.65 + 1.8) / 3.65 = 1.493, where multiplying would give x 2.8. Some hits landed on the head: 13,551 and 22,584 are x 3 the body's, and 293,845 and 438,754 x 6 its yellow. The third swing's slam is in no case, as it is still open (ABA-619): it reads 300 white and 1,951 yellow, Gram Prime's unmodded stance slam (T-79) with the critical damage mods alone, and 246 is the same lowered by falloff, where the engine gives 1,095 and 7,124, as Primed Pressure Point and Spoiled Strike reach its slams. The wiki disagrees with itself: Pressure Point's page leaves slam damage out, and Seismic Wave's and the Melee page count on both. 17,631, 2,710, 16,261 and 26,325 are 0.6 x 29,384, 4,517, 27,101 and 43,875, Gram Prime's follow through, so those swings went through another enemy first; a case has one enemy, so they are in none. 22,548 is in none either, nor 29,834: each is two digits off a number read beside it, 22,584 and 29,384, so they look like slips in the writing. 10 of the 12 swings at 3x without Fury are yellow, where the engine has 77%. Two yellow hits, 29,384 and 438,754, are 29,384.505 and 438,754.95 by the engine, so their cases have a tolerance of 1.1, as T-102's has (ABA-387).",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "Phase 1, 1x: the first swing, a white hit",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "gladiator-might"
+            },
+            {
+              "moduleId": "gladiator-rush"
+            },
+            {
+              "moduleId": "gladiator-vice"
+            },
+            {
+              "moduleId": "spoiled-strike"
+            },
+            {
+              "moduleId": "primed-fury"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "cleaving-whirlwind",
+            "combo": "neutral"
+          },
+          "combo": 0
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 4517
+        },
+        "swing": 1
+      }
+    },
+    {
+      "name": "Phase 1, 1x: the first swing at the head",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "gladiator-might"
+            },
+            {
+              "moduleId": "gladiator-rush"
+            },
+            {
+              "moduleId": "gladiator-vice"
+            },
+            {
+              "moduleId": "spoiled-strike"
+            },
+            {
+              "moduleId": "primed-fury"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "cleaving-whirlwind",
+            "combo": "neutral"
+          },
+          "combo": 0
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 13551
+        },
+        "swing": 1
+      }
+    },
+    {
+      "name": "Phase 1, 1x: the second swing",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "gladiator-might"
+            },
+            {
+              "moduleId": "gladiator-rush"
+            },
+            {
+              "moduleId": "gladiator-vice"
+            },
+            {
+              "moduleId": "spoiled-strike"
+            },
+            {
+              "moduleId": "primed-fury"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "cleaving-whirlwind",
+            "combo": "neutral"
+          },
+          "combo": 0
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 6023,
+          "yellow": 39179
+        },
+        "swing": 2
+      }
+    },
+    {
+      "name": "Phase 1, 1x: the third swing",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "gladiator-might"
+            },
+            {
+              "moduleId": "gladiator-rush"
+            },
+            {
+              "moduleId": "gladiator-vice"
+            },
+            {
+              "moduleId": "spoiled-strike"
+            },
+            {
+              "moduleId": "primed-fury"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "cleaving-whirlwind",
+            "combo": "neutral"
+          },
+          "combo": 0
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 7528,
+          "yellow": 48974
+        },
+        "swing": 3
+      }
+    },
+    {
+      "name": "Phase 1, 1x: the third swing at the head",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "gladiator-might"
+            },
+            {
+              "moduleId": "gladiator-rush"
+            },
+            {
+              "moduleId": "gladiator-vice"
+            },
+            {
+              "moduleId": "spoiled-strike"
+            },
+            {
+              "moduleId": "primed-fury"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "cleaving-whirlwind",
+            "combo": "neutral"
+          },
+          "combo": 0
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 22584
+        },
+        "swing": 3
+      }
+    },
+    {
+      "name": "Phase 2, 3x: the first swing, a white hit",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "gladiator-might"
+            },
+            {
+              "moduleId": "gladiator-rush"
+            },
+            {
+              "moduleId": "gladiator-vice"
+            },
+            {
+              "moduleId": "spoiled-strike"
+            },
+            {
+              "moduleId": "primed-fury"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "cleaving-whirlwind",
+            "combo": "neutral"
+          },
+          "combo": 40
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 4517
+        },
+        "swing": 1
+      }
+    },
+    {
+      "name": "Phase 2, 3x: the first swing, a yellow hit a unit under the engine",
+      "tolerance": {
+        "hits": 1.1
+      },
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "gladiator-might"
+            },
+            {
+              "moduleId": "gladiator-rush"
+            },
+            {
+              "moduleId": "gladiator-vice"
+            },
+            {
+              "moduleId": "spoiled-strike"
+            },
+            {
+              "moduleId": "primed-fury"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "cleaving-whirlwind",
+            "combo": "neutral"
+          },
+          "combo": 40
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 29384
+        },
+        "swing": 1
+      }
+    },
+    {
+      "name": "Phase 2, 3x: the second swing",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "gladiator-might"
+            },
+            {
+              "moduleId": "gladiator-rush"
+            },
+            {
+              "moduleId": "gladiator-vice"
+            },
+            {
+              "moduleId": "spoiled-strike"
+            },
+            {
+              "moduleId": "primed-fury"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "cleaving-whirlwind",
+            "combo": "neutral"
+          },
+          "combo": 40
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 39179
+        },
+        "swing": 2
+      }
+    },
+    {
+      "name": "Phase 2, 3x: the third swing",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "gladiator-might"
+            },
+            {
+              "moduleId": "gladiator-rush"
+            },
+            {
+              "moduleId": "gladiator-vice"
+            },
+            {
+              "moduleId": "spoiled-strike"
+            },
+            {
+              "moduleId": "primed-fury"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "cleaving-whirlwind",
+            "combo": "neutral"
+          },
+          "combo": 40
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 48974
+        },
+        "swing": 3
+      }
+    },
+    {
+      "name": "Phase 2, 3x: the third swing at the head",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "gladiator-might"
+            },
+            {
+              "moduleId": "gladiator-rush"
+            },
+            {
+              "moduleId": "gladiator-vice"
+            },
+            {
+              "moduleId": "spoiled-strike"
+            },
+            {
+              "moduleId": "primed-fury"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "cleaving-whirlwind",
+            "combo": "neutral"
+          },
+          "combo": 40
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 293845
+        },
+        "swing": 3
+      }
+    },
+    {
+      "name": "Phase 2, 3x: a heavy attack, the counter at 40 to 46",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "gladiator-might"
+            },
+            {
+              "moduleId": "gladiator-rush"
+            },
+            {
+              "moduleId": "gladiator-vice"
+            },
+            {
+              "moduleId": "spoiled-strike"
+            },
+            {
+              "moduleId": "primed-fury"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "heavy",
+          "combo": 46
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 27101,
+          "yellow": 176307
+        }
+      }
+    },
+    {
+      "name": "Phase 3, 3x with Arcane Fury: the first swing",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "gladiator-might"
+            },
+            {
+              "moduleId": "gladiator-rush"
+            },
+            {
+              "moduleId": "gladiator-vice"
+            },
+            {
+              "moduleId": "spoiled-strike"
+            },
+            {
+              "moduleId": "primed-fury"
+            },
+            {
+              "moduleId": "arcane-fury"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "arcane-fury",
+                "trigger": "onCrit",
+                "state": "on"
+              }
+            ]
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "cleaving-whirlwind",
+            "combo": "neutral"
+          },
+          "combo": 40
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 43875
+        },
+        "swing": 1
+      }
+    },
+    {
+      "name": "Phase 3, 3x with Arcane Fury: the second swing",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "gladiator-might"
+            },
+            {
+              "moduleId": "gladiator-rush"
+            },
+            {
+              "moduleId": "gladiator-vice"
+            },
+            {
+              "moduleId": "spoiled-strike"
+            },
+            {
+              "moduleId": "primed-fury"
+            },
+            {
+              "moduleId": "arcane-fury"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "arcane-fury",
+                "trigger": "onCrit",
+                "state": "on"
+              }
+            ]
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "cleaving-whirlwind",
+            "combo": "neutral"
+          },
+          "combo": 40
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 8993,
+          "yellow": 58501
+        },
+        "swing": 2
+      }
+    },
+    {
+      "name": "Phase 3, 3x with Arcane Fury: the third swing",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "gladiator-might"
+            },
+            {
+              "moduleId": "gladiator-rush"
+            },
+            {
+              "moduleId": "gladiator-vice"
+            },
+            {
+              "moduleId": "spoiled-strike"
+            },
+            {
+              "moduleId": "primed-fury"
+            },
+            {
+              "moduleId": "arcane-fury"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "arcane-fury",
+                "trigger": "onCrit",
+                "state": "on"
+              }
+            ]
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "cleaving-whirlwind",
+            "combo": "neutral"
+          },
+          "combo": 40
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 73126
+        },
+        "swing": 3
+      }
+    },
+    {
+      "name": "Phase 3, 3x with Arcane Fury: the third swing at the head, a unit under the engine",
+      "tolerance": {
+        "hits": 1.1
+      },
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "gladiator-might"
+            },
+            {
+              "moduleId": "gladiator-rush"
+            },
+            {
+              "moduleId": "gladiator-vice"
+            },
+            {
+              "moduleId": "spoiled-strike"
+            },
+            {
+              "moduleId": "primed-fury"
+            },
+            {
+              "moduleId": "arcane-fury"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "arcane-fury",
+                "trigger": "onCrit",
+                "state": "on"
+              }
+            ]
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "cleaving-whirlwind",
+            "combo": "neutral"
+          },
+          "combo": 40
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 438754
+        },
+        "swing": 3
+      }
+    }
+  ]
+}
