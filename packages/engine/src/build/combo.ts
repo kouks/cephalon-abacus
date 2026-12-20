@@ -7,6 +7,8 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 import { aggregate } from './aggregate';
 import { selectionOf } from './selectEffects';
 import { totalIn } from './stats/moddedStat';
+import type { Tennokai } from './tennokai';
+import { tennokaiOf } from './tennokai';
 import type { BucketTotals } from './totalBuckets';
 import { totalBuckets } from './totalBuckets';
 import type { Collected } from './types';
@@ -15,19 +17,6 @@ import type { Collected } from './types';
 const HITS_PER_TIER = 20;
 const MOST = 12;
 const SHORTEST = 0.1;
-
-/** A Tennokai opportunity's chance a swing, and its seconds (the wiki's Melee page, Tennokai). */
-const TENNOKAI = { chance: 0.15, window: 2 };
-
-/** Tennokai's rules, where the build enables it (BIBLE §12). */
-export type Tennokai = {
-  /** The chance a swing that lands opens an opportunity. */
-  readonly chance: number;
-  /** The seconds an opportunity is up. */
-  readonly window: number;
-  /** An opportunity every so many swings that land, in place of the chance: Discipline's Merit. */
-  readonly every?: number;
-};
 
 /** A melee weapon's combo counter: where it is, and the rules it keeps to (BIBLE §12). */
 export type Combo = {
@@ -49,6 +38,8 @@ export type Combo = {
   readonly onStatus?: ReadonlyMap<string, number>;
   /** The hits each ability cast adds: Surging Dash's (ABA-543). Absent: none. */
   readonly onCast?: number;
+  /** The hits a companion's attacks add a second: Tandem Bond's (ABA-534). Absent: none. */
+  readonly perSecond?: number;
 };
 
 /**
@@ -106,17 +97,6 @@ const onStatusOf = (totals: BucketTotals): ReadonlyMap<string, number> =>
       .map(([bucket, total]) => [bucket.slice(ON_STATUS.length), aggregate(total, 0)]),
   );
 
-/** Tennokai's rules, if a module enables it: Dreamer's Wrath's +50% makes 15% into 22.5%. */
-const tennokaiOf = (modded: ReturnType<typeof moddedOf>): Tennokai | undefined => {
-  if (modded('tennokai.enabled', 0) <= 0) return undefined;
-  const every = modded('tennokai.every', 0);
-  return {
-    chance: modded('tennokai.chance', TENNOKAI.chance),
-    window: modded('tennokai.window', TENNOKAI.window),
-    ...(every > 0 ? { every } : {}),
-  };
-};
-
 /** An endless combo duration (Xoris's) as seconds: the timer never runs out. */
 const secondsOf = (duration: number | 'endless') => (duration === 'endless' ? Infinity : duration);
 
@@ -134,6 +114,7 @@ export const comboOf = (
   const tennokai = tennokaiOf(modded);
   const onStatus = onStatusOf(totals);
   const onCast = modded('combo.onCast', 0);
+  const perSecond = modded('combo.perSecond', 0);
   return {
     count: Math.min(Math.max(build.combo ?? 0, initial), comboCount(most)),
     initial,
@@ -144,5 +125,6 @@ export const comboOf = (
     ...(tennokai === undefined ? {} : { tennokai }),
     ...(onStatus.size === 0 ? {} : { onStatus }),
     ...(onCast > 0 ? { onCast } : {}),
+    ...(perSecond > 0 ? { perSecond } : {}),
   };
 };

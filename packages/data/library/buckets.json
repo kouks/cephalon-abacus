@@ -241,6 +241,19 @@
       "confidence": "W"
     },
     {
+      "id": "crit.chanceLeast",
+      "name": "Least critical chance",
+      "source": "https://wiki.warframe.com/w/Charm",
+      "gameVersion": "45.0.3",
+      "op": "ADD",
+      "scope": {
+        "direct": 1,
+        "aoe": 1
+      },
+      "stage": "crit",
+      "confidence": "W"
+    },
+    {
       "id": "crit.chanceWeakPoint",
       "name": "Weak point critical chance",
       "source": "https://wiki.warframe.com/w/Critical_Hit",
@@ -701,6 +714,16 @@
       "id": "combo.onCast",
       "name": "Hits each ability cast adds to the combo",
       "source": "https://wiki.warframe.com/w/Surging_Dash",
+      "gameVersion": "45.0.3",
+      "op": "ADD",
+      "scope": {},
+      "stage": "combo",
+      "confidence": "W"
+    },
+    {
+      "id": "combo.perSecond",
+      "name": "Hits a companion's attacks add to the combo a second",
+      "source": "https://wiki.warframe.com/w/Tandem_Bond",
       "gameVersion": "45.0.3",
       "op": "ADD",
       "scope": {},

@@ -1,9 +1,10 @@
 import type { Effect } from '@abacus/data/schema/effect';
 
-import { formatBonus, formatFlat, formatMultiplier } from '@/format/numbers';
+import { formatBonus, formatFlat, formatMultiplier, formatShare } from '@/format/numbers';
 
 /** What a bucket is called on a chip, by its name's start; any other is damage. */
 const WORDS: readonly (readonly [string, string])[] = [
+  ['crit.chanceLeast', 'crit chance at least'],
   ['crit.chance', 'crit chance'],
   ['crit.damage', 'crit damage'],
   ['fireRate', 'fire rate'],
@@ -20,6 +21,7 @@ const WORDS: readonly (readonly [string, string])[] = [
   ['combo.duration', 'seconds of combo'],
   ['combo.initial', 'initial combo'],
   ['combo.onCast', 'combo'],
+  ['combo.perSecond', 'combo'],
   ['armor.wear', 'base armor stripped a hit'],
 ];
 
@@ -30,6 +32,7 @@ const AMOUNTS: ReadonlySet<string> = new Set([
   'combo.duration',
   'combo.initial',
   'combo.onCast',
+  'combo.perSecond',
 ]);
 
 export const typeName = (type: string) =>
@@ -49,6 +52,7 @@ export const wordFor = (bucket: string) => {
 
 /** A value as its op gives it: "+45%", "2.5x" where it multiplies, "-400" off the armor. */
 export const amountOf = ({ op, bucket }: Effect, value: number) => {
+  if (bucket === 'crit.chanceLeast') return formatShare(value);
   if (op === 'MULTIPLY') return formatMultiplier(1 + value);
   if (op === 'OVERRIDE') return formatMultiplier(value);
   return op === 'ADD' && AMOUNTS.has(bucket) ? formatFlat(value) : formatBonus(value);

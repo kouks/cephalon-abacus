@@ -41,6 +41,7 @@ export const buckets = libraryFile(
   stat('crit.chanceCombo', { scope: { direct: 1, aoe: 1 } }),
   stat('crit.chanceWeakPoint', { scope: { direct: 1 }, bodyPart: 'weakPoint' }),
   stat('crit.chanceFlat', { scope: { direct: 1, aoe: 1 }, op: 'ADD' }),
+  stat('crit.chanceLeast', { scope: { direct: 1, aoe: 1 }, op: 'ADD' }),
   stat('crit.damage', { scope: { direct: 1, proc: 1, aoe: 1 } }),
   stat('crit.damageFlat', { scope: { direct: 1, aoe: 1 }, op: 'ADD' }),
   stat('crit.damageFinal', { scope: { direct: 1, aoe: 1 }, op: 'MULTIPLY' }),
@@ -60,10 +61,10 @@ export const buckets = libraryFile(
   ...['aoeRadiusFlat', 'bounces', 'statusSpread', 'statusSpreadRadius'].map((id) =>
     stat(id, { scope: {}, op: 'ADD' }),
   ),
-  ...['combo.initial', 'combo.duration', 'combo.chance', 'combo.onCast', 'tennokai.enabled'].map(
-    (id) => stat(id, { scope: {}, op: 'ADD', stage: 'combo' }),
+  ...['initial', 'duration', 'chance', 'onCast', 'perSecond'].map((id) =>
+    stat(`combo.${id}`, { scope: {}, op: 'ADD', stage: 'combo' }),
   ),
-  ...['tennokai.window', 'tennokai.every'].map((id) =>
+  ...['tennokai.enabled', 'tennokai.window', 'tennokai.every'].map((id) =>
     stat(id, { scope: {}, op: 'ADD', stage: 'combo' }),
   ),
   stat('combo.onStatus', { scope: {}, op: 'ADD', stage: 'combo', members: 'any' }),

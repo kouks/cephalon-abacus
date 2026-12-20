@@ -1,7 +1,7 @@
 import type { Attack } from '@abacus/data/schema/attack';
 
 import { buildAttack } from '@/build/buildAttack';
-import type { Tennokai } from '@/build/combo';
+import type { Tennokai } from '@/build/tennokai';
 import { isHeavy } from '@/build/combo';
 import type { Loadout } from '@/build/loadout';
 import { tennokaiHeavyOf } from '@/metrics/firingModes';

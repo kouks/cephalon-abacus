@@ -70,9 +70,20 @@ export const pointsOf = (setting: Setting, landing: Landing) => {
   return each * own.shot.pellets * landed.reduce((sum, { share }) => sum + share, 0);
 };
 
-/** What a swing adds: the points of everything it lands. */
-export const swingPoints = (setting: Setting, { landings }: Swing) =>
-  landings.reduce((sum, landing) => sum + pointsOf(setting, landing), 0);
+/** Seconds a swing takes: its stance's, or its attack's own. */
+const secondsOf = ({ seconds }: Swing, { rates }: AttackMetrics) =>
+  seconds ?? 1 / rates.effectiveFireRate;
+
+/**
+ * What a swing adds: the points of everything it lands, and a companion's hits while it lasts
+ * (Tandem Bond). shortcut: none of those while the heavy attack lasts, which a fight counts.
+ */
+export const swingPoints = (setting: Setting, swing: Swing) => {
+  const { perSecond = 0, initial } = setting.combo;
+  const first = must(swing.landings[0], 'A swing lands something');
+  const fed = perSecond === 0 ? 0 : secondsOf(swing, metricsAt(setting, first, initial));
+  return swing.landings.reduce((sum, each) => sum + pointsOf(setting, each), perSecond * fed);
+};
 
 /** A rotation's swings: the firing mode's, or a stance combo's in order (BIBLE §12). */
 export const swingsOf = (setting: Setting, swing: Attack, stance: TimedCombo | undefined) => {
@@ -100,7 +111,7 @@ export const stepOf = (setting: Setting, swing: Swing, { multiplier, count }: By
     ...(swing.place === undefined ? {} : { swing: swing.place }),
     combo: multiplier,
     count,
-    seconds: swing.seconds ?? 1 / first.rates.effectiveFireRate,
+    seconds: secondsOf(swing, first),
     perShot: sum(metrics, ({ perShot }) => perShot),
     dot: sum(metrics, ({ dot }) => dot.perShot),
     trace: metrics.flatMap(tracesOf),

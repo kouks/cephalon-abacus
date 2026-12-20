@@ -27,8 +27,20 @@ const setStep = (totals: readonly BucketTotal[], from: number, value: number): S
   ),
 });
 
+/** A chance below the least a module lets it be is that least, after every bonus: Charm's 200%. */
+const raised = (stat: ModdedStat, least: BucketTotal): ModdedStat => {
+  const value = aggregate(least, 0);
+  if (least.contributions.length === 0) return stat;
+  const totals = [...stat.totals, least];
+  if (stat.value >= value) return { ...stat, totals };
+  const parts = least.contributions.map(partIn(least));
+  const step = { how: 'set' as const, from: stat.value, value, parts };
+  return { ...stat, value, totals, steps: [...stat.steps, step] };
+};
+
 /**
- * (base + base bonuses) × (1 + relative + per combo tier + on weak points) + flat (BIBLE §7). Below
+ * (base + base bonuses) × (1 + relative + per combo tier + on weak points) + flat (BIBLE §7), and no
+ * less than `crit.chanceLeast`. Below
  * zero it stays, as the arsenal shows it, so a flat bonus such as Weakened's adds to it (ABA-465);
  * `critTiers` rolls it as zero.
  */
@@ -50,5 +62,5 @@ export const modCritChance = (attack: Attack, all: BucketTotals): ModdedStat => 
   const value = set ?? aggregate(flat, modded);
   const steps =
     set === undefined ? chainSteps([added, joined, flat], base) : [setStep(totals, base, set)];
-  return { base, value, totals, steps };
+  return raised({ base, value, totals, steps }, totalIn(all, 'crit.chanceLeast'));
 };

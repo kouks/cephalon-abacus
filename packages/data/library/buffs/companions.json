@@ -70,6 +70,69 @@
           "value": 1.0
         }
       ]
+    },
+    {
+      "id": "ambush",
+      "name": "Ambush (Shade's, while it lasts)",
+      "source": "https://wiki.warframe.com/w/Ambush",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 2.4
+        }
+      ]
+    },
+    {
+      "id": "tandem-bond",
+      "name": "Tandem Bond (per companion hit a second)",
+      "source": "https://wiki.warframe.com/w/Tandem_Bond",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["melee"]
+      },
+      "effects": [
+        {
+          "bucket": "combo.perSecond",
+          "op": "ADD",
+          "value": {
+            "value": 6,
+            "times": ["stack"]
+          },
+          "condition": {
+            "trigger": "whileCompanionAttacks",
+            "target": "self",
+            "stacks": {
+              "max": 5,
+              "perTrigger": 1,
+              "decay": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "charm",
+      "name": "Charm (a Smeeta's, its crit chance while it lasts)",
+      "source": "https://wiki.warframe.com/w/Charm",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "crit.chanceLeast",
+          "op": "ADD",
+          "value": 2
+        }
+      ]
     }
   ]
 }
