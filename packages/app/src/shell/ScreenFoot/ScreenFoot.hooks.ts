@@ -1,10 +1,10 @@
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 import { browserStorage } from '@/sample/stored';
 import { isOnPage, sightAfter, watchPage } from '@/tutorial/page';
 import type { Sight } from '@/tutorial/step';
 import { loadTutorial, saveTutorial } from '@/tutorial/storedTutorial';
-import { settled, started } from '@/tutorial/tutorial';
+import { closed, settled, started, stepOf } from '@/tutorial/tutorial';
 
 import { seenOf } from '../tutorialSeen';
 import type { ScreenFootProps } from './ScreenFoot';
@@ -37,8 +37,15 @@ export const useScreenFoot = ({ screen, storage = browserStorage() }: ScreenFoot
   const tutorial = settled(kept, seen);
   if (tutorial !== kept) setTutorial(tutorial);
   useEffect(() => saveTutorial(storage, tutorial), [storage, tutorial]);
+  const step = stepOf(tutorial);
+  const tutorialRef = useRef<HTMLButtonElement>(null);
+  const handleClose = () => {
+    setTutorial(closed(tutorial));
+    // Back to what picks it up again, as its close button goes.
+    tutorialRef.current?.focus({ preventScroll: true });
+  };
   return {
-    bar: { tutorial, seen, onChange: setTutorial },
-    handleTutorial: () => setTutorial(started(tutorial)),
+    bar: step && { tutorial, step, seen, onChange: setTutorial, onClose: handleClose },
+    footer: { tutorialRef, onTutorial: () => setTutorial(started(tutorial)) },
   };
 };

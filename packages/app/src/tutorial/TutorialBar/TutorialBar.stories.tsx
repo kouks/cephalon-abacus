@@ -1,13 +1,22 @@
+import { must } from '@abacus/data/assert';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { STEPS } from '../steps';
+import type { Outcome } from '../tutorial';
 import { TutorialBar } from './TutorialBar';
+
+/** At the step after those passed. */
+const after = (...passed: Outcome[]) => ({
+  tutorial: { isOn: true, passed },
+  step: must(STEPS[passed.length], 'Fewer are passed than there are steps'),
+});
 
 const meta = {
   title: 'Tutorial/TutorialBar',
   component: TutorialBar,
   parameters: { layout: 'fullscreen' },
   args: {
-    tutorial: { isOn: true, passed: ['done', 'done'] },
+    ...after('done', 'done'),
     seen: {
       mods: 0,
       hasArcane: false,
@@ -21,6 +30,7 @@ const meta = {
       openShot: 'unseen',
     },
     onChange: () => undefined,
+    onClose: () => undefined,
   },
 } satisfies Meta<typeof TutorialBar>;
 
@@ -33,18 +43,13 @@ export const ToDo: Story = {};
 
 /** A step to do with nothing to do it with: it says so, and Next passes it. */
 export const NothingToDo: Story = {
-  args: { tutorial: { isOn: true, passed: ['done', 'done', 'done', 'done', 'done'] } },
+  args: after('done', 'done', 'done', 'done', 'done'),
 };
 
 /** A step to read, two before it skipped: they keep an empty pip. */
 export const ToRead: Story = {
-  args: {
-    tutorial: {
-      isOn: true,
-      passed: [
-        ...(['done', 'done', 'done', 'done', 'skipped'] as const),
-        ...(['skipped', 'done', 'done', 'done', 'done'] as const),
-      ],
-    },
-  },
+  args: after(
+    ...(['done', 'done', 'done', 'done', 'skipped'] as const),
+    ...(['skipped', 'done', 'done', 'done', 'done'] as const),
+  ),
 };

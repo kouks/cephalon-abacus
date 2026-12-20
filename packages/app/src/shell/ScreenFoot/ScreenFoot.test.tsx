@@ -101,6 +101,7 @@ it('closes, keeps its place over a reload, and picks it up from the footer', asy
   expect(heading()).toBe('Add a mod');
   await press('Close the tutorial');
   expect(bar()).toBeNull();
+  expect(document.activeElement?.textContent).toBe('Tutorial');
   reload();
   expect(bar()).toBeNull();
   await press('Tutorial');

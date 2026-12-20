@@ -3,6 +3,7 @@ import { keyframes, style, styleVariants } from '@vanilla-extract/css';
 import { theme } from '@/theme/Theme.css';
 
 import { MOTION, TOUCH } from '../Control.css';
+import { footRoom } from '../FootRoom.css';
 
 export const PHONE = 'screen and (max-width: 40rem)';
 
@@ -18,6 +19,8 @@ export const overlay = style({
   alignItems: 'center',
   justifyContent: 'center',
   padding: theme.space[6],
+  // Clear of the tutorial's bar, which stays on top of it.
+  paddingBottom: `calc(${theme.space[6]} + ${footRoom})`,
   background: theme.color.overlay.scrim,
   '@media': {
     [MOTION]: {
@@ -26,7 +29,10 @@ export const overlay = style({
         '&[data-exiting]': { animation: `${fade} ${theme.motion.fast} ease-in reverse` },
       },
     },
-    [TOUCH]: { padding: theme.space[2] },
+    [TOUCH]: {
+      padding: theme.space[2],
+      paddingBottom: `calc(${theme.space[2]} + ${footRoom})`,
+    },
   },
 });
 

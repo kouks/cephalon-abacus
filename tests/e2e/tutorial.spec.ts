@@ -91,3 +91,35 @@ test('each step rings its control, and the last ones are done by looking (ABA-62
   await page.keyboard.press('Enter');
   await expect(bar).toBeHidden();
 });
+
+const bottomOf = async (part: Locator) => {
+  const box = await part.boundingBox();
+  return (box?.y ?? 0) + (box?.height ?? 0);
+};
+
+const topOf = async (part: Locator) => (await part.boundingBox())?.y ?? 0;
+
+test('the bar stays in reach over a dialog, which leaves it room, as a toast does (ABA-625)', async ({
+  page,
+}) => {
+  await page.goto('/share#not-a-build');
+  await page.getByRole('button', { name: 'Tutorial' }).click();
+  const bar = page.getByRole('region', { name: 'Tutorial' });
+  // The link that isn't a build says so over the bar, not on it.
+  await expect(page.getByRole('alertdialog')).toBeVisible();
+  expect(await bottomOf(page.getByRole('alertdialog'))).toBeLessThanOrEqual(await topOf(bar));
+  await page.getByRole('button', { name: /^Change target/ }).click();
+  const dialog = page.getByRole('dialog', { name: 'Change target' });
+  await expect(dialog).toBeVisible();
+  expect(await violationsOn(page)).toEqual([]);
+  expect(await bottomOf(dialog)).toBeLessThanOrEqual(await topOf(bar));
+  // A press on it leaves the dialog open, and F6 goes to it from inside.
+  await bar.getByRole('button', { name: 'Skip step' }).click();
+  await expect(bar.getByRole('heading', { name: 'The numbers' })).toBeVisible();
+  await dialog.getByRole('button', { name: 'Cancel' }).focus();
+  await page.keyboard.press('F6');
+  await expect(bar.getByRole('button', { name: 'Next' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(bar.getByRole('heading', { name: 'Add a mod' })).toBeVisible();
+  await expect(dialog).toBeVisible();
+});
