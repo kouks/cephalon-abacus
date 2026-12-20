@@ -137,6 +137,26 @@ describe('a melee rotation in closed form (BIBLE §12)', () => {
     ]);
   });
 
+  it('climbs at the chance left to gain: half the points at −50%, as a fight does (ABA-612)', () => {
+    const gain = (value: number) => [add('combo.chance', value, { op: 'ADD' })];
+    expect(stepsOf({ effects: gain(-0.5) })).toEqual([
+      ['normal', 1, 40],
+      ['normal', 2, 40],
+      ['heavy', 3, 1],
+    ]);
+    expect(rotationOf({ effects: gain(-1.038) }).rotation).toBeUndefined();
+  });
+
+  it('climbs with a companion’s hits too, which a riven’s negative chance leaves alone', () => {
+    const tandem = [
+      add('combo.perSecond', 4, { op: 'ADD' }),
+      add('combo.chance', -1.038, { op: 'ADD' }),
+    ];
+    const { rotation } = rotationOf({ effects: tandem });
+    const swings = rotation?.steps.filter(({ attackId }) => attackId === 'normal') ?? [];
+    expect(swings.reduce((sum, { count }) => sum + count, 0)).toBe(20);
+  });
+
   it('climbs with a companion’s hits too: 4 a second is 2 more a swing, so 14 swings (ABA-534)', () => {
     const tandem = add('combo.perSecond', 4, { op: 'ADD' });
     const { rotation } = rotationOf({ effects: [tandem] });

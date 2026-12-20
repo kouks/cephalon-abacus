@@ -43,6 +43,11 @@ describe('Relentless Combination (its page, ABA-506)', () => {
     expect(statusHits(rules, [{ status: 'bleed', count: 1 }], EXPECTED)).toBe(1.5);
   });
 
+  it('gains them at the chance a riven leaves (ABA-612)', () => {
+    const rules = { ...RULES, gain: 0.44, onStatus: new Map([['bleed', 1]]) };
+    expect(statusHits(rules, [{ status: 'bleed', count: 1 }], EXPECTED)).toBeCloseTo(0.44, 12);
+  });
+
   it('a Slash hit is 2 combo hits and each of its 6 Bleed ticks 1 more, each starting the timer again', () => {
     expect(stepsOf([])).toEqual([
       [0, 1],

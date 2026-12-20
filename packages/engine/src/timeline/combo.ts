@@ -10,7 +10,7 @@ import type { ComboState } from './comboCount';
 import { countAt, withPoints } from './comboCount';
 import { anyOf } from './ownHits';
 import type { PelletHit } from './pellet';
-import { pointsOf } from './statusHits';
+import { gainingOf, pointsOf } from './statusHits';
 import type { Strike } from './strikes';
 
 /** What a heavy attack does to the counter: how long its wind-up holds the timer, and how it keeps a share. */
@@ -78,8 +78,9 @@ export const isLanded = ({ hit, built }: PelletHit, fired: Attack | undefined) =
 type Hits = { readonly at: number; readonly hits: readonly PelletHit[]; readonly roller: Roller };
 
 /** An ability's cast adds its points once, if any of it lands, however many it hits (ABA-539). */
-const castPoints = ({ chance }: Combo, landed: readonly PelletHit[], roller: Roller) =>
-  anyOf(landed, 1) * ((landed[0]?.built.attack.comboPoints ?? 1) + roller.count(chance));
+const castPoints = (rules: Combo, landed: readonly PelletHit[], roller: Roller) =>
+  gainingOf(rules, anyOf(landed, 1), roller) *
+  ((landed[0]?.built.attack.comboPoints ?? 1) + roller.count(rules.chance));
 
 /**
  * Each hit of the attack fired that gets to the enemy adds its points (`pointsOf`) and starts the

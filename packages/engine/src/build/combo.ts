@@ -26,8 +26,13 @@ export type Combo = {
   readonly initial: number;
   /** The seconds a hit keeps it going. */
   readonly duration: number;
-  /** The chance of one more point a hit. */
+  /** The chance of one more point a hit: never below none. */
   readonly chance: number;
+  /**
+   * The chance a hit adds to it at all, where a riven's −56% leaves the combo chances below none: 44%
+   * with no other (Pavel, ABA-612). Absent: every hit does.
+   */
+  readonly gain?: number;
   /** The share of the count a heavy attack keeps: Heavy Attack Efficiency, at most 90%. */
   readonly efficiency: number;
   /** The multiplier it stops at. */
@@ -104,6 +109,21 @@ const onStatusOf = (totals: BucketTotals): ReadonlyMap<string, number> =>
 /** An endless combo duration (Xoris's) as seconds: the timer never runs out. */
 const secondsOf = (duration: number | 'endless') => (duration === 'endless' ? Infinity : duration);
 
+/** What a hit adds and what else feeds the count, each but the chance only where a module says so. */
+const gainsOf = (
+  modded: ReturnType<typeof moddedIn>,
+): Pick<Combo, 'chance' | 'gain' | 'onCast' | 'perSecond'> => {
+  const chance = modded('combo.chance', 0);
+  const onCast = modded('combo.onCast', 0);
+  const perSecond = modded('combo.perSecond', 0);
+  return {
+    chance: Math.max(chance, 0),
+    ...(chance < 0 ? { gain: Math.max(1 + chance, 0) } : {}),
+    ...(onCast > 0 ? { onCast } : {}),
+    ...(perSecond > 0 ? { perSecond } : {}),
+  };
+};
+
 /** A melee weapon's combo, with its modules; none for any other weapon. */
 export const comboOf = (
   build: Scenario['build'],
@@ -117,18 +137,14 @@ export const comboOf = (
   const initial = Math.min(modded('combo.initial', 0), comboCount(most));
   const tennokai = tennokaiOf(modded);
   const onStatus = onStatusOf(totals);
-  const onCast = modded('combo.onCast', 0);
-  const perSecond = modded('combo.perSecond', 0);
   return {
     count: Math.min(Math.max(build.combo ?? 0, initial), comboCount(most)),
     initial,
     duration: Math.max(modded('combo.duration', secondsOf(melee.comboDuration)), SHORTEST),
-    chance: modded('combo.chance', 0),
     efficiency: modded('heavy.efficiency', 0),
     most,
     ...(tennokai === undefined ? {} : { tennokai }),
     ...(onStatus.size === 0 ? {} : { onStatus }),
-    ...(onCast > 0 ? { onCast } : {}),
-    ...(perSecond > 0 ? { perSecond } : {}),
+    ...gainsOf(modded),
   };
 };
