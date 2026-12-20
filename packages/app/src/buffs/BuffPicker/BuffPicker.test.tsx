@@ -2,18 +2,16 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
-import type { Slot } from '@abacus/data/schema/weaponClass';
-
-import { library } from '@/testing/library';
+import { library, weaponOf } from '@/testing/library';
 
 import { BuffPicker } from './BuffPicker';
 
-const renderPicker = (added: readonly string[] = [], slot: Slot = 'primary') => {
+const renderPicker = (added: readonly string[] = []) => {
   const handleChange = vi.fn();
   render(
     <BuffPicker
       modules={[...library.modules.values()]}
-      slot={slot}
+      weapon={weaponOf('braton')}
       added={added}
       onChange={handleChange}
     />,

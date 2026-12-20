@@ -5,7 +5,7 @@ import { tickOnLayers } from '@/resolve/dot/tickOnLayers';
 import { withTaken } from '@/resolve/taken';
 import type { TickTrace } from '@/trace/hitTrace';
 
-import { adaptedAfter } from './adapt';
+import { adaptedAfter, wornByTick } from './adapt';
 import { afterBreaks } from './breakProcs';
 import { bothBroken, brokenBy, leftAfter, NOTHING_BROKEN } from './broken';
 import type { EnemyState } from './enemyState';
@@ -63,8 +63,9 @@ const landedOn = (state: EnemyState, proc: Ticking, where: Where & { readonly fi
 /**
  * One tick of a DoT proc, or a pulse, on the enemy as it is when the tick lands (BIBLE §8): with the
  * Viral, Magnetic and Corrosive stacks on it then, on the first layer it has left that the tick's type
- * damages, wearing its layers down as `tickOnLayers` says. In the shield gate's window, 5% of it
- * reaches health (T-49); in expected value, as likely as the window is open.
+ * damages, wearing its layers down as `tickOnLayers` says, and its base armor (`wornByTick`). In the
+ * shield gate's window, 5% of it reaches health (T-49); in expected value, as likely as the window is
+ * open.
  */
 export const landTick = (state: EnemyState, proc: Ticking, fight: Fight) => {
   const built = metBy(state, proc, fight.library);
@@ -78,7 +79,7 @@ export const landTick = (state: EnemyState, proc: Ticking, fight: Fight) => {
   );
   const received = landed.map(({ tick }) => [proc.dot.dealsAs, tick.damage * tick.share] as const);
   const adapted = adaptedAfter({ ...state, left }, received, fight.defence);
-  const after = opened(adapted, broken.shield);
+  const after = opened(wornByTick(adapted, proc), broken.shield);
   const breaks = afterBreaks(after, broken, { built: proc.built, fight });
   return { state: breaks.state, ticks: [...landed.map(({ tick }) => tick), ...breaks.ticks] };
 };

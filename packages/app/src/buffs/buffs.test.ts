@@ -51,6 +51,19 @@ describe('givesOf, on the enemy', () => {
   });
 });
 
+describe('givesOf, on neither damage nor crits (ABA-541)', () => {
+  it.each([
+    ['amalgam-ripkas-true-steel-buff', '+20% reload speed'],
+    ['amalgam-argonak-metal-auger-buff', '+6 base armor stripped a hit'],
+    ['mark-of-the-beast-buff', '+120% status chance'],
+    ['void-fuel', '+40% ammo efficiency'],
+    ['rising-storm', '+10 seconds of combo'],
+    ['vexoric-tauron-strike', '+8 initial combo'],
+  ])('says what %s gives: %s', (id, gives) => {
+    expect(givesOf(moduleOf(id), 1)).toBe(gives);
+  });
+});
+
 describe('givesOf, on a weapon', () => {
   const on = (id: string) => ({ tags: weaponTagsOf(weaponOf(id)) });
 

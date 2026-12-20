@@ -135,6 +135,60 @@
           }
         }
       ]
+    },
+    {
+      "id": "amalgam-furax-body-count-buff",
+      "name": "Amalgam Furax Body Count (the Furax's)",
+      "source": "https://wiki.warframe.com/w/Amalgam_Furax_Body_Count",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["secondary"],
+        "exceptWeapons": ["dex-pixia", "dex-pixia-prime"]
+      },
+      "effects": [
+        {
+          "bucket": "fireRate",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.45
+        }
+      ]
+    },
+    {
+      "id": "amalgam-ripkas-true-steel-buff",
+      "name": "Amalgam Ripkas True Steel (the Ripkas's)",
+      "source": "https://wiki.warframe.com/w/Amalgam_Ripkas_True_Steel",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary"],
+        "classes": ["shotgun"]
+      },
+      "effects": [
+        {
+          "bucket": "reload",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.2
+        }
+      ]
+    },
+    {
+      "id": "amalgam-argonak-metal-auger-buff",
+      "name": "Amalgam Argonak Metal Auger (the Argonak's)",
+      "source": "https://wiki.warframe.com/w/Amalgam_Argonak_Metal_Auger",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["melee"],
+        "classes": ["dagger"]
+      },
+      "effects": [
+        {
+          "bucket": "armor.wear",
+          "op": "ADD",
+          "value": 6
+        }
+      ]
     }
   ]
 }

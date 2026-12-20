@@ -5,7 +5,7 @@ import type { BuiltAttack } from '@/build/buildAttack';
 import type { Adapting } from '@/resolve/adaptation';
 import type { Defence } from '@/resolve/defence';
 import { reachesTarget } from '@/resolve/factors/rangeFactor';
-import { SHATTER } from '@/resolve/strips';
+import { SHATTER, WEAR } from '@/resolve/strips';
 import type { HitTrace } from '@/trace/hitTrace';
 
 import type { EnemyState } from './enemyState';
@@ -74,20 +74,39 @@ type Shattering = {
   readonly hit: { readonly trace: Pick<HitTrace, 'factors' | 'extraOf'> };
 };
 
-/**
- * The base armor a hit takes off for good (Shattering Impact's page, ABA-507): where its attack has
- * any Impact, with no proc needed, if it gets to the enemy. An extra hit takes none.
- * shortcut: Melee Duplicate's copy, which doubles it on base crits, is an extra hit, so it adds none.
- */
-const shatterOf = ({ amount, built, hit }: Shattering): number => {
-  const total = built.totals.get(SHATTER);
-  if (total === undefined || hit.trace.extraOf !== undefined) return 0;
-  const hasImpact = (built.composition.types.get('impact')?.quantized ?? 0) > 0;
-  return hasImpact && reachesTarget(hit.trace.factors) ? amount * aggregate(total, 0) : 0;
+const baseOff = ({ totals }: Pick<BuiltAttack, 'totals'>, bucket: string) => {
+  const total = totals.get(bucket);
+  return total === undefined ? 0 : aggregate(total, 0);
 };
 
-/** The enemy after hits: the base armor they took off adds to what it lost before. */
-export const shatteredBy = (state: EnemyState, hits: readonly Shattering[]): EnemyState => {
-  const added = hits.reduce((sum, hit) => sum + shatterOf(hit), 0);
-  return added > 0 ? { ...state, shattered: (state.shattered ?? 0) + added } : state;
+const hasImpact = ({ built, hit }: Shattering) =>
+  hit.trace.extraOf === undefined && (built.composition.types.get('impact')?.quantized ?? 0) > 0;
+
+/**
+ * The base armor a hit takes off for good, if it gets to the enemy: any hit's (Amalgam Argonak Metal
+ * Auger's page, ABA-541), and one's whose attack has any Impact, with no proc needed (Shattering
+ * Impact's, ABA-507), but not an extra hit's.
+ * shortcut: Melee Duplicate's copy, which doubles Shattering Impact's on base crits, is an extra hit,
+ * so it adds none.
+ */
+const shatterOf = (landed: Shattering): number => {
+  const { amount, built, hit } = landed;
+  const off = baseOff(built, WEAR) + (hasImpact(landed) ? baseOff(built, SHATTER) : 0);
+  return off > 0 && reachesTarget(hit.trace.factors) ? amount * off : 0;
 };
+
+const withoutBase = (state: EnemyState, off: number): EnemyState =>
+  off > 0 ? { ...state, shattered: (state.shattered ?? 0) + off } : state;
+
+/** The enemy after hits: the base armor they took off adds to what it lost before. */
+export const shatteredBy = (state: EnemyState, hits: readonly Shattering[]): EnemyState =>
+  withoutBase(
+    state,
+    hits.reduce((sum, hit) => sum + shatterOf(hit), 0),
+  );
+
+/** The enemy after a status's tick, or as much of one, which takes off what any damage does. */
+export const wornByTick = (
+  state: EnemyState,
+  { built, share }: { readonly built: Pick<BuiltAttack, 'totals'>; readonly share: number },
+): EnemyState => withoutBase(state, share * baseOff(built, WEAR));

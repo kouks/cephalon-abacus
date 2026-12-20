@@ -764,12 +764,12 @@
     },
     {
       "module": "amalgam-argonak-metal-auger",
-      "reason": "Its armor strip is by a dagger's hits, the melee weapon's, which a build of the Argonak doesn't swing: asked on ABA-433. Its reveal has no effect on damage. Only its punch through is in.",
+      "reason": "Its armor strip is by a dagger's damage, the melee weapon's: a buff on daggers (`amalgam-argonak-metal-auger-buff`, ABA-541). Its reveal has no effect on damage. Only its punch through is in.",
       "fields": {}
     },
     {
       "module": "amalgam-furax-body-count",
-      "reason": "Its +45% fire rate is the secondary weapon's, which a build of the Furax doesn't fire: asked on ABA-433. Its Blast on melee kills reaches enemies in 15 m, and a fight has one. Only its combo duration is in.",
+      "reason": "Its +45% fire rate is the secondary weapon's: a buff (`amalgam-furax-body-count-buff`, ABA-541). Its Blast on melee kills reaches enemies in 15 m, and a fight has one. Only its combo duration is in.",
       "fields": {}
     },
     {
@@ -779,7 +779,7 @@
     },
     {
       "module": "amalgam-ripkas-true-steel",
-      "reason": "Its +20% reload speed is a shotgun's, which a build of the Ripkas doesn't fire: asked on ABA-433. Gore has no effect on damage. Only its critical chance is in.",
+      "reason": "Its +20% reload speed is a shotgun's: a buff (`amalgam-ripkas-true-steel-buff`, ABA-541). Gore has no effect on damage. Only its critical chance is in.",
       "fields": {}
     },
     {

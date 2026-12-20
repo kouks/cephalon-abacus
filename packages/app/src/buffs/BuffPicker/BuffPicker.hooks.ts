@@ -5,7 +5,7 @@ import type { Module } from '@abacus/data/schema/module';
 import { defined } from '@/ui/props';
 
 import { BUFF_GROUPS, groupOf, isBuffFor, rowsOf } from '../buffGroups';
-import { givesOf } from '../buffs';
+import { givesOf, weaponTagsOf } from '../buffs';
 import type { BuffPickerProps } from './BuffPicker';
 
 const ALL = 'all';
@@ -24,8 +24,8 @@ const railOf = (listed: readonly Module[], added: readonly string[]) => {
 };
 
 /** A buff's checkbox, saying what it gives at 100% strength; "or" before the second of a choice. */
-const boxOf = ({ added, tags, onChange }: BuffPickerProps, module: Module, index: number) => {
-  const gives = givesOf(module, 1, { tags });
+const boxOf = ({ added, weapon, onChange }: BuffPickerProps, module: Module, index: number) => {
+  const gives = givesOf(module, 1, { tags: weaponTagsOf(weapon) });
   return {
     id: module.id,
     label: module.name,
@@ -61,7 +61,7 @@ export const useBuffPicker = (props: BuffPickerProps) => {
   const baseId = useId();
   const words = search.trim().toLowerCase();
   const listed = props.modules
-    .filter(isBuffFor(props.slot))
+    .filter(isBuffFor(props.weapon))
     .sort((a, b) => a.name.localeCompare(b.name));
   const found = listed.filter(({ name }) => name.toLowerCase().includes(words));
   return {

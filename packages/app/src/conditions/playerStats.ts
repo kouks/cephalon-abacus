@@ -2,7 +2,7 @@ import type { Effect } from '@abacus/data/schema/effect';
 import type { Module } from '@abacus/data/schema/module';
 import type { Player } from '@abacus/data/schema/player';
 
-import { amountOf, wordFor } from '@/buffs/buffs';
+import { amountOf, wordFor } from '@/buffs/bucketWords';
 import { formatBonus, formatShare, formatStat } from '@/format/numbers';
 
 /** The player's stats a value can read, in the order their fields come (BIBLE §13). */

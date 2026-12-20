@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { fn } from 'storybook/test';
 
-import { library } from '@/testing/library';
+import { library, weaponOf } from '@/testing/library';
 
 import { BuffPicker } from './BuffPicker';
 
@@ -11,7 +11,7 @@ const modules = [...library.modules.values()];
 const meta = {
   title: 'Buffs/BuffPicker',
   component: BuffPicker,
-  args: { modules, slot: 'primary', added: [], onChange: fn() },
+  args: { modules, weapon: weaponOf('braton'), added: [], onChange: fn() },
   render: (args) => {
     const Stateful = () => {
       const [added, setAdded] = useState(args.added);

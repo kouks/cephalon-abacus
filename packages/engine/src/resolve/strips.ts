@@ -14,6 +14,9 @@ export const STRIPS = 'enemy.armor';
 /** Base armor a hit takes off for good: Shattering Impact's (its page, ABA-507). */
 export const SHATTER = 'armor.shatter';
 
+/** Base armor any damage takes off so, a status's tick too: Amalgam Argonak Metal Auger's (ABA-541). */
+export const WEAR = 'armor.wear';
+
 /** The armor a hit meets, and the strips that took it down. */
 export type ArmorMet = { readonly value: number; readonly strips: readonly Contribution[] };
 
@@ -42,7 +45,8 @@ const shatteredFrom = (armor: number, defence: Defence): number => {
 };
 
 /** The modules that take base armor off, which the trace names among the strips. */
-const shatterers = ({ totals }: Read) => totals.get(SHATTER)?.contributions ?? [];
+const shatterers = ({ totals }: Read) =>
+  [SHATTER, WEAR].flatMap((bucket) => totals.get(bucket)?.contributions ?? []);
 
 /** The armor after base armor taken off and the strips, whole, never below 0. */
 const strippedTo = (defence: Defence, read: Read): number => {

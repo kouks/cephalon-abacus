@@ -128,8 +128,7 @@ export const pickerOf = (props: ConditionsSectionProps) => {
   const weapon = weaponOf(props);
   return {
     modules: [...library.modules.values()],
-    slot: weapon.slot,
-    tags: weaponTagsOf(weapon),
+    weapon,
     added: buffs.map(({ moduleId }) => moduleId),
     onChange: (moduleId: string, isAdded: boolean) => {
       const others = buffs.filter(
