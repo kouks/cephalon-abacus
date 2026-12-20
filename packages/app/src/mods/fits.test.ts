@@ -110,6 +110,11 @@ it.each([
   },
   { id: 'reactive-storm', fits: ['desert-wind'], not: ['exalted-blade'] },
   { id: 'blazing-glory-rapid', fits: ['glory'], not: ['lex'] },
+  {
+    id: 'archon-continuity',
+    fits: ['artemis-bow', 'regulators', 'exalted-blade'],
+    not: ['lex', 'gram-prime', 'landslide-fists', 'landslide-fists-prime'],
+  },
 ])('fits $id to the weapons its page names (ABA-530)', ({ id, fits: named, not }) => {
   const buff = moduleOf(id);
   for (const weaponId of named) expect(fits(buff, weaponOf(weaponId))).toBe(true);

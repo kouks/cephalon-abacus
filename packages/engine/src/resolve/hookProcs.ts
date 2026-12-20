@@ -43,7 +43,10 @@ const named = (id: string, picked: readonly Picked[]): Added => ({
   picked: picked.filter(({ counts }) => counts.size > 0),
 });
 
-/** The procs the hooks add on the hit, then those they add if it crits, as likely as it does. */
+/**
+ * The procs the hooks add on the hit, those they add after the others', then those they add if it
+ * crits, as likely as it does.
+ */
 const addedBy = (
   built: BuiltAttack,
   procs: readonly Proc[],
@@ -66,26 +69,27 @@ const addedBy = (
     attackTags,
     assumptions,
   };
-  const shareOf = (id: string) => procHooks?.shares.get(id) ?? 1;
+  const contextOf = (id: string) => ({ ...context, share: procHooks?.shares.get(id) ?? 1 });
   const own = ids.map((id) =>
-    named(
-      id,
-      pickedBy(HOOKS.get(id)?.addProcs?.({ ...context, share: shareOf(id) }, procs) ?? [], roller),
-    ),
+    named(id, pickedBy(HOOKS.get(id)?.addProcs?.(contextOf(id), procs) ?? [], roller)),
   );
   const added = countsOf(merged(...countsIn(pickedIn(own))));
+  const later = ids.map((id) => {
+    const adding = HOOKS.get(id)?.addLaterProcs?.({ ...contextOf(id), added }, procs);
+    return named(id, pickedBy(adding ?? [], roller));
+  });
   const onCrit = ids.map((id) => {
-    const adding = HOOKS.get(id)?.addCritProcs?.({ ...context, share: shareOf(id), added }, procs);
+    const adding = HOOKS.get(id)?.addCritProcs?.({ ...contextOf(id), added }, procs);
     const likely = (adding ?? []).map((each) => ({ ...each, count: each.count * crit }));
     return named(id, pickedBy(likely, roller));
   });
-  return { own, onCrit };
+  return { own: [...own, ...later], onCrit };
 };
 
 /**
  * A hit's procs, with those the build's hooks add from the stacks on the enemy (BIBLE §14): Primary
- * Debilitate's base status, Secondary Encumber's random one, Melee Afflictions' stacks, Hunter
- * Munitions' Slash on a crit. The trace names each hook that added some, as having changed `procs`.
+ * Debilitate's base status, Secondary Encumber's random one, Melee Afflictions' stacks, Archon
+ * Continuity's Corrosive after them, Hunter Munitions' Slash on a crit. The trace names each hook that added some, as having changed `procs`.
  */
 export const withHookProcs = (
   built: BuiltAttack,

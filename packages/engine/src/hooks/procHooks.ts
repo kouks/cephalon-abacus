@@ -22,8 +22,9 @@ const basesOf = ({ damageTypes }: Library): ReadonlyMap<string, readonly string[
     }),
   );
 
-const actsOnHits = (hook: Hook | undefined) =>
-  hook?.addProcs !== undefined || hook?.addCritProcs !== undefined || hook?.spreadHit !== undefined;
+const ON_HITS = ['addProcs', 'addLaterProcs', 'addCritProcs', 'spreadHit'] as const;
+
+const actsOnHits = (hook: Hook | undefined) => ON_HITS.some((kind) => hook?.[kind] !== undefined);
 
 /**
  * The hooks named that add procs, if any (Primary Debilitate's), by their module's rank share, with

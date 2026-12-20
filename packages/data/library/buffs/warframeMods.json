@@ -916,6 +916,20 @@
       ]
     },
     {
+      "id": "archon-continuity",
+      "name": "Archon Continuity (an exalted weapon's Toxin procs Corrosive too)",
+      "source": "https://wiki.warframe.com/w/Archon_Continuity",
+      "gameVersion": "45.0.5.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee"],
+        "tags": ["POWER_WEAPON"],
+        "exceptWeapons": ["landslide-fists", "landslide-fists-prime"]
+      },
+      "effects": [],
+      "hooks": ["mod.archon-continuity"]
+    },
+    {
       "id": "archon-vitality",
       "name": "Archon Vitality (an exalted weapon's Heat procs twice)",
       "source": "https://wiki.warframe.com/w/Archon_Vitality",
