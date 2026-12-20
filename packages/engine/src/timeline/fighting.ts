@@ -20,6 +20,7 @@ import type { RotationSetup } from './rotationSetup';
 import type { SniperSetup, SniperState } from './sniper';
 import type { Statuses } from './statuses';
 import type { Opportunity } from './tennokai';
+import type { VolleySetup, VolleyState } from './volleySetup';
 import type { CycleState } from './weaponCycle';
 
 /**
@@ -55,23 +56,20 @@ export type Fighting = {
   readonly switches?: Statuses;
   /** How many times each switch that resets has met its reset since it last did. Absent: none has. */
   readonly resets?: ReadonlyMap<string, number>;
-  /**
-   * An Incarnon weapon's gauge, in rounds, whether it is in its form, and until when, for a melee
-   * weapon's (BIBLE §14). Absent: none.
-   */
+  /** An Incarnon gauge in rounds, whether in the form, and when a melee form ends (BIBLE §14). */
   readonly incarnon?: {
     readonly charge: number;
     readonly isForm: boolean;
     readonly until?: number;
   };
-};
+} & VolleyState;
 
 /** How the firing mode fires and what each shot strikes: at the stacks of the build's switches. */
 export type Armed = Pick<
   Setup,
   'cycle' | 'strikes' | 'thrown' | 'combo' | 'sniper' | 'swings' | 'rotation' | 'hooked' | 'melee'
 > &
-  Pick<Setup, 'explosionsOf'>;
+  Pick<Setup, 'explosionsOf' | 'volley'>;
 
 /** The build's conditionals, if some earn stacks, and the firing mode at each stack count (BIBLE §13). */
 export type Switching = {
@@ -138,7 +136,7 @@ export type Setup = {
   readonly roller: Roller;
   /** How a fight against a group takes its next target (BIBLE §18). Absent: one enemy. */
   readonly group?: { readonly targeting: Targeting; readonly retarget: number };
-};
+} & VolleySetup;
 
 export type { TimedHit } from './onRecord';
 

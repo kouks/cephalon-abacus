@@ -962,6 +962,14 @@
         "FireRate": 2
       },
       "reason": "Its page: aiming locks on and fires \"2 shots of seeking projectiles per target\", with a \"~0.5 second delay after the burst ends before being able to lock-on again (affected by fire rate)\". The data module gives the burst no count, and a fire rate of 1, a second between bursts (Pavel, ABA-467). No time to lock on: the page gives none."
+    },
+    {
+      "entry": "Sepulcrum",
+      "attack": "Lock-On Mode",
+      "fields": {
+        "Trigger": "Semi-Auto"
+      },
+      "reason": "The weapon's Burst is its primary fire's. Its alt-fire launches \"seeking missiles\", one at each enemy it locks onto, once its gauge is full (its page), so a single shot each, with no burst count (ABA-645)."
     }
   ]
 }
