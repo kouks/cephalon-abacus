@@ -46,6 +46,8 @@ const compatSchema = object({
   triggers: list(attackTriggerSchema).exactOptional(),
   /** The least base magazine its weapon must have, whatever mods make it: Synth Charge's 6. */
   minMagazine: positive.exactOptional(),
+  /** The weapons that take it with a smaller one, as the game lets them: Synth Charge's Kulstar. */
+  anyMagazine: list(slugSchema).exactOptional(),
 });
 
 /** A mod's or a slot's polarity. A universal slot takes every mod at half its drain (Gotva Prime). */

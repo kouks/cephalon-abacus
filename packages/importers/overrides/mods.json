@@ -514,7 +514,7 @@
     },
     {
       "module": "synth-charge",
-      "reason": "\"+200% Bonus Damage on final shot. Requires Magazine 6 or higher.\" at max rank: the last shot of a magazine, never in an Incarnon form or of a continuous weapon, takes a multiplier of its own, as its page says it \"stacks multiplicatively with Hornet Strike\", its area damage too, and only a base magazine of 6 or more takes the mod, whatever mods make it (its page, ABA-513).",
+      "reason": "\"+200% Bonus Damage on final shot. Requires Magazine 6 or higher.\" at max rank: the last shot of a magazine, never in an Incarnon form or of a continuous weapon, takes a multiplier of its own, as its page says it \"stacks multiplicatively with Hornet Strike\", its area damage too, and only a base magazine of 6 or more takes the mod, whatever mods make it (its page, ABA-513). The Kulstar takes it too, with a magazine of 3, which its page lists as a bug: the library follows the game, as it does for Magus Aggress on hammers (Pavel, ABA-542). It works there as anywhere: the Kulstar's page had it \"activate on every shot\" at a magazine of 1.",
       "fields": {
         "effects": [
           {
@@ -531,7 +531,8 @@
           }
         ],
         "compat": {
-          "minMagazine": 6
+          "minMagazine": 6,
+          "anyMagazine": ["kulstar"]
         }
       }
     },

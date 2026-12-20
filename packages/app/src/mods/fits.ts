@@ -23,9 +23,11 @@ const isNamed = ({ families, weapons, exceptWeapons = [] }: Module['compat'], we
   hasAny(weapons, [weapon.id]) &&
   !exceptWeapons.includes(weapon.id);
 
-/** Its base magazine is at least the least it asks for, if it asks (Synth Charge's page). */
-const holdsAtLeast = (least: number | undefined, { ammo }: Weapon) =>
-  least === undefined || (ammo?.magazine ?? 0) >= least;
+/** Its base magazine is the least it asks for, if it asks, or it takes the mod anyway (Synth Charge's page). */
+const holdsEnough = (
+  { minMagazine = 0, anyMagazine = [] }: Module['compat'],
+  { id, ammo }: Weapon,
+) => (ammo?.magazine ?? 0) >= minMagazine || anyMagazine.includes(id);
 
 /**
  * A module fits a weapon of one of its slots, and of a class, tag, family and id it asks for, if it
@@ -38,4 +40,4 @@ export const fits = ({ compat }: Module, weapon: Weapon) =>
   hasAny(compat.tags, weapon.compatTags ?? []) &&
   isNamed(compat, weapon) &&
   firesOnly(compat.triggers, weapon) &&
-  holdsAtLeast(compat.minMagazine, weapon);
+  holdsEnough(compat, weapon);
