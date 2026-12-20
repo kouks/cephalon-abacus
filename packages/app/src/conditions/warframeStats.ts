@@ -1,4 +1,5 @@
 import type { Library } from '@abacus/data/load/library';
+import type { Module } from '@abacus/data/schema/module';
 import type { Player } from '@abacus/data/schema/player';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
@@ -98,14 +99,28 @@ type Ability = readonly ['abilityStrength' | 'abilityRange' | 'abilityDuration',
 /** The Warframe's ability strength, which its own buffs scale with (BIBLE §13). */
 const STRENGTH: Ability = ['abilityStrength', 'Ability strength'];
 
-/** Its range and duration, which Contagion Cloud scales with too (ABA-642). */
-const SPAN: readonly Ability[] = [
-  ['abilityRange', 'Ability range'],
-  ['abilityDuration', 'Ability duration'],
-];
+const RANGE: Ability = ['abilityRange', 'Ability range'];
+const DURATION: Ability = ['abilityDuration', 'Ability duration'];
 
-const readsRangeAndDuration = ({ modules }: Library, build: Build) =>
-  build.modules.some(({ moduleId }) => modules.get(moduleId)?.deathExplosion?.byAbility === true);
+/** Contagion Cloud takes range and duration (ABA-642); Seek's punch through range (ABA-606). */
+const readsOf = (module: Module): readonly Ability[] => {
+  if (module.deathExplosion?.byAbility === true) return [RANGE, DURATION];
+  const ranged = module.effects.some(
+    ({ value }) => typeof value !== 'number' && value.times.includes('abilityRange'),
+  );
+  return ranged ? [RANGE] : [];
+};
+
+/** The range and duration a module in the build scales with, in that order. */
+const spanOf = ({ modules }: Library, build: Build) => {
+  const read = new Set(
+    build.modules.flatMap(({ moduleId }) => {
+      const module = modules.get(moduleId);
+      return module === undefined ? [] : readsOf(module);
+    }),
+  );
+  return [RANGE, DURATION].filter((each) => read.has(each));
+};
 
 const abilityField = (
   build: Build,
@@ -126,6 +141,4 @@ const abilityField = (
 
 /** Range and duration, where a module in the build scales with them. */
 const spanFields = ({ library, build, onChange }: StatsOptions): readonly StatField[] =>
-  readsRangeAndDuration(library, build)
-    ? SPAN.map((each) => abilityField(build, onChange, each))
-    : [];
+  spanOf(library, build).map((each) => abilityField(build, onChange, each));

@@ -13,6 +13,8 @@ export type Shards = ReadonlyMap<string, number>;
 export type Scale = {
   readonly share: number;
   readonly strength: number;
+  /** The build's ability range, for a value that names it (Seek's punch through, ABA-606). */
+  readonly range?: number;
   readonly rank?: number;
   readonly boost?: number;
   readonly shards?: Shards;
@@ -30,13 +32,17 @@ export const shardsIn = (modules: readonly Module[]): Shards => {
   return counts;
 };
 
-/** The shards a value counts: Violet's Electricity, more for each Crimson, Azure or Violet (its page). */
-const countIn = (times: readonly Variable[], shards: Shards = new Map()) =>
-  times.reduce(
-    (product, name) =>
-      name.startsWith(SHARDS) ? product * (shards.get(name.slice(SHARDS.length)) ?? 0) : product,
-    1,
-  );
+/**
+ * The shards a value counts: Violet's Electricity, more for each Crimson, Azure or Violet (its page),
+ * and the ability range it takes: Seek's punch through (ABA-606).
+ */
+const countIn = (times: readonly Variable[], { shards = new Map(), range = 1 }: Scale) =>
+  times.reduce((product, name) => {
+    if (name === 'abilityRange') return product * range;
+    return name.startsWith(SHARDS)
+      ? product * (shards.get(name.slice(SHARDS.length)) ?? 0)
+      : product;
+  }, 1);
 
 type Shape = NonNullable<CollectedEffect['shape']>;
 
@@ -50,8 +56,10 @@ const strengthIn = (shape: Shape, strength: number | undefined) => {
   return shaped ? { factor: 1, rest: { shape, strength } } : { factor: strength, rest: {} };
 };
 
-/** What a fight reads: not ability strength or shards, which the build fixes. */
-const isRead = (name: Variable) => name !== 'abilityStrength' && !name.startsWith(SHARDS);
+const FIXED: ReadonlySet<Variable> = new Set(['abilityStrength', 'abilityRange']);
+
+/** What a fight reads: not ability strength, range or shards, which the build fixes. */
+const isRead = (name: Variable) => !FIXED.has(name) && !name.startsWith(SHARDS);
 
 /** A source's effects at its scale. */
 export const collect = ({ id, name }: Source, effects: readonly Effect[], scale: Scale) =>
@@ -59,7 +67,7 @@ export const collect = ({ id, name }: Source, effects: readonly Effect[], scale:
     const { share, strength, rank = 0, boost = 1 } = scale;
     const { value: amount, times = [], ...shape } = typeof value === 'object' ? value : { value };
     const scaled = strengthIn(shape, times.includes('abilityStrength') ? strength : undefined);
-    const counted = countIn(times, scale.shards);
+    const counted = countIn(times, scale);
     return {
       ...effect,
       source: { id, name },

@@ -75,6 +75,29 @@
       ]
     },
     {
+      "id": "qorvex-core-exposure",
+      "name": "Qorvex's Core Exposure",
+      "source": "https://wiki.warframe.com/w/Qorvex/Abilities/Passive",
+      "gameVersion": "45.0.5.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "effects": [{ "bucket": "punchThrough", "op": "ADD", "value": 3 }]
+    },
+    {
+      "id": "garuda-nagantaka",
+      "name": "Garuda's Nagantaka",
+      "source": "https://wiki.warframe.com/w/Punch_Through",
+      "gameVersion": "45.0.5.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary"],
+        "families": ["nagantaka"]
+      },
+      "effects": [{ "bucket": "punchThrough", "op": "ADD", "value": 1 }]
+    },
+    {
       "id": "zephyr-airborne",
       "name": "Zephyr's passive (airborne)",
       "source": "https://wiki.warframe.com/w/Zephyr/Abilities/Passive",

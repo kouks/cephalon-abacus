@@ -29,10 +29,10 @@ export type Variables = {
   readonly attack?: AttackVariables;
 };
 
-type Scaling = Exclude<Variable, 'stack' | 'abilityStrength'>;
+type Scaling = Exclude<Variable, 'stack' | 'abilityStrength' | 'abilityRange'>;
 
 const isScaling = (name: Variable): name is Scaling =>
-  name !== 'stack' && name !== 'abilityStrength';
+  name !== 'stack' && name !== 'abilityStrength' && name !== 'abilityRange';
 
 const PLAYER: ReadonlySet<string> = new Set([
   'health',

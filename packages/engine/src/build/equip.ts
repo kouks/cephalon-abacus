@@ -16,6 +16,8 @@ export type Equipped = {
   /** Its rank, which some effects need (`fromRank`). */
   readonly rank: number;
   readonly strength: number;
+  /** The build's ability range (ABA-606). Absent: 100%. */
+  readonly range?: number;
   readonly element?: DamageType;
 };
 
@@ -38,24 +40,26 @@ type Equipping = {
   readonly modules: Library['modules'];
   /** The build's ability strength, for modules that don't name their caster's. */
   readonly strength: number;
+  readonly range?: number;
 };
 
 /** A module at its rank, with its caster's ability strength, or the build's, and its element. */
 const equippedOf = (
   module: Module,
   { element, abilityStrength }: ModuleInstance,
-  { rank, strength }: { readonly rank: number; readonly strength: number },
+  { rank, strength, range }: Omit<Equipping, 'modules'> & { readonly rank: number },
 ): Equipped => ({
   module,
   share: rankShareOf(module, rank),
   rank,
   strength: abilityStrength ?? strength,
+  ...(range === undefined ? {} : { range }),
   ...(element === undefined ? {} : { element }),
 });
 
 const equipOne = (
   instance: ModuleInstance,
-  { modules, strength }: Equipping,
+  { modules, ...scale }: Equipping,
   kept: readonly Equipped[],
 ): Outcome => {
   const { moduleId } = instance;
@@ -67,7 +71,7 @@ const equipOne = (
 
   const max = module.rank?.max ?? 0;
   const rank = instance.rank ?? max;
-  const equipped = equippedOf(module, instance, { rank: Math.min(rank, max), strength });
+  const equipped = equippedOf(module, instance, { ...scale, rank: Math.min(rank, max) });
   return rank > max
     ? { equipped, warning: { code: 'rankAboveMax', moduleId, rank, max } }
     : { equipped };

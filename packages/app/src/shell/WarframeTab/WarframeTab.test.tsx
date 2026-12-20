@@ -169,3 +169,11 @@ it('has ability range and duration only where a module scales with them (ABA-642
   expect(onChange.mock.lastCall?.[0].build.abilityDuration).toBe(1.45);
   expect(field('Ability range').value).toBe('100%');
 });
+
+it('has ability range alone for Seek (ABA-606)', () => {
+  if (felarx === undefined) throw new Error('No default build');
+  const modules = [...felarx.build.modules, { moduleId: 'seek' }];
+  renderTab({ ...felarx, build: { ...felarx.build, modules } });
+  expect(field('Ability range').value).toBe('100%');
+  expect(screen.queryByRole('textbox', { name: 'Ability duration' })).toBeNull();
+});
