@@ -3,6 +3,7 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 
 import { buildAttack } from '@/build/buildAttack';
 import type { Stacks } from '@/build/contributions';
+import { explosionsBy } from '@/build/deathExplosions';
 import type { Loadout } from '@/build/loadout';
 import { comboSetupOf } from '@/timeline/combo';
 import { cycleOf } from '@/timeline/cycle';
@@ -41,6 +42,7 @@ export const armedOf = (loadout: Loadout, arming: Arming): Armed => {
     cycle,
     strikes: strikesOf(loadout, attack, aimed),
     ...(thrown === undefined ? {} : { thrown: strikesOf(loadout, thrown, aimed) }),
+    ...explosionsBy(loadout),
     ...(combo === undefined ? {} : { combo }),
     ...(sniper === undefined ? {} : { sniper }),
     ...(hooked === undefined ? {} : { hooked }),

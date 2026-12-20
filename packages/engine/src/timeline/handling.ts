@@ -7,7 +7,7 @@ import { foeNow, foeOf } from './foes';
 import { rampAt } from './beam';
 import { strikesNow } from './combo';
 import { landed } from './landing';
-import { onDying } from './burst';
+import { onDying } from './dying';
 import { cleaved, type Swing } from './cleave';
 import { bounced, chained } from './jumps';
 import { pierced } from './pierce';

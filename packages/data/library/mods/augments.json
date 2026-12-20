@@ -4,6 +4,29 @@
   "source": "https://wiki.warframe.com/w/Module:Mods/data",
   "items": [
     {
+      "id": "acid-shells",
+      "name": "Acid Shells",
+      "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/Event/ProjectNightwatch/SobekNightwatchMod",
+      "source": "https://wiki.warframe.com/w/Acid_Shells",
+      "gameVersion": "45.0.5.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": [
+        "Enemies explode on death, dealing 450 Corrosive Damage (+45% Enemy Max Health) in a 10m radius."
+      ],
+      "compat": { "slots": ["primary"], "families": ["sobek"] },
+      "effects": [],
+      "deathExplosion": {
+        "damage": { "corrosive": 450 },
+        "health": { "share": 0.45, "type": "blast" },
+        "radius": 10,
+        "fallsOff": true
+      }
+    },
+    {
       "id": "amalgam-argonak-metal-auger",
       "name": "Amalgam Argonak Metal Auger",
       "uniqueName": "/Lotus/Upgrades/Mods/DualSource/Rifle/ArgonakDaggerMod",
@@ -1130,6 +1153,29 @@
       "effects": [{ "bucket": "magazine", "op": "STACKING_MULTIPLY", "value": 2 }]
     },
     {
+      "id": "thermagnetic-shells",
+      "name": "Thermagnetic Shells",
+      "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Event/CorpusArena/SupraCorpusArenaMod",
+      "source": "https://wiki.warframe.com/w/Thermagnetic_Shells",
+      "gameVersion": "45.0.5.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 2,
+      "polarity": "naramon",
+      "description": [
+        "Enemies explode on death, dealing 80 Magnetic Damage (+40% Enemy Max Health) in a 6m radius."
+      ],
+      "compat": { "slots": ["secondary"], "families": ["detron"] },
+      "effects": [],
+      "deathExplosion": {
+        "damage": { "magnetic": 80 },
+        "health": { "share": 0.4, "type": "blast" },
+        "radius": 6,
+        "fallsOff": true
+      }
+    },
+    {
       "id": "toxic-blight",
       "name": "Toxic Blight",
       "uniqueName": "/Lotus/Upgrades/Mods/Syndicate/MireMod",
@@ -1182,6 +1228,29 @@
           "condition": { "trigger": "whileInvisible", "target": "self" }
         }
       ]
+    },
+    {
+      "id": "vulcan-blitz",
+      "name": "Vulcan Blitz",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Event/ProjectNightwatch/JatKittagNightwatchMod",
+      "source": "https://wiki.warframe.com/w/Vulcan_Blitz",
+      "gameVersion": "45.0.5.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": [
+        "Enemies explode on death, dealing 300 Blast Damage (+60% Enemy Max Health) in a 6m radius."
+      ],
+      "compat": { "slots": ["melee"], "families": ["jat-kittag"] },
+      "effects": [],
+      "deathExplosion": {
+        "damage": { "blast": 300 },
+        "health": { "share": 0.6, "type": "blast" },
+        "radius": 6,
+        "fallsOff": true
+      }
     },
     {
       "id": "wild-frenzy",

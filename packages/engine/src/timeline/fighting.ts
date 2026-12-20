@@ -1,6 +1,7 @@
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { Stacks } from '@/build/contributions';
+import type { Exploding } from '@/build/deathExplosions';
 import type { CollectedRefill, Conditional, Source } from '@/build/types';
 import type { Targeting } from '@/group/targeting';
 import type { Roller } from '@/resolve/roller';
@@ -69,7 +70,8 @@ export type Fighting = {
 export type Armed = Pick<
   Setup,
   'cycle' | 'strikes' | 'thrown' | 'combo' | 'sniper' | 'swings' | 'rotation' | 'hooked' | 'melee'
->;
+> &
+  Pick<Setup, 'explosionsOf'>;
 
 /** The build's conditionals, if some earn stacks, and the firing mode at each stack count (BIBLE §13). */
 export type Switching = {
@@ -102,6 +104,8 @@ export type Setup = {
   readonly strikes: readonly Strike[];
   /** What each reload throws as it starts: the Catabolysts' grenade (ABA-459). Absent: nothing. */
   readonly thrown?: readonly Strike[];
+  /** What an enemy it kills explodes with, by its max health (ABA-640). Absent: nothing. */
+  readonly explosionsOf?: (maxHealth: number) => readonly Exploding[];
   /** A melee weapon's combo, and its strikes at each count. Absent: any other weapon. */
   readonly combo?: ComboSetup;
   /** A sniper rifle's shot combo, and its strikes at each count. Absent: none, or from the hip. */

@@ -41,7 +41,11 @@ export const onTick = (context: Context, state: Fighting, event: Placed<ProcTick
   const combo = tickedCombo(context, state, { kind: 'procTick', at, proc });
   return {
     state: { ...withFoe(state, index, { enemy, pulsing: started.pulsing }), ...combo },
-    next: placedOn(index, [...deathOf(enemy, at), ...nextTick(proc, proc.later), ...started.next]),
+    next: placedOn(index, [
+      ...deathOf(enemy, at, proc.built),
+      ...nextTick(proc, proc.later),
+      ...started.next,
+    ]),
   };
 };
 
@@ -56,7 +60,11 @@ export const onFuse = (context: Context, state: Fighting, event: Placed<FuseEnd>
   const started = pulsesStarted(after.state, now.pulsing);
   return {
     state: withFoe(state, enemy, { enemy: after.state, pulsing: started.pulsing }),
-    next: placedOn(enemy, [...deathOf(after.state, at), ...ticks, ...started.next]),
+    next: placedOn(enemy, [
+      ...deathOf(after.state, at, event.dot.built),
+      ...ticks,
+      ...started.next,
+    ]),
   };
 };
 
@@ -79,7 +87,7 @@ export const onPulse = (context: Context, state: Fighting, event: Placed<PulseTi
   const started = pulsesStarted(enemy, stopped);
   const handled = {
     state: withFoe(state, index, { enemy, pulsing: started.pulsing }),
-    next: placedOn(index, [...deathOf(enemy, at), ...next, ...started.next]),
+    next: placedOn(index, [...deathOf(enemy, at, pulse.built), ...next, ...started.next]),
   };
   return pulsedAround(context, handled, { from: index, pulse, host });
 };

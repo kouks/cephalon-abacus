@@ -1,3 +1,4 @@
+import type { BuiltAttack } from '@/build/buildAttack';
 import type { Source } from '@/build/types';
 
 import type { Bursts } from './burst';
@@ -7,7 +8,12 @@ import type { PulseTick } from './pulse';
 import type { ProcTick } from './ticking';
 
 /** Its health is gone: nothing else happens to it, and the fight ends once every enemy's is. */
-export type EnemyDeath = { readonly kind: 'enemyDeath'; readonly at: number };
+export type EnemyDeath = {
+  readonly kind: 'enemyDeath';
+  readonly at: number;
+  /** The attack that killed it, itself or by a status. Absent: a part of its own blew it up (§11). */
+  readonly by?: BuiltAttack;
+};
 
 /**
  * What happens to one enemy of the fight: an explosion a shot set off going off (ABA-412), a DoT

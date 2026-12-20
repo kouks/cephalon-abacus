@@ -97,7 +97,7 @@ export type Setting = {
 /** The scenario's enemy, a group of one at its distance, as a fight starts (BIBLE §18). */
 const aloneOf = (scenario: Scenario, { loadout, roller }: Omit<Setting, 'attackId'>): Foe => {
   const { library } = loadout;
-  const { target, defence, stats } = enemyOf(scenario.enemy, library, loadout.collected);
+  const { target, defence, stats, health } = enemyOf(scenario.enemy, library, loadout.collected);
   const fight = {
     target,
     defence: { ...defence, gated: false },
@@ -114,7 +114,8 @@ const aloneOf = (scenario: Scenario, { loadout, roller }: Omit<Setting, 'attackI
   const start = { ...fresh, ...startingOf(scenario, loadout, fresh) };
   // A built-in target, as the neutral dummy, is one of the rest.
   const role = roleOf(library.enemies.get(scenario.enemy.id) ?? {});
-  return { id: scenario.enemy.id, fight, start, place: { x: 0, y: scenario.distance }, role };
+  const place = { x: 0, y: scenario.distance };
+  return { id: scenario.enemy.id, fight, start, place, role, health };
 };
 
 /** The scenario's firing mode against its enemy, as a fight starts (BIBLE §9). */

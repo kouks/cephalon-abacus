@@ -1715,6 +1715,88 @@
           }
         ]
       }
+    },
+    {
+      "module": "combustion-beam",
+      "reason": "Its text is an explosion, not a bonus. Its page: 600 Blast in 18 m at max rank, 100 and 3 m a rank, with no status, raised only by faction damage, extra hits and what the enemy takes more of. \"'''100%''' falloff\" is read as falling to nothing at its radius, as Acid Shells' and its like do (ABA-640).",
+      "fields": {
+        "compat": { "slots": ["primary"], "tags": ["BEAM"] },
+        "deathExplosion": {
+          "damage": {
+            "blast": 600
+          },
+          "radius": 18,
+          "radiusByRank": true,
+          "fallsOff": true
+        },
+        "effects": []
+      }
+    },
+    {
+      "module": "acid-shells",
+      "reason": "Its text is an explosion, not a bonus. Its page: 450 Corrosive and 45% of the dead enemy's max health as Blast in 10 m at max rank, with \"linear damage falloff from 100% to 0%\", no status and no crit. The health that the Steel Path adds doesn't count: \"In SP it will only deal 18% of max hp\". Hotfix 44.1.3: an enemy the explosion kills doesn't explode, nor does one its extra hits' statuses kill (ABA-640).",
+      "fields": {
+        "compat": {
+          "slots": ["primary"],
+          "families": ["sobek"]
+        },
+        "deathExplosion": {
+          "damage": {
+            "corrosive": 450
+          },
+          "health": {
+            "share": 0.45,
+            "type": "blast"
+          },
+          "radius": 10,
+          "fallsOff": true
+        },
+        "effects": []
+      }
+    },
+    {
+      "module": "vulcan-blitz",
+      "reason": "Its text is an explosion, not a bonus. Its page: 300 Blast and 60% of the dead enemy's max health in 6 m at max rank, with \"linear damage falloff from 100% to 0%\". The rest is as Acid Shells' (ABA-640).",
+      "fields": {
+        "compat": {
+          "slots": ["melee"],
+          "families": ["jat-kittag"]
+        },
+        "deathExplosion": {
+          "damage": {
+            "blast": 300
+          },
+          "health": {
+            "share": 0.6,
+            "type": "blast"
+          },
+          "radius": 6,
+          "fallsOff": true
+        },
+        "effects": []
+      }
+    },
+    {
+      "module": "thermagnetic-shells",
+      "reason": "Its text is an explosion, not a bonus. Its page: 80 Magnetic and 40% of the dead enemy's max health as Blast in 6 m at max rank, with \"linear damage falloff from 100% to 0%\". The rest is as Acid Shells' (ABA-640).",
+      "fields": {
+        "compat": {
+          "slots": ["secondary"],
+          "families": ["detron"]
+        },
+        "deathExplosion": {
+          "damage": {
+            "magnetic": 80
+          },
+          "health": {
+            "share": 0.4,
+            "type": "blast"
+          },
+          "radius": 6,
+          "fallsOff": true
+        },
+        "effects": []
+      }
     }
   ],
   "leftOut": [

@@ -1,11 +1,10 @@
 import type { Target } from '@/resolve/target';
 
 import { aroundOf, tickedOn } from './around';
-import type { EnemyDeath, Placed } from './events';
-import { placedOn } from './events';
+import type { Placed } from './events';
 import type { Context, Fighting } from './fighting';
-import { foeNow, foeOf, onDeath } from './foes';
-import { type Burst, burstsOf } from './fuse';
+import { foeOf } from './foes';
+import type { Burst } from './fuse';
 import { oneTickOf } from './pulse';
 import type { Handled } from './reached';
 import type { Ticking } from './ticking';
@@ -42,13 +41,4 @@ export const onBurst = (context: Context, state: Fighting, event: Placed<Bursts>
     },
     { state, next: [] },
   );
-};
-
-/** An enemy's death, and the stacks on it that go off as it dies, bursting on the others (BIBLE §8). */
-export const onDying = (context: Context, state: Fighting, event: Placed<EnemyDeath>) => {
-  const died = onDeath(context, state, event);
-  if (died.isOver === true) return died;
-  const { at, enemy } = event;
-  const bursts = burstsAt(context, burstsOf({ ...foeNow(state, enemy).enemy, at }), at);
-  return { ...died, next: [...died.next, ...placedOn(enemy, bursts)] };
 };

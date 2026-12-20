@@ -37,6 +37,27 @@
       "effects": []
     },
     {
+      "id": "combustion-beam",
+      "name": "Combustion Beam",
+      "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponBeamExplodeOnDeath",
+      "source": "https://wiki.warframe.com/w/Combustion_Beam",
+      "gameVersion": "45.0.5.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["Enemies killed explode, dealing 600 Damage shortly after death."],
+      "compat": { "slots": ["primary"], "tags": ["BEAM"] },
+      "effects": [],
+      "deathExplosion": {
+        "damage": { "blast": 600 },
+        "radius": 18,
+        "radiusByRank": true,
+        "fallsOff": true
+      }
+    },
+    {
       "id": "hunter-munitions",
       "name": "Hunter Munitions",
       "uniqueName": "/Lotus/Upgrades/Mods/Sets/Hunter/PrimaryHunterMunitionsMod",

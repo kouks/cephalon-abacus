@@ -14,6 +14,8 @@ export type Foe = {
   readonly start: EnemyState;
   /** Where it stands, in metres: the player at the origin, facing along y. */
   readonly place: Point;
+  /** Its max health, without what the Steel Path adds (ABA-640). */
+  readonly health: number;
   /** What value targeting makes of it (BIBLE §18). */
   readonly role: Role;
 };

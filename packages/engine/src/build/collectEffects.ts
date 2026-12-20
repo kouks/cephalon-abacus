@@ -11,6 +11,7 @@ import { collectConverts, formConverts } from './converts';
 import { findWeapon, withEvolutions } from './incarnon';
 import { procsBrought } from './inflicts';
 import { findConditionals } from './conditionals';
+import { collectExplosions } from './deathExplosions';
 import type { Equipped } from './equip';
 import { equip } from './equip';
 import { applyLocks } from './locks';
@@ -122,7 +123,7 @@ export const collectEffects = (
     effects: free.effects,
     spawns: spawned.spawns,
     ...{ ...reloadsOf(equipped), buffs: buffsOn(equipped, spawned.spawns, weapon) },
-    ...procsBrought(equipped, weapon, library),
+    ...{ ...procsBrought(equipped, weapon, library), ...collectExplosions(equipped) },
     converts: [...formConverts(weapon), ...collectConverts(equipped, enemy, library)],
     conditionals: switches.conditionals,
     warnings: [
