@@ -20,6 +20,8 @@ export const attackFlagSchema = z.enum([
   'slide',
   /** A melee slam or heavy slam: what Seismic Wave's damage reaches (ABA-502). */
   'slam',
+  /** A slam that a swing of a stance lands: no bonus to base damage reaches it (T-103). The engine sets it. */
+  'stanceSlam',
   /** A glaive's bounce explosion, which Volatile Rebound's chance sets off (ABA-442). */
   'bounce',
   /** A heavy attack the combo multiplier doesn't reach, though it spends it: Argo & Vel's (ABA-471). */
