@@ -88,11 +88,17 @@ describe('a fight over time (BIBLE §9)', () => {
     expect(fight.trace).toHaveLength(9);
   });
 
-  it('can be over with the first shot, at 0 s', () => {
+  it('can be over with the first shot, at 0 s, and last as long as that shot (ABA-643)', () => {
     const fragile = { ...TARGET, baseHealth: 50 };
-    const fight = simulateBuild({ attacks: [PLAIN], enemies: [fragile], scenario: ON_TARGET });
+    const setup = { attacks: [PLAIN], enemies: [fragile] };
+    const fight = simulateBuild({ ...setup, scenario: ON_TARGET });
     expect(fight.timeToKill).toBe(0);
-    expect(fight.series.direct).toEqual([ON_GRINEER]);
+    expect(fight.lasted).toBe(1 / 8);
+    expect(fight.series.direct).toEqual([ON_GRINEER, 0]);
+    const drawn = simulateBuild({ ...setup, scenario: { ...ON_TARGET, mode: 'montecarlo' } });
+    expect(drawn.spread?.dps.median).toBeCloseTo(8 * ON_GRINEER, 9);
+    const short = simulateBuild({ ...setup, scenario: { ...ON_TARGET, duration: 0.1 } });
+    expect(short.lasted).toBe(0.1);
   });
 
   it('puts each hit in the tenth of a second it lands in, the last at the end in the last', () => {
