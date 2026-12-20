@@ -42,6 +42,9 @@ export const count = style({
   fontWeight: theme.weight.regular,
 });
 
+/** A ring on a tab is inside it, clear of its rule: a dialog's body clips what is past its edge. */
+export const INSIDE_TAB = '-6px';
+
 /** The chosen tab has primary text and an accent rule under it. */
 export const tab = style([
   focusRing,
@@ -55,6 +58,7 @@ export const tab = style([
     color: theme.color.text.muted,
     cursor: 'pointer',
     selectors: {
+      '&[data-focus-visible]': { outlineOffset: INSIDE_TAB },
       '&[data-hovered]': { color: theme.color.text.primary },
       '&[data-selected]': {
         borderBottomColor: theme.color.accent.base,

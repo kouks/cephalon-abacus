@@ -1,6 +1,7 @@
 import { globalStyle } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
+import { INSIDE_TAB } from '@/ui/Tabs/Tabs.css';
 
 /** On the control the tutorial's step means: the look a mod slot gives the next one. */
 export const RING = 'data-tutorial-ring';
@@ -17,3 +18,5 @@ const FLUSH = ['results', 'conditionals', 'buffs', 'buff-list', 'graph', 'lanes'
 globalStyle(FLUSH.map((mark) => `[data-tutorial="${mark}"][${RING}]`).join(', '), {
   outlineOffset: '-4px',
 });
+
+globalStyle(`[role="tab"][${RING}]`, { outlineOffset: INSIDE_TAB });
