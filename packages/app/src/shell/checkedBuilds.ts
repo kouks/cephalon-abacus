@@ -6,6 +6,7 @@ import type { Layout } from '@/mods/layout';
 import { type Build, type Builds, DEFAULT_BUILDS, withSlots } from './builds';
 import { archivedOf } from './archive';
 import { comparisonsOf, isComparison } from './comparisons';
+import { withOwnSwitches } from './ownSwitches';
 import { type Target, targetOf, withTarget } from './targets';
 import type { WarframeLayout } from './warframe';
 
@@ -80,7 +81,10 @@ const checkedBuild = (kept: Build, library: Library) => {
   return { build: withSlots(fewer, slots.layout), gone };
 };
 
-/** The builds on a weapon the library has, each without the modules it lacks, and what went. */
+/**
+ * The builds on a weapon the library has, each without the modules it lacks and the switches set on
+ * what isn't in it, and what went.
+ */
 const checkedBuilds = (state: Builds, library: Library) => {
   const onWeapons = state.builds.filter(({ build }) => library.weapons.has(build.weaponId));
   const weaponsGone = state.builds
@@ -88,7 +92,7 @@ const checkedBuilds = (state: Builds, library: Library) => {
     .map(({ build }) => build.weaponId);
   const checked = onWeapons.map((build) => checkedBuild(build, library));
   return {
-    builds: checked.map(({ build }) => build),
+    builds: checked.map(({ build }) => withOwnSwitches(build)),
     gone: [...weaponsGone, ...checked.flatMap(({ gone }) => gone)],
   };
 };
@@ -112,8 +116,9 @@ const selectedIn = (state: Builds, builds: readonly Build[], archived: readonly 
 
 /**
  * The builds the browser kept, or a link carried, without what this library lacks: a build on a
- * weapon it lacks, a module, and an enemy, for which the default one stands in, in any tab. Without a library
- * yet, or where it lacks nothing, the same builds, so the scenario made of them stays the same.
+ * weapon it lacks, a module, and an enemy, for which the default one stands in, in any tab; and
+ * without the switches of what came off a build. Without a library yet, or where nothing goes, the
+ * same builds, so the scenario made of them stays the same.
  */
 export const checkedIn = (state: Builds, library: Library | undefined): Checked => {
   if (library === undefined) return { state, dropped: NOTHING };
@@ -123,7 +128,10 @@ export const checkedIn = (state: Builds, library: Library | undefined): Checked 
   const dropped = [
     ...new Set([...gone, ...comparisons.flatMap((each) => each.gone), ...enemyGone]),
   ];
-  if (dropped.length === 0) return { state, dropped: NOTHING };
+  if (dropped.length === 0) {
+    const isSame = builds.every((build, at) => build === state.builds[at]);
+    return { state: isSame ? state : { ...state, builds }, dropped: NOTHING };
+  }
   const kept = builds.length > 0 ? builds : DEFAULT_BUILDS.builds;
   const archived = archivedIn(state, kept);
   const shelf = state.archived === undefined ? {} : { archived };

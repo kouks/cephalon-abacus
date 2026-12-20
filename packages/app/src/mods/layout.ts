@@ -44,11 +44,16 @@ export const freeSlotFor = (layout: Layout, mod: Module): SlotId | undefined => 
   return mod.exilus === true && free('exilus') ? 'exilus' : undefined;
 };
 
+/** Whether what a build has fits a weapon: a mod, an arcane or a buff. */
+export const isFitting =
+  (weapon: Weapon, library: Library) =>
+  (instance: ModuleInstance | undefined): boolean => {
+    const mod = instance === undefined ? undefined : library.modules.get(instance.moduleId);
+    return mod !== undefined && fits(mod, weapon);
+  };
+
 /** The layout on another weapon: the modules that don't fit it come out. */
-export const fittingOn = (layout: Layout, weapon: Weapon, library: Library): Layout =>
-  Object.fromEntries(
-    Object.entries(layout).filter(([, instance]) => {
-      const mod = instance === undefined ? undefined : library.modules.get(instance.moduleId);
-      return mod !== undefined && fits(mod, weapon);
-    }),
-  );
+export const fittingOn = (layout: Layout, weapon: Weapon, library: Library): Layout => {
+  const isOn = isFitting(weapon, library);
+  return Object.fromEntries(Object.entries(layout).filter(([, instance]) => isOn(instance)));
+};

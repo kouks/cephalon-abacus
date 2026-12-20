@@ -9,6 +9,7 @@ import { library, weaponOf } from '@/testing/library';
 import { addBuild, type Builds, DEFAULT_BUILDS, shownBuild, withShown, withSlots } from './builds';
 import { checkedIn } from './checkedBuilds';
 import { targetOf } from './targets';
+import { withWeapon } from './withWeapon';
 
 const SERRATION = { moduleId: 'serration', rank: 10 };
 const GONE = { moduleId: 'primed-nothing' };
@@ -45,6 +46,35 @@ describe('builds checked against the library', () => {
     expect(braton.build.modules).toEqual([SERRATION, vigor, { moduleId: 'roar' }]);
     // Each id once, however many places lacked it.
     expect(dropped).toEqual(['primed-nothing']);
+  });
+
+  it('lose the switches of what came off, and keep the rest (ABA-631)', () => {
+    const on = (sourceId: string) => ({
+      sourceId,
+      trigger: 'onKill' as const,
+      state: 'off' as const,
+    });
+    const braton = shownBuild(addBuild(DEFAULT_BUILDS, weaponOf('braton')));
+    const buffs = [{ moduleId: 'roar' }];
+    const merciless = withSlots(
+      { ...braton, buffs },
+      { arcane: { moduleId: 'primary-merciless' } },
+    );
+    const overrides = ['braton', 'primary-merciless', 'fatal-affliction', 'roar'].map(on);
+    const evolutions = ['fatal-affliction'];
+    const conditionals = { all: 'on' as const, overrides };
+    const set = { ...merciless, build: { ...merciless.build, evolutions, conditionals } };
+    const left = (build: typeof braton) => {
+      const { state, dropped } = checkedIn(
+        withShown(DEFAULT_BUILDS, { ...build, id: '1' }),
+        library,
+      );
+      expect(dropped).toEqual([]);
+      return shownBuild(state).build.conditionals.overrides.map(({ sourceId }) => sourceId);
+    };
+    expect(left(set)).toEqual(['braton', 'primary-merciless', 'fatal-affliction', 'roar']);
+    expect(left(withSlots(set, {}))).toEqual(['braton', 'fatal-affliction', 'roar']);
+    expect(left(withWeapon(set, weaponOf('athodai-prime'), library))).toEqual(['roar']);
   });
 
   it('lose a build on a weapon it lacks, and show the first where that one was on screen', () => {
