@@ -9,8 +9,8 @@ import { Icon } from '@/ui/Icon/Icon';
 import { ImageDrop } from '@/ui/ImageDrop/ImageDrop';
 
 import type { Build } from '../builds';
-import type { ReviewTile } from '../screenshotBuild';
 import { MOD_SLOTS } from '../screenshotSlots';
+import type { ReviewTile } from '../screenshotTiles';
 import * as styles from './ImportDialog.css';
 import { useImportDialog } from './ImportDialog.hooks';
 
@@ -44,11 +44,12 @@ const Heading = ({ from, to }: Review['weapons']) => (
 );
 
 /** A slot's mod on its material, or a dashed tile; its slot and an inexact read for screen readers. */
-const Tile = ({ label, item, isExact }: ReviewTile) => {
+const Tile = ({ label, item, isExact, isRiven = false }: ReviewTile) => {
   if (item === undefined)
     return (
       <li className={styles.empty}>
-        <span className={control.hidden}>{label}: empty</span>
+        <span className={control.hidden}>{isRiven ? `${label}: ` : `${label}: empty`}</span>
+        {isRiven && <span className={styles.name}>Riven</span>}
       </li>
     );
   const material = styles.materials[materialOf(item)];
@@ -81,8 +82,9 @@ const Tiles = ({ tiles }: TilesProps) => (
   </div>
 );
 
-const Lines = ({ tiles, leftOut }: TilesProps & Pick<Review, 'leftOut'>) => {
+const Lines = ({ tiles, stance, leftOut }: TilesProps & Pick<Review, 'stance' | 'leftOut'>) => {
   const hasLegend = tiles.some(({ isExact }) => !isExact);
+  const riven = tiles.find(({ isRiven }) => isRiven);
   return (
     <ul className={hasLegend ? styles.legendLines : styles.lines}>
       {hasLegend && (
@@ -92,6 +94,10 @@ const Lines = ({ tiles, leftOut }: TilesProps & Pick<Review, 'leftOut'>) => {
           </span>
           Closest match to what was read: check it
         </li>
+      )}
+      {stance !== undefined && <li>{stance}</li>}
+      {riven !== undefined && (
+        <li>{riven.label} holds a riven you haven’t saved: it stays empty till you add it</li>
       )}
       {leftOut !== undefined && <li>{leftOut}</li>}
       <li>Ranks aren’t read: each mod goes in at max rank</li>
@@ -133,7 +139,7 @@ export const ImportDialog = (props: ImportDialogProps) => {
         <>
           <Heading {...dialog.weapons} />
           <Tiles tiles={dialog.tiles} />
-          <Lines tiles={dialog.tiles} leftOut={dialog.leftOut} />
+          <Lines tiles={dialog.tiles} stance={dialog.stance} leftOut={dialog.leftOut} />
         </>
       )}
     </Dialog>

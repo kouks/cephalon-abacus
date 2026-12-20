@@ -37,6 +37,23 @@ describe('rivenStatsIn (ABA-110)', () => {
     ]);
   });
 
+  it('reads a label that wraps past the art’s marks between its lines (ABA-354)', () => {
+    expect(rivenStatsIn('+277.9% Weak Point\n#\n! |\nDamage\n+129% Multishot')).toEqual([
+      { stat: 'weakPointDamage', value: 2.779 },
+      { stat: 'multishot', value: 1.29 },
+    ]);
+  });
+
+  it('takes no bare number for a stat’s, nor a stat’s line for a label’s end (ABA-354)', () => {
+    const noise =
+      '6 Yas\n15 xa\n~ Ti\n+91.4% Fire Rate\n-3% e\n+129% Multishot\n0.57 Damage to Infested';
+    expect(rivenStatsIn(noise)).toEqual([
+      { stat: 'fireRate', value: 0.914 },
+      { stat: 'multishot', value: 1.29 },
+      { stat: 'infested', value: 0.57 },
+    ]);
+  });
+
   it('drops what OCR found either side of a stat: the card’s art, the rest of the screen', () => {
     expect(rivenStatsIn('=| +111.3% Toxin eo\nEquip +87.2% Critical Chance')).toEqual([
       { stat: 'toxin', value: 1.113 },

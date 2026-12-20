@@ -21,13 +21,14 @@ export type Blocks = readonly {
 type Word = Line['words'][number];
 
 /**
- * A word's parts either side of a "/", each over its letters' share of the word's box: the
- * arsenal's title runs its tab and the weapon's name together, "UPGRADES/AKARIUS" (ABA-372).
+ * A word's parts either side of a "/" or "-", each over its letters' share of the word's box: the
+ * arsenal's title runs its tab and the weapon's name together, "UPGRADES/AKARIUS" (ABA-372), and a
+ * riven's name wraps at its hyphen, "Acri-plagadra" (ABA-354).
  */
 const partsOf = ({ text, bbox }: Word): readonly Word[] => {
   const letter = (bbox.x1 - bbox.x0) / text.length;
   let x0 = bbox.x0;
-  return text.split('/').flatMap((part) => {
+  return text.split(/[/-]/u).flatMap((part) => {
     const box = { ...bbox, x0, x1: x0 + part.length * letter };
     x0 = box.x1 + letter;
     return part === '' ? [] : [{ text: part, bbox: box }];

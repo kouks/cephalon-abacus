@@ -5,6 +5,7 @@ import { expect, it, vi } from 'vitest';
 import { must } from '@abacus/data/assert';
 
 import { cardWords, SICARUS_ARSENAL } from '@/testing/arsenal';
+import { PRAEDOS_SHOT } from '@/testing/arsenalShots';
 import { library } from '@/testing/library';
 
 import { DEFAULT_BUILDS, withSlots } from '../builds';
@@ -67,6 +68,17 @@ it('names the weapon it changes to, and what it leaves out', async () => {
   const heading = await screen.findByRole('heading', { level: 3 });
   expect(heading.textContent).toBe('Felarx replaced by Sicarus');
   expect(screen.getByText('Left out, as it doesn’t fit the Sicarus: Serration')).toBeTruthy();
+});
+
+it('shows the slot of a riven not saved, and a melee weapon’s stance (ABA-354)', async () => {
+  dialog({ readWords: () => Promise.resolve(PRAEDOS_SHOT) });
+  await upload();
+  await screen.findByRole('list', { name: 'Mods' });
+  expect(tilesIn('Mods').at(-1)).toBe('Slot 8: Riven');
+  expect(screen.getByText('Stance: Sovereign Outcast')).toBeTruthy();
+  expect(
+    screen.getByText('Slot 8 holds a riven you haven’t saved: it stays empty till you add it'),
+  ).toBeTruthy();
 });
 
 it('replaces the build with the one read, each mod at its max rank', async () => {

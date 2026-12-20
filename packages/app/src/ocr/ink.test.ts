@@ -37,6 +37,7 @@ it('leaves every pixel opaque', () => {
   expect(pixels.filter((_, at) => at % 4 === 3).every((alpha) => alpha === 255)).toBe(true);
 });
 
-it('scales a riven card three times, a 1440p screenshot by half again, a 4K one not at all', () => {
-  expect([scaleOf(321), scaleOf(2560), scaleOf(3840)]).toEqual([3, 1.5625, 1.0416666666666667]);
+it('scales a riven’s card, or the arsenal, to the size its text reads best at (ABA-354)', () => {
+  expect([scaleOf(331, 447), scaleOf(500, 675), scaleOf(900, 1200)]).toEqual([2.2, 1.5, 1]);
+  expect([scaleOf(2560, 1440), scaleOf(3840, 2160)]).toEqual([1.5625, 1.0416666666666667]);
 });

@@ -107,8 +107,14 @@ export const inkOf = (pixels: Uint8ClampedArray, width: number) => {
   }
 };
 
-/** At most three times as large, while it stays this wide: a riven's card, cropped, reads at 3×. */
-const WIDEST = 4000;
+/**
+ * The sizes Tesseract reads best, its capitals about 30 px high (ABA-354): the arsenal this wide, a
+ * riven's card, cropped, this wide. Smaller, it loses digits; larger, it reads the card's art.
+ */
+const ARSENAL_WIDTH = 4000;
+const CARD_WIDTH = 750;
+const MOST = 2.2;
 
-/** How much to scale an image up before reading it. */
-export const scaleOf = (width: number) => Math.min(3, Math.max(1, WIDEST / width));
+/** How much to scale an image up before reading it: one taller than wide is a card. */
+export const scaleOf = (width: number, height: number) =>
+  Math.min(MOST, Math.max(1, (height > width ? CARD_WIDTH : ARSENAL_WIDTH) / width));
