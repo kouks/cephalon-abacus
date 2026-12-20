@@ -83,9 +83,11 @@ const Pickers = (section: Section) => (
       weapon={section.weapon}
       modules={section.modules}
       equipped={section.equipped}
+      inSlot={section.grid.arcane.equipped}
       isOpen={section.isArcaneOpen}
       onOpenChange={section.handleArcaneOpen}
       onPick={section.handleArcane}
+      onRemove={section.handleRemoveArcane}
     />
     <RivenDialog
       {...section.riven}

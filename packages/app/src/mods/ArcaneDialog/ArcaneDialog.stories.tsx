@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { fn } from 'storybook/test';
+import { fn, userEvent } from 'storybook/test';
 
 import { library, moduleOf, weaponOf } from '@/testing/library';
 import { Button } from '@/ui/Button/Button';
@@ -28,10 +28,12 @@ const meta = {
   args: {
     weapon: weaponOf('felarx'),
     modules: [...library.modules.values()],
-    equipped: [],
+    equipped: [moduleOf('primary-merciless')],
+    inSlot: { mod: moduleOf('primary-merciless'), rank: 5 },
     isOpen: true,
     onOpenChange: fn(),
     onPick: fn(),
+    onRemove: fn(),
   },
   render: (args) => <Opener {...args} />,
 } satisfies Meta<typeof ArcaneDialog>;
@@ -40,12 +42,26 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Felarx's arcanes: a click or Enter picks one and closes the dialog. */
-export const Primary: Story = {};
+const EMPTY = { equipped: [], inSlot: undefined };
 
-/** The one on is left out: picking another replaces it. */
-export const OneOn: Story = { args: { equipped: [moduleOf('primary-merciless')] } };
+/** The arcane on comes first, left out of the list: picking another replaces it. */
+export const FilledSlot: Story = {};
 
-export const Secondary: Story = { args: { weapon: weaponOf('laetum') } };
+export const EmptySlot: Story = { args: EMPTY };
 
-export const NothingFits: Story = { args: { modules: [] } };
+/** Found by text, by name or by a group's title: Enter picks the first. */
+export const Searched: Story = {
+  play: async () => {
+    await userEvent.keyboard('reload');
+  },
+};
+
+export const NothingFound: Story = {
+  play: async () => {
+    await userEvent.keyboard('serration');
+  },
+};
+
+export const Secondary: Story = { args: { ...EMPTY, weapon: weaponOf('laetum') } };
+
+export const NothingFits: Story = { args: { ...EMPTY, modules: [] } };

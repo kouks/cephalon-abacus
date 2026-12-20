@@ -10,6 +10,8 @@ import * as styles from './SearchField.css';
 export type SearchFieldProps = FieldProps & {
   readonly value?: string;
   readonly onChange?: (value: string) => void;
+  /** Enter in it: picks the first it found. */
+  readonly onSubmit?: () => void;
   readonly placeholder?: string;
   /** Focused as it shows: a list's search, as its popover opens. */
   readonly autoFocus?: boolean;
@@ -20,12 +22,12 @@ export type SearchFieldProps = FieldProps & {
  * everyone else. Escape clears it.
  */
 export const SearchField = (props: SearchFieldProps) => {
-  const { label, value, onChange, placeholder, autoFocus } = props;
+  const { label, value, onChange, onSubmit, placeholder, autoFocus } = props;
   return (
     <AriaSearchField
       className={`${control.field} ${styles.root}`}
       {...fieldStateOf(props)}
-      {...defined({ value, onChange, autoFocus })}
+      {...defined({ value, onChange, onSubmit, autoFocus })}
     >
       <Label className={control.hidden}>{label}</Label>
       <Group className={control.box}>
