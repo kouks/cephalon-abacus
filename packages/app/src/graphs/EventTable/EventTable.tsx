@@ -116,7 +116,7 @@ export const EventTable = (props: EventTableProps) => {
   return (
     // A phone scrolls its columns sideways in their own box, which is a stop by keyboard for it.
     <div className={scroll} role="region" aria-label={props.label} tabIndex={0}>
-      <table className={table} aria-label={props.label}>
+      <table className={table} aria-label={props.label} data-tutorial="events">
         <thead>
           <tr>
             {columns.map((column) => (

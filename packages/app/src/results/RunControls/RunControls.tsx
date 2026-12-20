@@ -35,7 +35,7 @@ export type RunControlsProps = {
 export const RunControls = (props: RunControlsProps) => {
   const { strategy, length, monteCarlo, note, progress } = useRunControls(props);
   return (
-    <div className={styles.controls}>
+    <div className={styles.controls} data-tutorial="run">
       <SegmentedControl {...strategy} />
       <NumberField {...length} />
       {monteCarlo === undefined ? (

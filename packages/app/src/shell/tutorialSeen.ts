@@ -1,7 +1,7 @@
 import type { Scenario } from '@abacus/data/schema/scenario';
 import type { AttackMetrics, SimulationResult } from '@abacus/engine';
 
-import type { Seen } from '@/tutorial/steps';
+import type { Seen, Sights } from '@/tutorial/step';
 
 import type { Build } from './builds';
 
@@ -27,8 +27,8 @@ const hasConditionals = ({ shown, attacks }: OnScreen) => {
   );
 };
 
-/** What the tutorial's steps read of the screen. */
-export const seenOf = (screen: OnScreen): Seen => {
+/** What the tutorial's steps read of the build and its fight. */
+export const seenOf = (screen: OnScreen): Omit<Seen, keyof Sights> => {
   const { shown, scenario, run } = screen;
   const { all, overrides } = shown.build.conditionals;
   return {

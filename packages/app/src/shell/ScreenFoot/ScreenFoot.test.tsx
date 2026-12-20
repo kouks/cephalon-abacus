@@ -1,5 +1,5 @@
 import { must } from '@abacus/data/assert';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it } from 'vitest';
 
@@ -115,4 +115,33 @@ it('stays done when what did it is taken off', async () => {
   show(withModules({ 0: 'hells-chamber' }));
   show(BARE);
   expect(heading()).toBe('Four more');
+});
+
+it('is done once the target dialog has been open and is closed, since it was started', async () => {
+  renderFoot();
+  const target = document.createElement('div');
+  document.body.append(target);
+  const setOpen = (isOpen: boolean) => {
+    target.toggleAttribute('data-tutorial', isOpen);
+    if (isOpen) target.dataset['tutorial'] = 'target-dialog';
+  };
+  // Open and closed before the tutorial starts: that doesn't count.
+  setOpen(true);
+  setOpen(false);
+  await press('Tutorial');
+  expect(heading()).toBe('Pick a target');
+  setOpen(true);
+  await waitFor(() => {
+    expect(heading()).toBe('Pick a target');
+  });
+  setOpen(false);
+  await waitFor(() => {
+    expect(heading()).toBe('The numbers');
+  });
+  target.remove();
+  // To the end and over again: the target is to pick again.
+  while (bar() !== null)
+    await userEvent.click(screen.getByRole('button', { name: /^(Next|Skip step)$/ }));
+  await press('Tutorial');
+  expect(heading()).toBe('Pick a target');
 });

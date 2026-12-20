@@ -1,4 +1,5 @@
-import { type Seen, type Step, STEPS } from './steps';
+import type { Seen, Step } from './step';
+import { STEPS } from './steps';
 
 /** How a step was passed: by doing or reading it, or by Skip step. */
 export type Outcome = 'done' | 'skipped';

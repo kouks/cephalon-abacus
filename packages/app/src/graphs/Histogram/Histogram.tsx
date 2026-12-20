@@ -49,7 +49,7 @@ const Over = ({ picked, rest }: Pick<ReturnType<typeof useHistogram>, 'picked' |
 export const Histogram = (props: HistogramProps) => {
   const { series, picked, rest, marks, quantiles, isCrowded } = useHistogram(props);
   return (
-    <div className={styles.histogram}>
+    <div className={styles.histogram} data-tutorial="histogram">
       <Over picked={picked} rest={rest} />
       <div className={styles.plot}>
         <BarSeries {...series} />

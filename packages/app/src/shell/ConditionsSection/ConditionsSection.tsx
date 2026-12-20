@@ -53,7 +53,7 @@ export const ConditionsSection = (props: ConditionsSectionProps) => {
       </div>
       {section.tabs.map((tab) => (
         <Tooltip key={tab.id} isWide content={<ConditionsTip label={tab.label} rows={tab.rows} />}>
-          <Button className={styles.open} onPress={tab.onOpen}>
+          <Button className={styles.open} data-tutorial={tab.id} onPress={tab.onOpen}>
             <span className={styles.text}>
               <span className={subhead}>{tab.label}</span>
               <span className={styles.summary}>{tab.summary}</span>

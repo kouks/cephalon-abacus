@@ -103,15 +103,19 @@ export const GraphRow = (props: GraphRowProps) => {
   const { menu, rename } = useGraphRow(props);
   return (
     <>
-      <PlotFrame
-        {...(props.start !== undefined && { start: props.start })}
-        end={props.end}
-        {...(props.marks !== undefined && { marks: props.marks })}
-        label={<Label title={props.title} legend={props.legend} scale={props.scale} menu={menu} />}
-        side={<Ticks values={props.side} />}
-      >
-        {props.children}
-      </PlotFrame>
+      <div data-tutorial="graph">
+        <PlotFrame
+          {...(props.start !== undefined && { start: props.start })}
+          end={props.end}
+          {...(props.marks !== undefined && { marks: props.marks })}
+          label={
+            <Label title={props.title} legend={props.legend} scale={props.scale} menu={menu} />
+          }
+          side={<Ticks values={props.side} />}
+        >
+          {props.children}
+        </PlotFrame>
+      </div>
       <Dialog
         title="Rename graph"
         {...rename.dialog}

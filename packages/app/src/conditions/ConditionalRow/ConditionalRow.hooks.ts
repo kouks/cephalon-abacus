@@ -8,10 +8,13 @@ export const useConditionalRow = (props: ConditionalRowProps) => {
   const isToggle = maxStacks === 1;
   const nameId = useId();
   const fieldsId = useId();
+  const hasControl = onChange !== undefined && props.setBy === undefined;
   return {
     isToggle,
     /** A switch or a stepper, where it has a switch the row sets. */
-    hasControl: onChange !== undefined && props.setBy === undefined,
+    hasControl,
+    /** What the tutorial's ring goes round (ABA-624). */
+    mark: hasControl ? 'conditional' : undefined,
     /** Under a stepper: what its stacks count. Its name says it too, so screen readers skip it. */
     noun: isToggle || props.setBy !== undefined ? undefined : props.noun,
     nameId,

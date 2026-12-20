@@ -56,7 +56,11 @@ type TargetProps = Pick<RunSectionProps, 'library' | 'scenario' | 'onTargetChang
 
 /** The target in words and Change target, which opens the dialog, new each time. */
 const Target = (props: TargetProps & { readonly run: ReturnType<typeof useRunSection> }) => (
-  <div ref={props.run.targetRef} className={styles.target}>
+  <div
+    ref={props.run.targetRef}
+    className={styles.target}
+    data-tutorial={props.run.isTargetOpen ? 'target-dialog' : undefined}
+  >
     <TargetSummary
       scenario={props.scenario}
       library={props.library}
@@ -91,6 +95,7 @@ const Results = ({
     <div
       className={isBusy ? `${styles.results} ${styles.stale}` : styles.results}
       aria-busy={isBusy}
+      data-tutorial="results"
     >
       {reply === undefined && (
         <div className={styles.pad}>

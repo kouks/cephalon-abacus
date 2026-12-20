@@ -89,7 +89,7 @@ export const RunsSection = (props: RunsSectionProps) => {
   // Out of date, it waits for Run, which the tag in its head says (ABA-321).
   const isUpdating = props.isStale === true && !isOutOfDate;
   return (
-    <section aria-labelledby={section.headingId} className={styles.section}>
+    <section aria-labelledby={section.headingId} className={styles.section} data-tutorial="runs">
       <Head section={section} isOutOfDate={isOutOfDate} />
       {section.isOpen && section.body === undefined && (
         <div className={styles.loading}>
