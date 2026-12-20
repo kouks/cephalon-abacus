@@ -5,7 +5,7 @@ import type { HitTrace } from '@abacus/engine';
 import { withBuild } from '@/combat/combat';
 import { isSpentIn } from '@/conditions/conditionals';
 import { holsterRowOf } from '@/conditions/holster';
-import { castRateOf, killRateOf } from '@/conditions/rates';
+import { ratesOf } from '@/conditions/rates';
 import { playerReadersOf } from '@/conditions/playerReaders';
 import { statusNotesOf } from '@/conditions/statusNotes';
 import { defined } from '@/ui/props';
@@ -35,13 +35,14 @@ export const conditionalsOf = (
     readonly write: Write;
     readonly onSetStatuses: () => void;
     readonly weaponName: string;
+    readonly isMelee: boolean;
     /** What spends a conditional's stacks: a shot, or a melee weapon's swing. */
     readonly shot: string;
   },
 ) => {
   const { library, scenario } = props;
   const { build } = props.build;
-  const { write, onSetStatuses, weaponName, shot } = options;
+  const { write, onSetStatuses, weaponName, isMelee, shot } = options;
   const switches = hit?.switches ?? [];
   return {
     switches,
@@ -50,8 +51,7 @@ export const conditionalsOf = (
     onChange: (conditionals: Conditionals) => {
       write({ conditionals });
     },
-    ...killRateOf({ switches, scenario, onChange: props.onScenarioChange }),
-    ...castRateOf({ switches, scenario, onChange: props.onScenarioChange }),
+    ...ratesOf({ switches, scenario, isMelee, onChange: props.onScenarioChange }),
     statusNotes: statusNotesOf({ library, scenario, ...defined({ hit }) }),
     onSetStatuses,
     readers: playerReadersOf({

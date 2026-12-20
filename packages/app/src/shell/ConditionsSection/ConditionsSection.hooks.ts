@@ -39,6 +39,7 @@ const contentsOf = (
       write,
       onSetStatuses,
       weaponName: weapon.name,
+      isMelee: weapon.melee !== undefined,
       shot: attackWordsOf(weapon).shot,
     }),
     chips: chipsOf(props, hit),
