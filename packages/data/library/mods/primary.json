@@ -91,6 +91,26 @@
       "effects": [{ "bucket": "status.duration", "op": "STACKING_MULTIPLY", "value": 0.9 }]
     },
     {
+      "id": "shivering-contagion",
+      "name": "Shivering Contagion",
+      "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponSpreadFreezeProcsMod",
+      "source": "https://wiki.warframe.com/w/Shivering_Contagion",
+      "gameVersion": "45.0.5.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "naramon",
+      "description": [
+        "On Cold Status Effect: 100% chance to spread that status to other enemies within 6m."
+      ],
+      "compat": { "slots": ["primary"] },
+      "effects": [
+        { "bucket": "statusSpread.cold", "op": "ADD", "value": 1 },
+        { "bucket": "statusSpreadRadius", "op": "ADD", "value": 6, "perRank": [1, 1, 1, 1, 1, 1] }
+      ]
+    },
+    {
       "id": "sinister-reach",
       "name": "Sinister Reach",
       "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponBeamDistanceMod",

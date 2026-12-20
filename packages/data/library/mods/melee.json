@@ -1469,6 +1469,22 @@
       "effects": [{ "bucket": "damage.faction.murmur", "op": "STACKING_MULTIPLY", "value": 0.55 }]
     },
     {
+      "id": "quick-return",
+      "name": "Quick Return",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponGlaiveReflectionDecreaseMod",
+      "source": "https://wiki.warframe.com/w/Quick_Return",
+      "gameVersion": "45.0.5.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 4,
+      "polarity": "naramon",
+      "description": ["-4 Bounce"],
+      "compat": { "slots": ["melee"], "classes": ["glaive"] },
+      "exclusiveGroup": "rebound",
+      "effects": [{ "bucket": "bounces", "op": "ADD", "value": -4 }]
+    },
+    {
       "id": "quickening",
       "name": "Quickening",
       "uniqueName": "/Lotus/Upgrades/Mods/Melee/Channel/ChannelFireRateMod",
@@ -1501,6 +1517,22 @@
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "reach",
       "effects": [{ "bucket": "range", "op": "ADD", "value": 1.5 }]
+    },
+    {
+      "id": "rebound",
+      "name": "Rebound",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponGlaiveReflectionIncreaseMod",
+      "source": "https://wiki.warframe.com/w/Rebound",
+      "gameVersion": "45.0.5.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 4,
+      "polarity": "naramon",
+      "description": ["+4 Bounce"],
+      "compat": { "slots": ["melee"], "classes": ["glaive"] },
+      "exclusiveGroup": "rebound",
+      "effects": [{ "bucket": "bounces", "op": "ADD", "value": 4 }]
     },
     {
       "id": "reflex-coil",

@@ -19,38 +19,45 @@ const isElemental = (status: string, { damageTypes }: Pick<Library, 'damageTypes
     ({ proc, group }) => proc === status && (group === 'primary' || group === 'secondary'),
   );
 
-const spreadOf = ({ built }: PelletHit) => ({
-  share: built.stats.statusSpread?.value ?? 0,
-  radius: built.stats.statusSpreadRadius?.value ?? 0,
-});
+const isCold = (status: string, { damageTypes }: Pick<Library, 'damageTypes'>) =>
+  damageTypes.get('cold')?.proc === status;
+
+/** The statuses that reach the enemies around: which, what share of them, and how far. */
+const spreadsOf = ({ built: { stats } }: PelletHit) => {
+  const radius = stats.statusSpreadRadius?.value ?? 0;
+  return [
+    { spreads: isElemental, share: stats.statusSpread?.value ?? 0, radius },
+    { spreads: isCold, share: stats.coldSpread?.value ?? 0, radius },
+  ].filter(({ share }) => share > 0);
+};
 
 /** The farthest any of a hit's statuses reach, 0 where none does. */
 const reachOf = (hit: PelletHit) => {
-  const { share, radius } = spreadOf(hit);
   const inflicted = (hit.hit.trace.inflicted ?? []).map(({ reach = 0 }) => reach);
-  return Math.max(share > 0 ? radius : 0, ...inflicted);
+  return Math.max(0, ...spreadsOf(hit).map(({ radius }) => radius), ...inflicted);
 };
 
 /**
  * What of a hit reaches an enemy some metres from the one it hit: its elemental statuses, at Melee
- * Influence's share, and the stacks modules inflicted that reach that far (BIBLE §18).
+ * Influence's share, or its Cold, at Shivering Contagion's, and the stacks modules inflicted that
+ * reach that far (BIBLE §18).
  */
 const reachingOf = (hit: PelletHit, away: number, library: Library): readonly PelletHit[] => {
-  const { share, radius } = spreadOf(hit);
   const { trace } = hit.hit;
-  const procs = share > 0 && radius >= away ? trace.procs : [];
-  const elemental = procs.filter(({ status }) => isElemental(status, library));
-  const dots = trace.dots.filter(({ status }) => elemental.some((proc) => proc.status === status));
   const inflicted = (trace.inflicted ?? []).filter(({ reach = 0 }) => reach >= away);
   const of = (change: object, amount: number) => ({
     ...hit,
     amount,
     hit: { ...hit.hit, trace: { ...trace, procs: [], dots: [], inflicted: [], ...change } },
   });
-  return [
-    ...(elemental.length > 0 ? [of({ procs: elemental, dots }, hit.amount * share)] : []),
-    ...(inflicted.length > 0 ? [of({ inflicted }, hit.amount)] : []),
-  ];
+  const spread = spreadsOf(hit)
+    .filter(({ radius }) => radius >= away)
+    .flatMap(({ spreads, share }) => {
+      const procs = trace.procs.filter(({ status }) => spreads(status, library));
+      const dots = trace.dots.filter(({ status }) => spreads(status, library));
+      return procs.length > 0 ? [of({ procs, dots }, hit.amount * share)] : [];
+    });
+  return [...spread, ...(inflicted.length > 0 ? [of({ inflicted }, hit.amount)] : [])];
 };
 
 type Spread = { readonly enemy: number; readonly hits: readonly PelletHit[]; readonly at: number };
@@ -96,8 +103,9 @@ type Spreading = {
 
 /**
  * A pull's statuses that reach the other enemies around the one it hit (BIBLE §18): Melee
- * Influence's elemental statuses within 20 m, and Secondary Cryogenic's Cold within 15 m. They land
- * as the hit's own would, their DoTs seeded by it, on no hit of their own.
+ * Influence's elemental statuses within 20 m, Shivering Contagion's Cold within 6 m, and Secondary
+ * Cryogenic's within 15 m. They land as the hit's own would, their DoTs seeded by it, on no hit of
+ * their own.
  */
 export const statusesSpread = (context: Context, handled: Handled, spreading: Spreading) => {
   const { from, hits, at } = spreading;
