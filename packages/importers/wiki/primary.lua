@@ -14204,7 +14204,7 @@ return {
 		AmmoType = "Primary",
 		Attacks = {
 			{
-				AmmoCost = 1,
+				AmmoCost = 6,
 				AttackIndex = 1,
 				AttackName = "Primary",
 				CritChance = 0.27,
@@ -14219,6 +14219,7 @@ return {
 				PunchThrough = 0,
 				Range = 0,
 				ShotType = "Projectile",
+				ShotSpeed = 150,
 				StatusChance = 0.11
 			},
 			{
@@ -14235,6 +14236,7 @@ return {
 				Multishot = 6,
 				PunchThrough = 0,
 				Range = 0,
+				ShotSpeed = 125,
 				ShotType = "Projectile",
 				StatusChance = 0.31
 			},

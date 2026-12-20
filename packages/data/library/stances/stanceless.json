@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "gameVersion": "45.0.3",
+  "gameVersion": "45.0.5.1",
   "source": "https://wiki.warframe.com/w/Module:Stances/data",
   "items": [
     {
       "id": "stanceless-assault-saw",
       "name": "Assault Saw (no stance)",
       "source": "https://wiki.warframe.com/w/Module:Stances/data",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "class": "assault-saw",
       "stanceless": true,
       "combos": [
@@ -57,7 +57,7 @@
       "id": "stanceless-blade-and-whip",
       "name": "Blade and Whip (no stance)",
       "source": "https://wiki.warframe.com/w/Module:Stances/data",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "class": "blade-and-whip",
       "stanceless": true,
       "combos": [
@@ -239,7 +239,7 @@
       "id": "stanceless-claws",
       "name": "Claws (no stance)",
       "source": "https://wiki.warframe.com/w/Module:Stances/data",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "class": "claws",
       "stanceless": true,
       "combos": [
@@ -277,7 +277,7 @@
       "id": "stanceless-dagger",
       "name": "Dagger (no stance)",
       "source": "https://wiki.warframe.com/w/Module:Stances/data",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "class": "dagger",
       "stanceless": true,
       "combos": [
@@ -336,7 +336,7 @@
       "id": "stanceless-dual-daggers",
       "name": "Dual Daggers (no stance)",
       "source": "https://wiki.warframe.com/w/Module:Stances/data",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "class": "dual-daggers",
       "stanceless": true,
       "combos": [
@@ -378,7 +378,7 @@
       "id": "stanceless-dual-nikanas",
       "name": "Dual Nikanas (no stance)",
       "source": "https://wiki.warframe.com/w/Module:Stances/data",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "class": "dual-nikanas",
       "stanceless": true,
       "combos": [
@@ -455,7 +455,7 @@
       "id": "stanceless-dual-swords",
       "name": "Dual Swords (no stance)",
       "source": "https://wiki.warframe.com/w/Module:Stances/data",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "class": "dual-swords",
       "stanceless": true,
       "combos": [
@@ -529,7 +529,7 @@
       "id": "stanceless-fist",
       "name": "Fist (no stance)",
       "source": "https://wiki.warframe.com/w/Module:Stances/data",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "class": "fist",
       "stanceless": true,
       "combos": [
@@ -607,7 +607,7 @@
       "id": "stanceless-glaive",
       "name": "Glaive (no stance)",
       "source": "https://wiki.warframe.com/w/Module:Stances/data",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "class": "glaive",
       "stanceless": true,
       "combos": [
@@ -694,7 +694,7 @@
       "id": "stanceless-gunblade",
       "name": "Gunblade (no stance)",
       "source": "https://wiki.warframe.com/w/Module:Stances/data",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "class": "gunblade",
       "stanceless": true,
       "combos": [
@@ -744,7 +744,7 @@
       "id": "stanceless-hammer",
       "name": "Hammer (no stance)",
       "source": "https://wiki.warframe.com/w/Module:Stances/data",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "class": "hammer",
       "stanceless": true,
       "combos": [
@@ -842,7 +842,7 @@
       "id": "stanceless-heavy-blade",
       "name": "Heavy Blade (no stance)",
       "source": "https://wiki.warframe.com/w/Module:Stances/data",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "class": "heavy-blade",
       "stanceless": true,
       "combos": [
@@ -928,7 +928,7 @@
       "id": "stanceless-heavy-scythe",
       "name": "Heavy Scythe (no stance)",
       "source": "https://wiki.warframe.com/w/Module:Stances/data",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "class": "heavy-scythe",
       "stanceless": true,
       "combos": [
@@ -1022,7 +1022,7 @@
       "id": "stanceless-machete",
       "name": "Machete (no stance)",
       "source": "https://wiki.warframe.com/w/Module:Stances/data",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "class": "machete",
       "stanceless": true,
       "combos": [
@@ -1064,7 +1064,7 @@
       "id": "stanceless-nikana",
       "name": "Nikana (no stance)",
       "source": "https://wiki.warframe.com/w/Module:Stances/data",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "class": "nikana",
       "stanceless": true,
       "combos": [
@@ -1102,7 +1102,7 @@
       "id": "stanceless-nunchaku",
       "name": "Nunchaku (no stance)",
       "source": "https://wiki.warframe.com/w/Module:Stances/data",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "class": "nunchaku",
       "stanceless": true,
       "combos": [
@@ -1160,7 +1160,7 @@
       "id": "stanceless-polearm",
       "name": "Polearm (no stance)",
       "source": "https://wiki.warframe.com/w/Module:Stances/data",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "class": "polearm",
       "stanceless": true,
       "combos": [
@@ -1205,7 +1205,7 @@
       "id": "stanceless-rapier",
       "name": "Rapier (no stance)",
       "source": "https://wiki.warframe.com/w/Module:Stances/data",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "class": "rapier",
       "stanceless": true,
       "combos": [
@@ -1247,7 +1247,7 @@
       "id": "stanceless-scythe",
       "name": "Scythe (no stance)",
       "source": "https://wiki.warframe.com/w/Module:Stances/data",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "class": "scythe",
       "stanceless": true,
       "combos": [
@@ -1349,7 +1349,7 @@
       "id": "stanceless-sparring",
       "name": "Sparring (no stance)",
       "source": "https://wiki.warframe.com/w/Module:Stances/data",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "class": "sparring",
       "stanceless": true,
       "combos": [
@@ -1431,7 +1431,7 @@
       "id": "stanceless-staff",
       "name": "Staff (no stance)",
       "source": "https://wiki.warframe.com/w/Module:Stances/data",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "class": "staff",
       "stanceless": true,
       "combos": [
@@ -1477,7 +1477,7 @@
       "id": "stanceless-sword",
       "name": "Sword (no stance)",
       "source": "https://wiki.warframe.com/w/Module:Stances/data",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "class": "sword",
       "stanceless": true,
       "combos": [
@@ -1523,7 +1523,7 @@
       "id": "stanceless-sword-and-shield",
       "name": "Sword and Shield (no stance)",
       "source": "https://wiki.warframe.com/w/Module:Stances/data",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "class": "sword-and-shield",
       "stanceless": true,
       "combos": [
@@ -1573,7 +1573,7 @@
       "id": "stanceless-tonfa",
       "name": "Tonfa (no stance)",
       "source": "https://wiki.warframe.com/w/Module:Stances/data",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "class": "tonfa",
       "stanceless": true,
       "combos": [
@@ -1615,7 +1615,7 @@
       "id": "stanceless-two-handed-nikana",
       "name": "Two-Handed Nikana (no stance)",
       "source": "https://wiki.warframe.com/w/Module:Stances/data",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "class": "two-handed-nikana",
       "stanceless": true,
       "combos": [
@@ -1665,7 +1665,7 @@
       "id": "stanceless-warfan",
       "name": "Warfan (no stance)",
       "source": "https://wiki.warframe.com/w/Module:Stances/data",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "class": "warfan",
       "stanceless": true,
       "combos": [
@@ -1707,7 +1707,7 @@
       "id": "stanceless-whip",
       "name": "Whip (no stance)",
       "source": "https://wiki.warframe.com/w/Module:Stances/data",
-      "gameVersion": "45.0.3",
+      "gameVersion": "45.0.5.1",
       "class": "whip",
       "stanceless": true,
       "combos": [

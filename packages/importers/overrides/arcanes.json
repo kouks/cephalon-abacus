@@ -1217,7 +1217,7 @@
     },
     {
       "module": "shotgun-chipflip",
-      "reason": "Its bonuses turn on how many pellets of a shot hit a weak point, which a fight doesn't count (ABA-491)."
+      "reason": "Its crit bonuses turn on 3 pellets of a shot hitting a weak point, or hitting off it, which a fight doesn't count (ABA-491, ABA-614)."
     },
     {
       "module": "magus-aggress",

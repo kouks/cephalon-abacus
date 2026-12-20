@@ -2579,8 +2579,8 @@ return {
 		},
 		["Shotgun Chipflip"] = {
 			CodexSecret = false,
-			Description = "Weak Point hits with 3 pellets: +200% Non-Weak Point Status Chance for 4s.\r\nNon-Weak Point hits with 3 pellets: +200% Weak Point Damage for 4s.",
-			Dissolution = 24, -- confirmar en Loid/Codex
+			Description = "Weak Point hits with 3 pellets: +150% Critical Hit Chance for 5s.\r\nNon-Weak Point hits with 3 pellets: +150% Critical Hit Damage for 5s.",
+			Dissolution = 12,
 			Icon = "ShotgunChipflip64x.png",
 			Image = "ShotgunChipflip.png",
 			Introduced = "45",
@@ -2588,7 +2588,7 @@ return {
 			Link = "Shotgun Chipflip",
 			MaxRank = 5,
 			Name = "Shotgun Chipflip",
-			Rarity = "Rare", -- confirmar borde en Codex
+			Rarity = "Rare",
 			Type = "Primary",
 		},
 		["Shotgun Vendetta"] = {

@@ -112,6 +112,7 @@
 |}
 
 ==Notes==
+*The incarnon form will still trigger {{Arcane|Shotgun Chipflip}} even though the weapon behaves as a beam weapon. The extra beams produced help count towards the pellet requirement.
 
 ==Known Bugs==
 
