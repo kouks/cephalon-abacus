@@ -5,10 +5,12 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 import { patchedBuild } from '@/combat/combat';
 import { MELEE_AIM } from '@/melee/meleeSetup';
 import { startingStance } from '@/melee/meleeWrites';
+import { distanceAfter } from '@/target/distance';
 
 import { withRun } from './answers';
-import { type Builds, shownBuild, withCombat, withShown } from './builds';
-import { changed, shownComparison } from './comparisons';
+import { type Build, type Builds, shownBuild, withCombat, withShown } from './builds';
+import { comparedOf } from './compared';
+import { changed, comparingIn, shownComparison } from './comparisons';
 import { type Target, targetOf, withTarget } from './targets';
 
 type Settings = Builds['shared'];
@@ -59,10 +61,45 @@ export const withShownTarget = (state: Builds, target: Target): Builds => {
     : changed(state, comparison.id, (each) => ({ ...each, target }));
 };
 
+/** A tab's own target, its battle group as near as the second weapon fights it (ABA-635). */
+const targetNear = (
+  { shared, target }: { readonly shared: Settings; readonly target: Target | undefined },
+  from: Weapon | undefined,
+  to: Weapon | undefined,
+): Target | undefined => {
+  const fought = target ?? targetOf(shared);
+  const distance = distanceAfter([fought, from], [fought, to]);
+  return distance === fought.distance ? target : { ...fought, distance };
+};
+
+/** The weapon on screen: the build's, or the first compared's, as Compare picks its target with it. */
+const weaponOn = (state: Builds, library: Library | undefined) => {
+  const comparison = shownComparison(state);
+  const build =
+    comparison === undefined
+      ? shownBuild(state)
+      : comparedOf(comparingIn(state, comparison))[0]?.build;
+  return build && library?.weapons.get(build.build.weaponId);
+};
+
 /** A tab just added, on screen, with the target of the tab on screen before it (ABA-585). */
-export const withTargetOf = (before: Builds, after: Builds): Builds => {
-  const { target } = shownTab(before);
+export const withTargetOf = (
+  before: Builds,
+  after: Builds,
+  library: Library | undefined,
+): Builds => {
+  const tab = { shared: before.shared, target: shownTab(before).target };
+  const target = targetNear(tab, weaponOn(before, library), weaponOn(after, library));
   return target === undefined ? after : withShownTarget(after, target);
+};
+
+/** A build changed, its weapon too or not. */
+export const withChanged = (state: Builds, next: Build, library: Library | undefined): Builds => {
+  const weaponIn = (builds: readonly Build[]) =>
+    library?.weapons.get(builds.find(({ id }) => id === next.id)?.build.weaponId ?? '');
+  const tab = { shared: state.shared, target: next.target };
+  const target = targetNear(tab, weaponIn(state.builds), weaponIn([next]));
+  return withShown(state, target === undefined ? next : { ...next, target });
 };
 
 /**

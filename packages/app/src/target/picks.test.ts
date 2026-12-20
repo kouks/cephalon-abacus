@@ -46,6 +46,17 @@ describe('the picks', () => {
     expect(withPicked(group, { kind: 'enemy' }, library)).toBe(group);
   });
 
+  it('start a battle group 2 m from a melee weapon, and one enemy at 10 m again (ABA-635)', () => {
+    const distance = (weaponId: string, set = {}) => {
+      const draft = { ...scenarioOf({ weaponId }), distance: 10, ...set };
+      const group = withPicked(draft, { kind: 'group' }, library);
+      return [group.distance, withPicked(group, { kind: 'clem' }, library).distance];
+    };
+    expect(distance('gram-prime')).toEqual([2, 10]);
+    expect(distance('braton')).toEqual([10, 10]);
+    expect(distance('gram-prime', { distance: 30 })).toEqual([30, 30]);
+  });
+
   it('leave Clem out of the factions, as it is a kind of its own', () => {
     expect(factionOptions(library).map(({ id }) => id)).not.toContain('neutral');
   });

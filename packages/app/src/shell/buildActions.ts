@@ -11,7 +11,6 @@ import {
   labelBuild,
   removeBuild,
   shownBuild,
-  withShown,
 } from './builds';
 import { withWeapon } from './withWeapon';
 import { tabLabel } from './buildTabs';
@@ -27,7 +26,7 @@ import {
   withComparedBuilds,
 } from './comparisons';
 import { archivedOf, archiveTab, openTab, restoreTab } from './archive';
-import { sharedWritesOf, withTargetOf } from './sharedWrites';
+import { sharedWritesOf, withChanged, withTargetOf } from './sharedWrites';
 import { shareBuilds } from './sharing';
 import { moveTab } from './tabOrder';
 
@@ -90,16 +89,17 @@ export const tabsOf = (
   onAdd: (weaponId: string, label: string) => {
     const weapon = library?.weapons.get(weaponId);
     if (weapon === undefined) return;
-    setState(named(withTargetOf(state, addBuild(state, weapon)), label, labelBuild));
+    setState(named(withTargetOf(state, addBuild(state, weapon), library), label, labelBuild));
   },
   onChangeWeapon: (id: string, weaponId: string) => {
     const weapon = library?.weapons.get(weaponId);
     const build = state.builds.find((each) => each.id === id);
     if (weapon === undefined || library === undefined || build === undefined) return;
-    setState(withShown(state, withWeapon(build, weapon, library)));
+    setState(withChanged(state, withWeapon(build, weapon, library), library));
   },
   onCompare: (ids: readonly string[], label: string) => {
-    setState(named(withTargetOf(state, addComparison(state, ids)), label, labelComparison));
+    const added = withTargetOf(state, addComparison(state, ids), library);
+    setState(named(added, label, labelComparison));
   },
   onChangeCompared: (id: string, ids: readonly string[]) => {
     setState(withComparedBuilds(state, id, ids));
@@ -115,7 +115,8 @@ export const screenActionsOf = (
 ) => ({
   ...sharedWritesOf(state, setState, library?.weapons.get(shownBuild(state).build.weaponId)),
   handleBuild: (next: Build) => {
-    setState(withShown(state, { ...next, build: withPlayerDefaults(next.build, library) }));
+    const build = withPlayerDefaults(next.build, library);
+    setState(withChanged(state, { ...next, build }, library));
   },
   handleShare: () => void shareBuilds(state, { engine }),
 });
