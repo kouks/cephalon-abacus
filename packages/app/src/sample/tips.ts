@@ -7,17 +7,13 @@ import type { Bar, BarTip } from '@/graphs/series';
 
 import type { SeriesId } from './layout';
 import { type Line, linesOf, valueAt } from './lines';
-import { pelletsIn, type Shot, shotsOf } from './shots';
+import { isInBar, pelletsIn, type Shot, shotsOf } from './shots';
 import { lineWords } from './table';
 
 type Hit = SimulationResult['trace'][number];
 type Tick = SimulationResult['ticks'][number];
 
 type Stretch = Pick<Bar, 't' | 'until'>;
-
-const EPSILON = 1e-9;
-
-const isIn = (t: number, { t: from, until }: Stretch) => t >= from - EPSILON && t < until - EPSILON;
 
 /** "Shot 13 · 9 pellets", or "2 shots · 18 pellets"; nothing where no shot fired. */
 const headingOf = (shots: readonly Shot[], words: AttackWords) => {
@@ -85,9 +81,9 @@ export const tipsOf = (fight: SimulationResult, { series, library, words }: Of) 
   const lines = linesOf(fight, series);
   return (stretch: Stretch, segments: readonly Segment[]): BarTip | undefined => {
     if (segments.length === 0) return undefined;
-    const fired = shots.filter(({ t }) => isIn(t, stretch));
+    const fired = shots.filter(({ t }) => isInBar(t, stretch, fight));
     const hits = fired.flatMap((shot) => shot.hits);
-    const ticked = ticks.filter(({ t }) => isIn(t, stretch));
+    const ticked = ticks.filter(({ t }) => isInBar(t, stretch, fight));
     const inflicted = segments.some(({ isHatched }) => isHatched !== true)
       ? inflictedOf(hits, library)
       : '';
