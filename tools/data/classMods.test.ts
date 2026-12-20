@@ -132,3 +132,18 @@ describe('Thunderbolt: a 30% chance of 250 Blast a projectile (its page, ABA-527
     expect(boltOf('kuva-bramma')).toBeCloseTo(0.3 * 250, 9);
   });
 });
+
+describe('the Amalgam mods’ buffs, another weapon’s (their pages, ABA-541)', () => {
+  it('Furax Body Count: +45% fire rate, beside a Lex’s own mods', () => {
+    const lex = { weaponId: 'lex', modules: ['amalgam-furax-body-count-buff'] };
+    expect(ratioOf(lex, fireRate)).toBeCloseTo(1.45, 9);
+    expect(
+      ratioOf({ weaponId: 'lex', modules: [...lex.modules, 'gunslinger'] }, fireRate),
+    ).toBeCloseTo(1 + 0.45 + 0.72, 9);
+  });
+
+  it('Ripkas True Steel: +20% reload speed on a Hek', () => {
+    const hek = { weaponId: 'hek', modules: ['amalgam-ripkas-true-steel-buff'] };
+    expect(ratioOf(hek, reloadTime)).toBeCloseTo(1 / 1.2, 9);
+  });
+});

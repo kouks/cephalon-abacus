@@ -1,5 +1,5 @@
 import type { Module } from '@abacus/data/schema/module';
-import type { Slot } from '@abacus/data/schema/weaponClass';
+import type { Weapon } from '@abacus/data/schema/weapon';
 
 import { Checkbox, type CheckboxProps } from '@/ui/Checkbox/Checkbox';
 import { EmptyState } from '@/ui/EmptyState/EmptyState';
@@ -12,10 +12,8 @@ import { useBuffPicker } from './BuffPicker.hooks';
 export type BuffPickerProps = {
   /** Every module there is: the library's and the user's. It lists the buffs and debuffs. */
   readonly modules: readonly Module[];
-  /** The build's weapon's: it lists only what reaches it. */
-  readonly slot: Slot;
-  /** Its tags (`weaponTagsOf`): what a buff gives is what reaches it. */
-  readonly tags?: ReadonlySet<string>;
+  /** The build's: it lists only what reaches it, and what a buff gives is what does. */
+  readonly weapon: Weapon;
   /** The ids of those in the fight: ticked. */
   readonly added: readonly string[];
   /** One ticked, to add it after the others, or unticked, to take it out. */

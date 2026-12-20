@@ -29,11 +29,15 @@ const meeting = (shattered: number, modules: readonly { readonly id: string }[] 
     modules,
   });
 
-/** One Impact hit a second on an enemy of 30 base armor, at a level. */
-const armorsOf = (level: number, damage: object = { impact: 100 }) =>
+type Fought = { readonly attack?: object; readonly modules?: readonly { readonly id: string }[] };
+
+/** One hit a second, of Impact unless `attack` says, on an enemy of 30 base armor, at a level. */
+const armorsOf = (level: number, { attack = {}, modules = [SHATTERING] }: Fought = {}) =>
   simulateBuild({
-    attacks: [attackOf('normal', { damage, fireRate: 1, statusChance: 0 })],
-    modules: [SHATTERING],
+    attacks: [
+      attackOf('normal', { damage: { impact: 100 }, fireRate: 1, statusChance: 0, ...attack }),
+    ],
+    modules,
     enemies: [{ ...enemy, id: 'armored', baseArmor: 30, baseHealth: 1_000_000 }],
     scenario: { duration: 5.5, enemy: { id: 'armored', level, steelPath: false, modifiers: [] } },
   }).trace.map(({ armor }) => armor);
@@ -66,6 +70,30 @@ describe('Shattering Impact (its page, ABA-507)', () => {
   });
 
   it('takes none where the attack has no Impact', () => {
-    expect(armorsOf(1, { slash: 100 })).toEqual([30, 30, 30, 30, 30, 30]);
+    const attack = { damage: { slash: 100 } };
+    expect(armorsOf(1, { attack })).toEqual([30, 30, 30, 30, 30, 30]);
+  });
+});
+
+describe('Amalgam Argonak Metal Auger (its page, ABA-541)', () => {
+  const modules = [mod('metal-auger', [add('armor.wear', 6, { op: 'ADD' })])];
+
+  it('strips 6 base armor a hit of any type, at any level', () => {
+    const attack = { damage: { slash: 100 } };
+    expect(armorsOf(1, { attack, modules })).toEqual([30, 24, 18, 12, 6, 0]);
+    const [first = 0, ...rest] = armorsOf(150, { attack, modules });
+    expect(first).toBeGreaterThan(30);
+    expect(rest.map((armor = 0) => Number((armor / first).toFixed(9)))).toEqual([
+      0.8, 0.6, 0.4, 0.2, 0,
+    ]);
+  });
+
+  it('adds to Shattering Impact’s', () => {
+    expect(armorsOf(1, { modules: [SHATTERING, ...modules] })).toEqual([30, 18, 6, 0, 0, 0]);
+  });
+
+  it('strips 6 a status’s tick too: a Bleed’s at 1 s, between hits 2 s apart', () => {
+    const attack = { damage: { slash: 100 }, statusChance: 1, fireRate: 0.5 };
+    expect(armorsOf(1, { attack, modules })).toEqual([30, 18, 0]);
   });
 });

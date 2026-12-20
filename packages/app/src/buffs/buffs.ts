@@ -4,7 +4,9 @@ import type { Effect } from '@abacus/data/schema/effect';
 import type { Module } from '@abacus/data/schema/module';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
-import { formatBonus, formatFlat, formatMultiplier } from '@/format/numbers';
+import { formatBonus } from '@/format/numbers';
+
+import { amountOf, typeName, wordFor } from './bucketWords';
 
 /**
  * A Warframe arcane: one whose effects name the weapons they reach (`filter.attackTags`), as the
@@ -22,20 +24,6 @@ const scales = ({ value }: Effect) =>
 export const scalesWithStrength = (module: Module) =>
   module.effects.some(scales) ||
   (module.spawns ?? []).some(({ scalesWithAbilityStrength }) => scalesWithAbilityStrength === true);
-
-/** What a bucket is called on a chip, by its name's start; any other is damage. */
-const WORDS: readonly (readonly [string, string])[] = [
-  ['crit.chance', 'crit chance'],
-  ['crit.damage', 'crit damage'],
-  ['fireRate', 'fire rate'],
-  ['multishot', 'multishot'],
-  ['damage.faction', 'faction damage'],
-  ['enemy.damage', 'damage taken'],
-  ['enemy.armor', 'armor'],
-];
-
-const typeName = (type: string) =>
-  type === 'chosen' ? 'an element' : `${type[0]?.toUpperCase() ?? ''}${type.slice(1)}`;
 
 /** What Resupply's ammo can be, in the wiki's order; the fight starts with Viral (ABA-366). */
 export const CHOSEN_ELEMENTS = [
@@ -61,25 +49,6 @@ export const choosesElement = (module: Module) =>
 
 /** The player can reload by casting it instead: Resupply, Blood Forge. */
 export const reloadsByCast = (module: Module) => module.reloadsByCast === true;
-
-/**
- * "crit chance", "damage taken", "Cold taken" for what one type of damage does to the enemy, or
- * "Electricity" for an element added to the weapon.
- */
-export const wordFor = (bucket: string) => {
-  const type = /^enemy\.damageByType\.(.+)$/.exec(bucket)?.[1];
-  if (type !== undefined) return `${typeName(type)} taken`;
-  const element = /^damage\.element\.(.+)$/.exec(bucket)?.[1];
-  if (element !== undefined) return typeName(element);
-  return WORDS.find(([start]) => bucket.startsWith(start))?.[1];
-};
-
-/** A value as its op gives it: "+45%", "2.5x" where it multiplies, "-400" off the armor. */
-export const amountOf = ({ op, bucket }: Effect, value: number) => {
-  if (op === 'MULTIPLY') return formatMultiplier(1 + value);
-  if (op === 'OVERRIDE') return formatMultiplier(value);
-  return op === 'ADD' && bucket === 'enemy.armor' ? formatFlat(value) : formatBonus(value);
-};
 
 /** What a stack is, where an effect counts them: Vicious Bond's is a companion's hit. */
 const STACK_WORDS: Partial<Readonly<Record<Trigger, string>>> = {

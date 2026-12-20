@@ -677,6 +677,16 @@
       "confidence": "W"
     },
     {
+      "id": "armor.wear",
+      "name": "Base armor any damage takes off for good",
+      "source": "https://wiki.warframe.com/w/Amalgam_Argonak_Metal_Auger",
+      "gameVersion": "45.0.3",
+      "op": "ADD",
+      "scope": {},
+      "stage": "stats",
+      "confidence": "W"
+    },
+    {
       "id": "combo.onStatus",
       "name": "Chance a status's damage adds to the combo, by status",
       "source": "https://wiki.warframe.com/w/Relentless_Combination",
