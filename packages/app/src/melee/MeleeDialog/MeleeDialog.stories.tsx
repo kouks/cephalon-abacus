@@ -101,6 +101,15 @@ export const Tennokai: Story = {
   },
 };
 
+/** Innodem with a Tennokai mod: only its Tennokai heavy attacks turn the form on (ABA-604). */
+export const IncarnonOnTennokai: Story = {
+  args: {
+    build: buildOf('innodem', { heavyOnOpportunity: 'form' }),
+    context: { ...meleeContextOf('innodem'), hasTennokai: true },
+    buildName: 'A · Innodem',
+  },
+};
+
 /** Innodem, a melee Incarnon weapon: a heavy attack only to turn its form on, after Never (ABA-386). */
 export const Incarnon: Story = {
   args: {

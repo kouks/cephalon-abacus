@@ -58,7 +58,7 @@ type Asked = Pick<Scenario['build'], 'heavyAt' | 'heavyOnOpportunity'>;
 
 /**
  * What the numbers leave out of Tennokai, where it is enabled (BIBLE §12): how much faster its heavy
- * attacks wind up, wherever some are swung, and the closed form's, on every opportunity.
+ * attacks wind up, wherever some are swung, and the closed form's, on opportunities.
  */
 export const tennokaiLeftOut = (
   { heavyAt, heavyOnOpportunity }: Asked,
@@ -66,8 +66,8 @@ export const tennokaiLeftOut = (
 ): readonly Warning[] => {
   if (loadout.combo?.tennokai === undefined) return [];
   const found: readonly (readonly [LeftOut, boolean])[] = [
-    ['tennokaiWindUp', heavyAt !== undefined || heavyOnOpportunity === true],
-    ['tennokaiHeavies', heavyOnOpportunity === true],
+    ['tennokaiWindUp', heavyAt !== undefined || heavyOnOpportunity !== undefined],
+    ['tennokaiHeavies', heavyOnOpportunity !== undefined],
   ];
   return found
     .filter(([, isLeftOut]) => isLeftOut)

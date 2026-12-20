@@ -37,10 +37,16 @@ const heavyAtWords = ({ heavyAt }: Build) => {
   return [heavyAt === 'form' ? 'Heavy to activate Incarnon' : `Heavy at ${String(heavyAt)}x`];
 };
 
-/** The heavy rule, and "Heavy on Tennokai" where a Tennokai mod is on the build (ABA-428). */
+/** "Heavy on Tennokai" on every opportunity, or only to turn the form on (ABA-428, ABA-604). */
+const onTennokaiWords = ({ heavyOnOpportunity }: Build) => {
+  if (heavyOnOpportunity === undefined) return [];
+  return [`Heavy on Tennokai${heavyOnOpportunity === 'form' ? ' to activate Incarnon' : ''}`];
+};
+
+/** The heavy rules: on Tennokai only where a Tennokai mod is on the build. */
 const heavyWords = (build: Build, { hasTennokai }: MeleeContext) => [
   ...heavyAtWords(build),
-  ...(hasTennokai && build.heavyOnOpportunity === true ? ['Heavy on Tennokai'] : []),
+  ...(hasTennokai ? onTennokaiWords(build) : []),
 ];
 
 const detailOf = (build: Build, context: MeleeContext) => {

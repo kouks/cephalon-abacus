@@ -18,23 +18,29 @@ import { strikesOf } from './strikes';
 /** Tennokai in a fight (BIBLE §12): the way to the next opportunity, a share, and until when one is up. */
 export type Opportunity = { readonly progress: number; readonly until: number };
 
+/**
+ * What a heavy attack waits for: a count, and, where it is only to turn a melee form on, the form's
+ * multiplier, so none while it is on (BIBLE §14).
+ */
+export type Wait = { readonly at: number; readonly form?: number };
+
 /** A rotation's heavy attack as a Tennokai one, which keeps the counter, and Tennokai's rules. */
 export type TennokaiSetup = {
   readonly rules: Tennokai;
   readonly heavy: ComboSetup;
   readonly cycle: Cycle;
-  /** A heavy attack on every opportunity, not only where the rotation swings one anyway. */
-  readonly onOpportunity: boolean;
+  /** What it waits for, besides an opportunity, where the rotation doesn't swing a heavy attack anyway. */
+  readonly wait: Wait;
   /** Whether one can't open while one is up (T-132), asked only once a swing lands in one. */
   readonly oneAtATime: () => boolean;
 };
 
-type Arming = { readonly loadout: Loadout; readonly aimed: Aimed; readonly onOpportunity: boolean };
+type Arming = { readonly loadout: Loadout; readonly aimed: Aimed; readonly wait: Wait };
 
 /** The heavy attack as a Tennokai one, with the `tennokai` tag; none where Tennokai isn't enabled. */
 export const tennokaiSetupOf = (
   heavy: Attack,
-  { loadout, aimed, onOpportunity }: Arming,
+  { loadout, aimed, wait }: Arming,
 ): TennokaiSetup | undefined => {
   const rules = loadout.combo?.tennokai;
   if (rules === undefined) return undefined;
@@ -44,7 +50,7 @@ export const tennokaiSetupOf = (
   if (setup === undefined) return undefined;
   const cycle = cycleOf(loadout.weapon, buildAttack(tennokai.loadout, attack));
   const oneAtATime = () => loadout.assumptions.tennokaiOneAtATime;
-  return { rules, heavy: setup, cycle, onOpportunity, oneAtATime };
+  return { rules, heavy: setup, cycle, wait, oneAtATime };
 };
 
 /** Whether an opportunity is up at a time. */
@@ -52,24 +58,30 @@ export const isUp = (opportunity: Opportunity | undefined, at: number): boolean 
   at < (opportunity?.until ?? 0);
 
 type Turning = {
-  readonly counted: boolean;
+  readonly count: number;
+  /** Whether the melee form is on as it starts. */
+  readonly inForm: boolean;
   readonly at: number;
   readonly opportunity?: Opportunity | undefined;
 };
 
+/** Whether the count is the one waited for, with the form still to turn on where it is for that. */
+const isDue = ({ at, form }: Wait, { count, inForm }: Turning) =>
+  count >= at && !(form !== undefined && inForm);
+
 /**
- * The heavy attack next (BIBLE §12): a Tennokai one if an opportunity is up as it starts and the
- * rotation swings a heavy attack then, or one on every opportunity; its own if its count is there.
+ * The heavy attack next (BIBLE §12): a Tennokai one if an opportunity is up as it starts and either
+ * the rotation's own heavy attack is due then or the Tennokai one is; its own if that is due.
  */
 export const heavyNextOf = (
-  setup: TennokaiSetup | undefined,
+  own: Wait & { readonly tennokai?: TennokaiSetup },
   turning: Turning,
-): boolean | 'tennokai' =>
-  setup !== undefined &&
-  isUp(turning.opportunity, turning.at) &&
-  (turning.counted || setup.onOpportunity)
-    ? 'tennokai'
-    : turning.counted;
+): boolean | 'tennokai' => {
+  const { tennokai } = own;
+  const isOwnDue = isDue(own, turning);
+  if (tennokai === undefined || !isUp(turning.opportunity, turning.at)) return isOwnDue;
+  return isOwnDue || isDue(tennokai.wait, turning) ? 'tennokai' : false;
+};
 
 /** A way this close to whole is whole: expected value adds chances that may never sum exactly. */
 const WHOLE = 1 - 1e-9;

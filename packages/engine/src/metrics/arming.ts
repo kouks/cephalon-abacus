@@ -22,7 +22,7 @@ export type Arming = {
   readonly attack: Attack;
   readonly aimed: Aimed;
   readonly heavyAt?: Scenario['build']['heavyAt'];
-  readonly heavyOnOpportunity?: true;
+  readonly heavyOnOpportunity?: Scenario['build']['heavyOnOpportunity'];
   readonly stance?: TimedCombo;
 };
 
@@ -32,7 +32,7 @@ export const armedOf = (loadout: Loadout, arming: Arming): Armed => {
   const combo = comboSetupOf(loadout, (at) => strikesOf(at, attack, aimed));
   const sniper = sniperSetupOf(loadout, (at) => strikesOf(at, attack, aimed));
   const hooked = hookedOf(loadout, (shot) => strikesOf(loadout, attack, { ...aimed, shot }));
-  const onOpportunity = arming.heavyOnOpportunity === true;
+  const onOpportunity = arming.heavyOnOpportunity;
   const rotation = rotationSetupOf(heavyAt, { loadout, swing: attack, aimed, onOpportunity });
   const cycle = cycleOf(loadout.weapon, buildAttack(loadout, attack));
   const swinging = stance && stanceSwingsOf(loadout, cycle, { attack, aimed, combo: stance });
