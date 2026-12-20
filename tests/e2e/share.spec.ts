@@ -50,4 +50,6 @@ test('a shared link opens the same builds and results in a fresh browser', async
   ).toBeVisible();
   await expect(fresh.getByRole('radio', { name: 'Expected value' })).toBeChecked();
   await expect(dpsOn(fresh)).toHaveText(dps ?? 'no DPS read');
+  // Who came for someone's build isn't offered the tutorial (ABA-627).
+  await expect(fresh.getByRole('region', { name: 'Tutorial' })).toBeHidden();
 });

@@ -17,9 +17,9 @@ export type ScreenFootProps = {
 };
 
 /**
- * The build screen's foot: the footer, whose Tutorial starts the tutorial, its bar under it, and its
- * end. What holds the bar is always on the page, so that a screen reader says the bar as it comes and each new
- * step.
+ * The build screen's foot: the footer, whose Tutorial starts the tutorial, its bar under it, which
+ * offers it on a first visit, and its end. What holds the bar is always on the page, so that a
+ * screen reader says the bar as it comes and each new step.
  */
 export const ScreenFoot = (props: ScreenFootProps) => {
   const { bar, footer, end } = useScreenFoot(props);
@@ -27,7 +27,7 @@ export const ScreenFoot = (props: ScreenFootProps) => {
     <>
       <Footer {...footer} />
       <div className={styles.tutorial} aria-live="polite">
-        {bar !== undefined && <TutorialBar {...bar} />}
+        {bar !== false && <TutorialBar {...bar} />}
       </div>
       {end !== undefined && <TutorialEnd {...end} />}
     </>

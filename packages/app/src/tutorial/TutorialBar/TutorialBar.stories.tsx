@@ -37,6 +37,11 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
+/** Offered on a first visit, before any step. */
+export const Offered: Story = {
+  args: { tutorial: { isOn: false, passed: [] }, step: undefined },
+};
+
 /** A step to do, which Skip step passes undone. */
 export const ToDo: Story = {};
 

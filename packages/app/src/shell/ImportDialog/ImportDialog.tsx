@@ -136,11 +136,11 @@ export const ImportDialog = (props: ImportDialogProps) => {
           {...(dialog.error === undefined ? {} : { error: dialog.error })}
         />
       ) : (
-        <>
+        <div className={styles.review} role="region" aria-label="What was read" tabIndex={0}>
           <Heading {...dialog.weapons} />
           <Tiles tiles={dialog.tiles} />
           <Lines tiles={dialog.tiles} stance={dialog.stance} leftOut={dialog.leftOut} />
-        </>
+        </div>
       )}
     </Dialog>
   );

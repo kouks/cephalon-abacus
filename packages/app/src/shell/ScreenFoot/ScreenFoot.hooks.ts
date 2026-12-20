@@ -3,11 +3,12 @@ import { flushSync } from 'react-dom';
 
 import { browserStorage } from '@/sample/stored';
 import { isOnPage, marked, press, sightAfter, watchPage } from '@/tutorial/page';
-import type { Sight } from '@/tutorial/step';
-import { loadTutorial, saveTutorial } from '@/tutorial/storedTutorial';
+import type { Seen, Sight } from '@/tutorial/step';
+import { loadTutorial, saveTutorial, TUTORIAL_KEY } from '@/tutorial/storedTutorial';
 import { isOver, settled, started, stepOf, type Tutorial } from '@/tutorial/tutorial';
 
-import { seenOf } from '../tutorialSeen';
+import { BUILDS_KEY } from '../savedBuilds';
+import { type OnScreen, seenOf } from '../tutorialSeen';
 import type { ScreenFootProps } from './ScreenFoot';
 
 const watchNothing = () => () => undefined;
@@ -25,6 +26,14 @@ const useSight = (selector: string, isOn: boolean): Sight => {
   if (sight !== was) setSight(sight);
   return sight;
 };
+
+/** What the steps read: of the build and its fight, and of the page while the tutorial is on. */
+const useSeen = (screen: OnScreen, isOn: boolean): Seen => ({
+  ...seenOf(screen),
+  targetDialog: useSight(marked('target-dialog'), isOn),
+  pickedRun: useSight(marked('picked-run'), isOn),
+  openShot: useSight(`${marked('events')} [aria-expanded="true"]`, isOn),
+});
 
 /** What the end goes on to: each presses the button the screen has for it, once the end is closed. */
 const NEXT = [
@@ -46,17 +55,36 @@ const nextOf = (close: () => void) =>
     }),
   );
 
+/**
+ * Whether the browser kept nothing from an earlier visit. A shared link keeps its builds before the
+ * screen starts, so whoever came by one isn't on a first visit. Where nothing can be kept, it isn't
+ * one either: Not now couldn't be.
+ */
+const isFirstVisit = (storage: ScreenFootProps['storage']) =>
+  [BUILDS_KEY, TUTORIAL_KEY].every((key) => storage?.getItem(key) === null);
+
+/**
+ * Whether to offer the tutorial: on a first visit, until it is answered. It waits for the first
+ * numbers, as a live region says only what comes into it once it is on the page.
+ */
+const useOffer = (hasNumbers: boolean, storage: ScreenFootProps['storage']) => {
+  const [offer, setOffer] = useState(() => (isFirstVisit(storage) ? 'waiting' : 'none'));
+  if (offer === 'waiting' && hasNumbers) setOffer('on');
+  return {
+    isOffered: offer === 'on',
+    answer: () => {
+      setOffer('none');
+    },
+  };
+};
+
 /** The tutorial, kept in the browser, past every step the build on screen already meets. */
 export const useScreenFoot = ({ screen, engine, storage = browserStorage() }: ScreenFootProps) => {
   const [kept, setTutorial] = useState(() => loadTutorial(storage));
   // Ended on an earlier visit, its end was shown then.
   const [isEndSeen, setEndSeen] = useState(() => isOver(kept));
-  const seen = {
-    ...seenOf(screen),
-    targetDialog: useSight(marked('target-dialog'), kept.isOn),
-    pickedRun: useSight(marked('picked-run'), kept.isOn),
-    openShot: useSight(`${marked('events')} [aria-expanded="true"]`, kept.isOn),
-  };
+  const { isOffered, answer } = useOffer(screen.attacks !== undefined, storage);
+  const seen = useSeen(screen, kept.isOn);
   const tutorial = settled(kept, seen);
   if (tutorial !== kept) setTutorial(tutorial);
   useEffect(() => saveTutorial(storage, tutorial), [storage, tutorial]);
@@ -66,9 +94,10 @@ export const useScreenFoot = ({ screen, engine, storage = browserStorage() }: Sc
     setEndSeen(true);
   };
   return {
-    bar: step && {
+    bar: (step !== undefined || isOffered) && {
       ...{ tutorial, step, seen },
       onChange: (next: Tutorial) => {
+        answer();
         setTutorial(next);
         // Back to what starts it again, as the bar goes with the button pressed.
         if (!next.isOn) tutorialRef.current?.focus({ preventScroll: true });

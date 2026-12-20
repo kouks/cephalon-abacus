@@ -11,6 +11,17 @@ const CAPS = {
   textTransform: 'uppercase',
 } as const;
 
+/** Nothing in it takes focus, so it does, for the keyboard to scroll it where it doesn't fit. */
+export const review = style({
+  outline: 'none',
+  selectors: {
+    '&:focus-visible': {
+      outline: `${theme.focus.width} solid ${theme.color.accent.base}`,
+      outlineOffset: theme.focus.offset,
+    },
+  },
+});
+
 /** The weapon read, or the build's and the one read. */
 export const heading = style({
   ...CAPS,

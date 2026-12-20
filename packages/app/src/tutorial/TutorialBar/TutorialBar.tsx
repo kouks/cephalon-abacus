@@ -8,8 +8,8 @@ import { useTutorialBar } from './TutorialBar.hooks';
 
 export type TutorialBarProps = {
   readonly tutorial: Tutorial;
-  /** Its step on now. */
-  readonly step: Step;
+  /** Its step on now, or none where it is offered: then it invites to start. */
+  readonly step: Step | undefined;
   /** What the steps read of the build and its fight. */
   readonly seen: Seen;
   readonly onChange: (tutorial: Tutorial) => void;
@@ -18,7 +18,7 @@ export type TutorialBarProps = {
 type Bar = ReturnType<typeof useTutorialBar>;
 
 /** Which part it is in, and how far it is: a pip a step for the eye, and in words. */
-const Where = ({ part, pips, count }: Bar['where']) => (
+const Where = ({ part, pips, count }: Pick<Bar, 'part' | 'pips' | 'count'>) => (
   <div className={styles.where}>
     <p className={`${subhead} ${styles.part}`}>{part}</p>
     <span className={styles.pips} aria-hidden>
@@ -36,12 +36,12 @@ const Where = ({ part, pips, count }: Bar['where']) => (
 
 /**
  * The tutorial's step at the foot of the screen: where it is, what to do, Show me, which goes to the
- * control it means, with a ring on it, and Skip step, or Next where it is there to read. It stays in
- * reach over an open dialog, as a toast does: a press on it doesn't close the dialog, and F6 goes to
- * it from inside.
+ * control it means, with a ring on it, and Skip step, or Next where it is there to read. Offered, it
+ * says what it is, with Start and Not now. It stays in reach over an open dialog, as a toast does: a
+ * press on it doesn't close the dialog, and F6 goes to it from inside.
  */
 export const TutorialBar = (props: TutorialBarProps) => {
-  const { bar, where, title, text, show, pass, handleClose } = useTutorialBar(props);
+  const { bar, title, text, aside, main, handleClose, ...where } = useTutorialBar(props);
   return (
     <section {...bar} className={styles.bar} data-react-aria-top-layer aria-keyshortcuts="F6">
       <Where {...where} />
@@ -50,14 +50,14 @@ export const TutorialBar = (props: TutorialBarProps) => {
         <p className={styles.text}>{text}</p>
       </div>
       <div className={styles.actions} aria-live="off">
-        <Button {...show}>Show me</Button>
-        <Button variant={pass.variant} onPress={pass.onPress}>
-          {pass.label}
-        </Button>
+        <Button {...aside} />
+        <Button {...main} />
       </div>
-      <div className={styles.close} aria-live="off">
-        <Button variant="ghost" icon="close" label="Close the tutorial" onPress={handleClose} />
-      </div>
+      {handleClose !== undefined && (
+        <div className={styles.close} aria-live="off">
+          <Button variant="ghost" icon="close" label="Close the tutorial" onPress={handleClose} />
+        </div>
+      )}
     </section>
   );
 };

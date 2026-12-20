@@ -23,7 +23,7 @@ const line = style({
       gridTemplateColumns: 'minmax(0, 1fr) auto auto',
       gridTemplateAreas:
         '"part count close" "pips pips pips" "step step step" "actions actions actions"',
-      gap: `0 ${theme.space[3]}`,
+      gap: 0,
       padding: `${theme.space[2]} ${theme.space[4]} ${theme.space[4]}`,
     },
   },
@@ -50,7 +50,7 @@ export const part = style({
 export const pips = style({
   display: 'flex',
   gap: theme.space[2],
-  '@media': { [NARROW]: { gridArea: 'pips' } },
+  '@media': { [NARROW]: { gridArea: 'pips', marginTop: theme.space[1] } },
 });
 
 export const group = style({ display: 'flex', gap: '3px' });
@@ -73,7 +73,7 @@ export const count = style({
   color: theme.color.text.secondary,
   fontSize: theme.size.md,
   fontVariantNumeric: 'tabular-nums',
-  '@media': { [NARROW]: { gridArea: 'count' } },
+  '@media': { [NARROW]: { gridArea: 'count', marginInlineStart: theme.space[3] } },
 });
 
 export const step = style({
@@ -92,7 +92,13 @@ export const title = style({
 
 export const text = style({ margin: '2px 0 0', color: theme.color.text.secondary });
 
-export const actions = style({ gridArea: 'actions', display: 'flex', gap: theme.space[2] });
+/** With no close button after them, they end where it would. */
+export const actions = style({
+  gridArea: 'actions',
+  display: 'flex',
+  gap: theme.space[2],
+  selectors: { '&:last-child': { gridColumnEnd: 'close' } },
+});
 
 /** After a rule on the line. */
 export const close = style({
@@ -101,6 +107,6 @@ export const close = style({
   paddingInlineStart: theme.space[3],
   borderInlineStart: `1px solid ${theme.color.line.strong}`,
   '@media': {
-    [NARROW]: { marginInlineStart: 0, paddingInlineStart: 0, borderInlineStart: 0 },
+    [NARROW]: { marginInlineStart: theme.space[3], paddingInlineStart: 0, borderInlineStart: 0 },
   },
 });
