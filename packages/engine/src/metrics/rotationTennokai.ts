@@ -1,7 +1,7 @@
 import type { Attack } from '@abacus/data/schema/attack';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
-import type { Tennokai } from '@/build/combo';
+import type { Tennokai } from '@/build/tennokai';
 import type { LeftOut } from '@/build/leftOut';
 import type { Loadout } from '@/build/loadout';
 import type { Warning } from '@/build/types';

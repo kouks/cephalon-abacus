@@ -62,6 +62,28 @@ describe('crit chance', () => {
   });
 });
 
+describe('a least crit chance: Charm’s 200% (its page, ABA-534)', () => {
+  const charm = add('crit.chanceLeast', 2, { op: 'ADD' });
+
+  it('raises a chance below it, after every bonus, and names itself the step', () => {
+    const { chance: stat } = measureCrit({
+      attack: attackWith(0.12),
+      effects: [pointStrike, flat(0.45), charm],
+    });
+    expect(stat.value).toBe(2);
+    expect(stat.steps.at(-1)).toMatchObject({ how: 'set', value: 2 });
+    expect(stat.steps.at(-1)?.from).toBeCloseTo(0.75, 12);
+  });
+
+  it('leaves a chance above it alone', () => {
+    expect(chance({ attack: attackWith(1), effects: [pointStrike, charm] })).toBeCloseTo(2.5, 12);
+  });
+
+  it('does nothing for an attack that can’t crit', () => {
+    expect(chance({ attack: { flags: [] }, effects: [charm] })).toBe(0);
+  });
+});
+
 describe('weak point crit chance', () => {
   const build = { attack: attackWith(0.5), effects: [add('crit.chance', 2), acuity] };
 

@@ -54,6 +54,7 @@ export const reloadsByCast = (module: Module) => module.reloadsByCast === true;
 const STACK_WORDS: Partial<Readonly<Record<Trigger, string>>> = {
   onCompanionHit: 'a hit',
   whileThroughShields: 'a shield',
+  whileCompanionAttacks: 'for each companion hit',
 };
 
 const perStack = ({ value, condition }: Effect) => {

@@ -74,6 +74,8 @@ const namedTriggerSchema = z.enum([
   'whileOpenToMercy',
   /** While shots go through the caster's shields, a stack a shield: Electric Shield's Electricity. */
   'whileThroughShields',
+  /** While the player's companion attacks, a stack for each hit a second: Tandem Bond. */
+  'whileCompanionAttacks',
   /** While the player slides or aim glides: Akimbo Slip Shot. */
   'whileSliding',
   /** While the player is in the air: Zazvat-Kar. */

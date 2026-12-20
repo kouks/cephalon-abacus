@@ -1,5 +1,7 @@
 import type { LayersLeft } from '@/resolve/applyHit';
 
+import type { Combo } from '@/build/combo';
+
 import type { ComboState } from './comboCount';
 import type { TimelineEvent } from './events';
 import type { Fighting } from './fighting';
@@ -37,10 +39,10 @@ export type Recorded = {
   readonly layers: readonly LeftAt[];
   readonly happened: readonly Happened[];
   /**
-   * A melee weapon's counter each time a shot set it, and the initial combo it falls back and grows
-   * back to (ABA-375). Absent: no counter.
+   * A melee weapon's counter each time a shot set it, and the rules it changes by between them
+   * (ABA-375). Absent: no counter.
    */
-  readonly combo?: { readonly initial: number; readonly states: readonly ComboAt[] };
+  readonly combo?: { readonly rules: Combo; readonly states: readonly ComboAt[] };
   /** Each Tennokai opportunity (BIBLE §12, ABA-430). Absent: the fight plays none. */
   readonly tennokai?: readonly Window[];
   /** A gun's magazine each time it changed. Absent: no magazine, or shots that cost nothing. */
@@ -101,18 +103,18 @@ export const sameLeft = (one: LayersLeft, other: LayersLeft) =>
   one.health === other.health && one.shield === other.shield && one.overguard === other.overguard;
 
 type Options = {
-  readonly initial: number | undefined;
+  readonly rules: Combo | undefined;
   readonly tennokai: boolean;
   /** The rounds the magazine has left, as the armed cycle counts them. */
   readonly rounds: Rounds;
 };
 
 /**
- * A fight's record from its start, with a melee weapon's initial combo, whether it plays Tennokai and
+ * A fight's record from its start, with a melee weapon's combo rules, whether it plays Tennokai and
  * its magazine's rounds, and each event's handler, recording what changed after it. The statuses,
  * switches, counter and cycle are replaced, never changed, so a new one is a new object.
  */
-export const recorderOf = (start: Fighting, { initial, tennokai, rounds }: Options) => {
+export const recorderOf = (start: Fighting, { rules, tennokai, rounds }: Options) => {
   const kept = [keptOf(start, 0)];
   const layers = [{ at: 0, left: targetNow(start).left }];
   const happened: Happened[] = [];
@@ -136,12 +138,11 @@ export const recorderOf = (start: Fighting, { initial, tennokai, rounds }: Optio
       if (isCycled) keepRounds(magazine, rounds, { state: handled.state, at: event.at });
       return handled;
     };
-  const combo = initial === undefined ? {} : { combo: { initial, states: combos } };
   const recorded: Recorded = {
     kept,
     layers,
     happened,
-    ...combo,
+    ...(rules && { combo: { rules, states: combos } }),
     ...(tennokai && { tennokai: windows }),
     ...(magazine.length > 0 && { magazine }),
   };

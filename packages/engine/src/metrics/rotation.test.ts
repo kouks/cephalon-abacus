@@ -137,6 +137,13 @@ describe('a melee rotation in closed form (BIBLE §12)', () => {
     ]);
   });
 
+  it('climbs with a companion’s hits too: 4 a second is 2 more a swing, so 14 swings (ABA-534)', () => {
+    const tandem = add('combo.perSecond', 4, { op: 'ADD' });
+    const { rotation } = rotationOf({ effects: [tandem] });
+    const swings = rotation?.steps.filter(({ attackId }) => attackId === 'normal') ?? [];
+    expect(swings.reduce((sum, { count }) => sum + count, 0)).toBe(14);
+  });
+
   it('climbs by its swing’s points: 2 a slide (T-64)', () => {
     const slide = { ...SWING, comboPoints: 2 };
     expect(stepsOf({ attacks: [slide, HEAVY] })).toEqual([

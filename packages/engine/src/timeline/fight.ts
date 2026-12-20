@@ -85,7 +85,7 @@ export const fightGroup = (setups: readonly Setup[], until: number): Fought => {
   const setup = must(contexts[target], 'A fight has its target');
   const start = startOf(setup, target);
   const { recorded, recording } = recorderOf(start.state, {
-    initial: setup.combo?.rules.initial,
+    rules: setup.combo?.rules,
     tennokai: setup.rotation?.tennokai !== undefined,
     rounds: (now, at) => roundsNow(must(contexts[now.target], 'Its target'), now, at),
   });

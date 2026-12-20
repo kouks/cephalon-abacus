@@ -59,6 +59,9 @@ describe('givesOf, on neither damage nor crits (ABA-541)', () => {
     ['void-fuel', '+40% ammo efficiency'],
     ['rising-storm', '+10 seconds of combo'],
     ['vexoric-tauron-strike', '+8 initial combo'],
+    ['tandem-bond', '+6 combo for each companion hit'],
+    ['charm', '200% crit chance at least'],
+    ['ambush', '+240% damage'],
   ])('says what %s gives: %s', (id, gives) => {
     expect(givesOf(moduleOf(id), 1)).toBe(gives);
   });

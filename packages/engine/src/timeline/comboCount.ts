@@ -26,11 +26,14 @@ type When = {
 /**
  * The count at a moment (the wiki's Melee Combo): once its timer has run out, no more than the
  * initial combo, and below the initial combo, what has grown back at 40 a second since it was set.
+ * A companion's hits add to it all the while, and keep the timer from running out (Tandem Bond).
  */
-export const countAt = (state: ComboState, { at, paused = 0 }: When, { initial }: Combo) => {
+export const countAt = (state: ComboState, { at, paused = 0 }: When, rules: Combo) => {
   const { count, since, until } = state;
-  const left = at - paused > until ? Math.min(count, initial) : count;
-  return left < initial ? Math.min(initial, left + REGROWTH * (at - since)) : left;
+  const { initial, most, perSecond = 0 } = rules;
+  const left = perSecond === 0 && at - paused > until ? Math.min(count, initial) : count;
+  const regrown = left < initial ? Math.min(initial, left + REGROWTH * (at - since)) : left;
+  return Math.min(regrown + perSecond * (at - since), comboCount(most));
 };
 
 type Gain = { readonly at: number; readonly points: number };

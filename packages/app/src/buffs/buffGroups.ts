@@ -27,6 +27,9 @@ export const COMPANION_MODS: ReadonlySet<string> = new Set([
   'vicious-bond',
   'sharpened-claws',
   'detect-vulnerability',
+  'ambush',
+  'tandem-bond',
+  'charm',
 ]);
 
 /**

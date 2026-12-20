@@ -111,3 +111,32 @@ describe('Surging Dash (its page, ABA-543)', () => {
     expect(castsOf(0.5, [SURGING, punishment])?.[1]).toEqual([2, 1.5 + 9 * 1.5]);
   });
 });
+
+/** Tandem Bond at one companion hit every 2 s: 6 hits each (its page). */
+const TANDEM = mod('tandem-bond', [add('combo.perSecond', 3, { op: 'ADD' })]);
+
+/** The counter's steps over a fight with the modules. */
+const countsOf = (modules: readonly { readonly id: string }[], build: object = {}) =>
+  stepsOf(modules, build, PLAIN) ?? [];
+
+describe('Tandem Bond (its page, ABA-534)', () => {
+  it('adds a companion’s hits all the while, and keeps the timer from running out', () => {
+    const steps = countsOf([TANDEM]);
+    expect(steps[0]).toEqual([0, 1]);
+    expect(steps[3]?.[0]).toBeCloseTo(1, 9);
+    expect(steps[3]?.[1]).toBeCloseTo(4, 9);
+    expect(steps.at(-1)?.[0]).toBeCloseTo(8 - 1 / 3, 9);
+    expect(steps.at(-1)?.[1]).toBeCloseTo(24, 9);
+  });
+
+  it('stops at the most, 220 hits', () => {
+    expect(countsOf([TANDEM], { combo: 210 }).at(-1)?.[1]).toBe(220);
+  });
+
+  it('gives its hits no combo count chance: only the weapon’s own hit has it (its page’s Riven)', () => {
+    const punishment = mod('true-punishment', [add('combo.chance', 0.5, { op: 'ADD' })]);
+    const steps = countsOf([TANDEM, punishment]);
+    expect(steps[0]?.[1]).toBe(1.5);
+    expect(steps[3]?.[1]).toBeCloseTo(4.5, 9);
+  });
+});

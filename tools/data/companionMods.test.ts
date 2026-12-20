@@ -4,6 +4,7 @@ import { must } from '#data/assert.ts';
 import { scenarioSchema } from '#data/schema/scenario.ts';
 import { scenario } from '#data/testing/fixtures.ts';
 import { evaluate } from '#engine/api.ts';
+import { makeLoadout } from '#engine/build/loadout.ts';
 import { buildMetrics } from '#engine/metrics/buildMetrics.ts';
 
 import { realLibrary as library } from './realAttack.ts';
@@ -11,7 +12,7 @@ import { realLibrary as library } from './realAttack.ts';
 type Setup = {
   readonly weaponId?: string;
   readonly modules?: readonly string[];
-  /** Vicious Bond's stacks, its companion's hits. Absent: at its most. */
+  /** Vicious Bond's stacks, its companion's hits, or Tandem Bond's a second. Absent: at their most. */
   readonly hits?: number;
   readonly level?: number;
 };
@@ -20,7 +21,10 @@ const parse = ({ weaponId = 'braton', modules = [], hits, level = 1 }: Setup) =>
   const overrides =
     hits === undefined
       ? []
-      : [{ sourceId: 'vicious-bond', trigger: 'onCompanionHit', state: { stacks: hits } }];
+      : [
+          { sourceId: 'vicious-bond', trigger: 'onCompanionHit', state: { stacks: hits } },
+          { sourceId: 'tandem-bond', trigger: 'whileCompanionAttacks', state: { stacks: hits } },
+        ];
   return scenarioSchema.parse({
     ...scenario,
     build: {
@@ -90,6 +94,29 @@ describe('the companion mods that reach the Warframe’s weapons (ABA-346)', () 
       Math.floor(armor * (1 - 0.3 - 0.18)),
     );
     expect(armorOf({ modules: ['vicious-bond'] })).toBe(0);
+  });
+
+  it('Ambush: +240% damage, beside Serration’s +165% (ABA-534)', () => {
+    const perShot = (modules: readonly string[]) => attackOf({ modules }).perShot;
+    expect(perShot(['ambush']) / perShot([])).toBeCloseTo(3.4, 9);
+    expect(perShot(['serration', 'ambush']) / perShot([])).toBeCloseTo(1 + 1.65 + 2.4, 9);
+  });
+
+  it('Tandem Bond: 6 combo a companion hit, as many a second as its stacks (ABA-534)', () => {
+    const perSecond = (hits?: number) => {
+      const modules = ['tandem-bond'];
+      const setup = { weaponId: 'skana', modules, ...(hits === undefined ? {} : { hits }) };
+      return makeLoadout(parse(setup), library).combo?.perSecond;
+    };
+    expect(perSecond(1)).toBe(6);
+    expect(perSecond(0)).toBeUndefined();
+    expect(perSecond()).toBe(30);
+  });
+
+  it('Charm: a crit chance below 200% is 200%, whatever the mods (ABA-534)', () => {
+    const chance = (modules: readonly string[]) => statsOf('braton', modules).critChance.value;
+    expect(chance(['charm'])).toBe(2);
+    expect(chance(['point-strike', 'cats-eye', 'charm'])).toBe(2);
   });
 
   it('Sharpened Claws: 120% of the armor, so all of it', () => {
