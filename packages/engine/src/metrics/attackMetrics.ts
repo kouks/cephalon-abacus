@@ -17,7 +17,7 @@ import type { HitTrace } from '@/trace/hitTrace';
 
 import type { BreakResult, Breaking } from './breakResults';
 import { breakResultsOf } from './breakResults';
-import { reloadThrowsOf, withLinked } from './firingModes';
+import { beforeNext, reloadThrowsOf } from './firingModes';
 
 /** The four numbers of a firing mode (BIBLE §9). */
 export type Headline = {
@@ -124,7 +124,8 @@ export const attackMetrics = (loadout: Loadout, attack: Attack, fight: Fight): A
         metEnemy(buildAttack(loadout, fired, { bodyParts }), { taken, statusTypes, stacks });
       return { attackId: fired.id, shot: expectedShot({ buildFor, ...at, reach }) };
     });
-  const shots = shotsOf(withLinked(attack, loadout.weapon));
+  const every = 1 / (rates.effectiveFireRate * rates.shootingProportion);
+  const shots = shotsOf(beforeNext(attack, loadout.weapon, every));
   const throws = reloadThrowsOf(loadout.weapon);
   const thrown = throws[0] && shotsOf(throws, buildAttack(loadout, throws[0]).stats.range);
   const sum = (of: typeof shots | undefined, key: 'total' | 'dot') =>

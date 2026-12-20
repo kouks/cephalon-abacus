@@ -54,10 +54,23 @@ describe('gun firing modes from their pages (ABA-441)', () => {
     expect(firingModes(weaponOf(weaponId)).map(({ id }) => id)).toEqual(modes);
   });
 
-  it('leaves out what a detonated cube doesn’t deal, and what lingers (ABA-466)', () => {
-    const ids = (weaponId: string) => weaponOf(weaponId).attacks.map(({ id }) => id);
-    expect(ids('quanta')).not.toContain('cube-direct-hit');
-    expect(ids('alternox')).not.toContain('alt-fire-damage-over-time');
-    expect(ids('mutalist-cernos')).not.toContain('toxin-cloud');
+  it('leaves out what a detonated cube doesn’t deal', () => {
+    expect(weaponOf('quanta').attacks.map(({ id }) => id)).not.toContain('cube-direct-hit');
+  });
+
+  it.each([
+    ['torid', ['normal', 'poison-cloud'], [1, 10]],
+    ['mutalist-cernos', ['uncharged-shot', 'uncharged-toxin-cloud'], [0.25, 10]],
+    ['mutalist-cernos', ['charged-shot', 'toxin-cloud'], [0.25, 10]],
+    ['pox', ['spore-impact', 'poison-cloud'], [0, 5]],
+    ['coda-pox', ['spore-impact', 'poison-cloud'], [0, 5]],
+    ['alternox', ['alt-fire-contact', 'alt-fire-damage-over-time'], [1, 10]],
+    ['alternox-prime', ['alt-fire-contact', 'alt-fire-damage-over-time'], [1, 10]],
+  ])('%s: what %j leaves hits once a second (ABA-466)', (weaponId, [by, id], hits) => {
+    const { attacks } = weaponOf(weaponId);
+    expect(attacks.find((each) => each.id === by)?.linkedAttacks).toContain(id);
+    const cloud = attacks.find((each) => each.id === id);
+    expect([cloud?.explosionDelay ?? 0, cloud?.repeats?.count]).toEqual(hits);
+    expect(cloud?.repeats?.every).toBe(1);
   });
 });

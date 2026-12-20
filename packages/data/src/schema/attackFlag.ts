@@ -43,6 +43,11 @@ export const attackFlagSchema = z.enum([
    */
   'universalDamage',
   /**
+   * The other way round: melee's own bonuses to base damage, as Pressure Point's, and none of the
+   * universal ones: the Caustacysts' pools (their page, ABA-466).
+   */
+  'meleeDamage',
+  /**
    * A shot its weapon's attacks send in its Incarnon form alone (Hate's spectral blade, ABA-482): its
    * multishot is 0, and the form's passive gives it its own, as Volatile Rebound does a bounce's.
    */

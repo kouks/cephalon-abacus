@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { must } from '@abacus/data/assert';
 
 import { add, mod } from '@/testing/build';
-import { BLAST, GRENADE, attackOf, measureBuild, simulateBuild } from '@/testing/metrics';
+import { AOE, BLAST, GRENADE, attackOf, measureBuild, simulateBuild } from '@/testing/metrics';
 
 /** Secondary Enervate at rank 5: +10% flat critical chance a hit, gone after 6 big crits (its wiki page). */
 const ENERVATE = mod('secondary-enervate', [
@@ -94,6 +94,48 @@ describe('an attack that repeats (ABA-463)', () => {
     const blast = perShot({}) - grenade;
     expect(blast).toBeGreaterThan(0);
     expect(perShot(REPEATS)).toBeCloseTo(grenade + 3 * blast, 9);
+  });
+});
+
+describe('what only one is out of at a time: the Alternoxes’ sphere (its page, ABA-466)', () => {
+  const PULSE = attackOf('pulse', {
+    ...{ shotType: 'aoe', aoe: AOE, flags: ['isAoE'], damage: { electricity: 50 } },
+    ...{ explosionDelay: 1, repeats: { count: 10, every: 1 }, untilNextShot: true },
+  });
+  const sphere = (fireRate: number) => ({
+    attacks: [
+      attackOf('contact', { fireRate, linkedAttacks: ['pulse', 'blast'] }),
+      PULSE,
+      { ...BLAST, explosionDelay: 10, untilNextShot: true },
+    ],
+    scenario: { duration: 12 },
+  });
+  const timesOf = (fireRate: number, type: 'electricity' | 'blast') =>
+    simulateBuild(sphere(fireRate))
+      .trace.filter(({ perType }) => perType.has(type))
+      .map(({ t, firedAt }) => [t, firedAt]);
+
+  it('pulses until the next shot, which sets off its explosion there and then', () => {
+    expect(timesOf(0.4, 'electricity').slice(0, 4)).toEqual([
+      ...[1, 2].map((t) => [t, 0]),
+      ...[3.5, 4.5].map((t) => [t, 2.5]),
+    ]);
+    expect(timesOf(0.4, 'blast').slice(0, 2)).toEqual([
+      [2.5, 0],
+      [5, 2.5],
+    ]);
+  });
+
+  it('pulses all its time and explodes by itself where no shot comes before', () => {
+    expect(timesOf(0.05, 'electricity').map(([t]) => t)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(timesOf(0.05, 'blast')).toEqual([[10, 0]]);
+  });
+
+  it('counts the pulses before the next shot alone in a shot’s expected damage', () => {
+    const hits = (fireRate: number) =>
+      measureBuild(sphere(fireRate)).byAttack[0]?.shots.map(({ attackId }) => attackId);
+    expect(hits(0.4)).toEqual(['contact', 'pulse', 'pulse', 'blast']);
+    expect(hits(2)).toEqual(['contact', 'blast']);
   });
 });
 

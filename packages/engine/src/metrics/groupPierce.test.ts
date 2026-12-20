@@ -85,6 +85,29 @@ describe.each(['expected', 'montecarlo'])(
       expect(takenOf(shoot({ attacks: [shell, blast], scenario })).slice(1)).toEqual([0, 0, 0, 0]);
     });
 
+    it('leaves ground that hits whoever stands on it, its target dead or not (ABA-466)', () => {
+      const pool = {
+        ...RIFLE,
+        ...{ id: 'pool', damage: { heat: 10 }, range: 12, throughBodies: 'all', width: 2 },
+        repeats: { count: 3, every: 1 },
+      };
+      const poolsOn = (impact: number) =>
+        takenOf(
+          shoot({
+            attacks: [
+              { ...RIFLE, damage: { impact }, fireRate: 0.1, linkedAttacks: ['pool'] },
+              pool,
+            ],
+            scenario: { mode, duration: 2.5 },
+          }),
+        );
+      const [, second = 0, ...rest] = poolsOn(1);
+      expect(second).toBeGreaterThan(0);
+      // 12 m of it: those at 11.5 m, not those at 13 and 14.5 m.
+      expect(rest).toEqual([0, 0, second]);
+      expect(poolsOn(1000).slice(1)).toEqual([second, 0, 0, second]);
+    });
+
     it('goes through with an explosion that never goes off: a glaive’s, without Volatile Rebound', () => {
       const shell = { ...GRENADE, statusChance: 0, punchThrough: 1 };
       const idle = { ...BLAST, statusChance: 0, multishot: 0 };

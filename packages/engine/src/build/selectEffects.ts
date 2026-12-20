@@ -62,9 +62,14 @@ const isOutOfAim = ({ condition }: CollectedEffect, { attackTags }: Selection) =
   attackTags.has('noAiming') &&
   (condition?.trigger === 'whileAiming' || condition?.requires?.includes('whileAiming') === true);
 
-/** An attack that takes universal bonuses alone takes none of melee's own: an Energy Disk (ABA-479). */
-const isMelees = ({ meleeOnly }: CollectedEffect, { attackTags }: Selection) =>
-  meleeOnly === true && attackTags.has('universalDamage');
+/**
+ * An attack that takes universal bonuses alone takes none of melee's own: an Energy Disk (ABA-479).
+ * One that takes melee's own alone takes none of the universal ones: the Caustacyst's pools (ABA-466).
+ */
+const isOthers = ({ bucket, meleeOnly }: CollectedEffect, { attackTags }: Selection) =>
+  meleeOnly === true
+    ? attackTags.has('universalDamage')
+    : bucket === 'damage.base' && attackTags.has('meleeDamage');
 
 /** A stance's slam takes no bonus to base damage, as Pressure Point's: T-103's 300 (ABA-619). */
 const missesSlam = ({ bucket }: CollectedEffect, { attackTags }: Selection) =>
@@ -72,7 +77,7 @@ const missesSlam = ({ bucket }: CollectedEffect, { attackTags }: Selection) =>
 
 /** Whether an attack's own rules keep the effect off it, whatever the effect's filter says. */
 const isKeptOff = (effect: CollectedEffect, selection: Selection) =>
-  isOutOfAim(effect, selection) || isMelees(effect, selection) || missesSlam(effect, selection);
+  isOutOfAim(effect, selection) || isOthers(effect, selection) || missesSlam(effect, selection);
 
 const passesFilter = ({ filter = {} }: CollectedEffect, selection: Selection) => {
   const parts = filter.bodyPart === undefined ? undefined : [filter.bodyPart];

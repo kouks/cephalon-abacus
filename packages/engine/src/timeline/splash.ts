@@ -2,11 +2,9 @@ import type { Point } from '@/group/formations';
 import { blastRadius } from '@/resolve/factors/landingFactor';
 import { bodyOf } from '@/resolve/target';
 
-import type { Placed } from './events';
-import type { Explosion } from './explosion';
-import type { Context, Fighting } from './fighting';
+import type { Context } from './fighting';
 import type { Foe } from './foe';
-import { foeNow, foeOf } from './foes';
+import { foeOf } from './foes';
 import { type Handled, type Pull, pulledOn, shortOf } from './reached';
 import { landingsOf, type Strike } from './strikes';
 
@@ -29,6 +27,9 @@ const isBounce = ({ built }: Strike) => built.attack.flags?.includes('bounce') =
 export const burstsOnHit = (strikes: readonly Strike[]): boolean =>
   strikes.filter(isBurst).some((burst) => isBounce(burst) || !strikes.some(isThrow));
 
+/** Condition Overload and its like, which an explosion takes on the enemy it hit alone (its page). */
+const noneMet = () => [];
+
 /**
  * An explosion as it reaches another enemy: on its body, as far from where it went off as it stands,
  * which is at the target, or as far short of it, toward the player, as a shot misses by.
@@ -39,7 +40,7 @@ const reaching = (strike: Strike, { fight, place }: Foe, target: Point): Strike 
     if (!Number.isFinite(short)) return [];
     const centre = shortOf(target, short);
     const missBy = Math.hypot(place.x - centre.x, place.y - centre.y);
-    const { built } = strike;
+    const built = { ...strike.built, atHit: noneMet };
     const part = bodyOf(fight.target);
     return missBy <= blastRadius(built.stats) ? [{ part, share, missBy, built }] : [];
   }),
@@ -63,14 +64,4 @@ export const splashed = (context: Context, handled: Handled, burst: Pull): Handl
     const isQuiet = !strikes.some(({ built }) => built.assumptions.explosionHitsEach);
     return pulledOn(context, sofar, { ...burst, strikes, enemy, isQuiet });
   }, handled);
-};
-
-/**
- * A delayed explosion going off against its enemy as it is then, at the strikes its shot built
- * (ABA-412), and on the others within its radius: where its enemy has died, on them alone.
- */
-export const onExplosion = (context: Context, state: Fighting, event: Placed<Explosion>) => {
-  const isGone = foeNow(state, event.enemy).diedAt !== undefined;
-  const handled = { state, next: [] };
-  return splashed(context, isGone ? handled : pulledOn(context, handled, event), event);
 };

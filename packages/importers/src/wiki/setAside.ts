@@ -6,7 +6,6 @@ import { isThrownPart } from './thrownHeavy';
 
 /** The wiki's melee attacks the library leaves out, and why. */
 const LEFT_OUT_WHY = new Map([
-  ['Corrosive Pool', 'it lingers (ABA-466)'],
   [
     'Glass Explosion',
     'it goes off only on enemies an aim-glide aerial attack glassed, which no fight does (ABA-472)',

@@ -384,8 +384,26 @@
           "fireRate": 1.5,
           "ammoCost": 4,
           "projectileSpeed": 60,
-          "linkedAttacks": ["alt-fire-explosion"],
+          "linkedAttacks": ["alt-fire-damage-over-time", "alt-fire-explosion"],
           "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "alt-fire-damage-over-time",
+          "name": "Alt-Fire Damage over Time",
+          "damage": { "electricity": 50 },
+          "trigger": "active",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.02,
+          "critMultiplier": 2,
+          "statusChance": 0.44,
+          "fireRate": 1,
+          "ammoCost": 0,
+          "aoe": { "radius": 6, "centerPct": 1, "edgePct": 0.4 },
+          "explosionDelay": 1,
+          "repeats": { "count": 10, "every": 1 },
+          "untilNextShot": true,
+          "flags": ["canCrit", "isAoE"]
         },
         {
           "id": "alt-fire-explosion",
@@ -401,6 +419,7 @@
           "ammoCost": 0,
           "aoe": { "radius": 6, "centerPct": 1, "edgePct": 0.4 },
           "explosionDelay": 10,
+          "untilNextShot": true,
           "flags": ["canCrit", "isAoE"]
         }
       ]
@@ -451,8 +470,26 @@
           "fireRate": 1.5,
           "ammoCost": 4,
           "projectileSpeed": 60,
-          "linkedAttacks": ["alt-fire-explosion"],
+          "linkedAttacks": ["alt-fire-damage-over-time", "alt-fire-explosion"],
           "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "alt-fire-damage-over-time",
+          "name": "Alt-Fire Damage over Time",
+          "damage": { "electricity": 70 },
+          "trigger": "active",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.02,
+          "critMultiplier": 2,
+          "statusChance": 0.5,
+          "fireRate": 1,
+          "ammoCost": 0,
+          "aoe": { "radius": 6, "centerPct": 1, "edgePct": 0.4 },
+          "explosionDelay": 1,
+          "repeats": { "count": 10, "every": 1 },
+          "untilNextShot": true,
+          "flags": ["canCrit", "isAoE"]
         },
         {
           "id": "alt-fire-explosion",
@@ -468,6 +505,7 @@
           "ammoCost": 0,
           "aoe": { "radius": 6, "centerPct": 1, "edgePct": 0.4 },
           "explosionDelay": 10,
+          "untilNextShot": true,
           "flags": ["canCrit", "isAoE"]
         }
       ]
@@ -9192,8 +9230,28 @@
           "fireRate": 1,
           "ammoCost": 1,
           "projectileSpeed": 70,
+          "linkedAttacks": ["uncharged-toxin-cloud"],
           "gunCOMode": "multiplicative",
           "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "uncharged-toxin-cloud",
+          "name": "Uncharged Toxin Cloud",
+          "damage": { "toxin": 5 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.15,
+          "critMultiplier": 2,
+          "statusChance": 0.49,
+          "fireRate": 1,
+          "ammoCost": 0,
+          "aoe": { "radius": 2.5, "centerPct": 1, "edgePct": 1 },
+          "forcedProcs": [{ "status": "poison", "count": 1 }],
+          "explosionDelay": 0.25,
+          "repeats": { "count": 10, "every": 1 },
+          "gunCOMode": "multiplicative",
+          "flags": ["canCrit", "isAoE"]
         },
         {
           "id": "charged-shot",
@@ -9211,8 +9269,30 @@
           "afterCharge": "reload",
           "punchThrough": 1,
           "projectileSpeed": 85,
+          "linkedAttacks": ["toxin-cloud"],
           "gunCOMode": { "partial": 0.5 },
           "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "toxin-cloud",
+          "name": "Toxin Cloud",
+          "damage": { "toxin": 5 },
+          "trigger": "charge",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.15,
+          "critMultiplier": 2,
+          "statusChance": 0.49,
+          "fireRate": 1,
+          "ammoCost": 0,
+          "chargeTime": 0.5,
+          "afterCharge": "reload",
+          "aoe": { "radius": 2.5, "centerPct": 1, "edgePct": 1 },
+          "forcedProcs": [{ "status": "poison", "count": 1 }],
+          "explosionDelay": 0.25,
+          "repeats": { "count": 10, "every": 1 },
+          "gunCOMode": { "partial": 41 },
+          "flags": ["canCrit", "isAoE"]
         }
       ]
     },
@@ -15407,9 +15487,29 @@
           "statusChance": 0.23,
           "fireRate": 1.5,
           "ammoCost": 1,
+          "throughBodies": "none",
           "projectileSpeed": 40,
+          "linkedAttacks": ["poison-cloud"],
           "gunCOMode": "multiplicative",
           "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "poison-cloud",
+          "name": "Poison Cloud",
+          "damage": { "toxin": 40 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.15,
+          "critMultiplier": 2,
+          "statusChance": 0.25,
+          "fireRate": 1,
+          "ammoCost": 0,
+          "aoe": { "radius": 3, "centerPct": 1, "edgePct": 0 },
+          "explosionDelay": 1,
+          "repeats": { "count": 10, "every": 1 },
+          "gunCOMode": "multiplicative",
+          "flags": ["canCrit", "isAoE"]
         }
       ]
     },

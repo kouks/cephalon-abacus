@@ -4,7 +4,7 @@ import type { Override } from './overrides';
  * The attacks the wiki's Punch Through page lists under Infinite Body Punch Through, by weapon, and
  * as each weapon's own page names the mode (BIBLE §18, ABA-596). The library has no attack for the
  * rest: the Grimoire's and Noctua's alt-fires. The Tenet Grigori's disk and the Caustacyst's wave are
- * their own pages'.
+ * their own pages', and its pools lie under whoever stands on them (ABA-466).
  */
 const LISTED: Readonly<Record<string, readonly string[]>> = {
   alternox: ['normal'],
@@ -53,8 +53,8 @@ const LISTED: Readonly<Record<string, readonly string[]>> = {
   kestrel: ['charged-throw'],
   'kestrel-prime': ['charged-throw'],
   nepheri: ['fireballs'],
-  caustacyst: ['corrosive-wave'],
-  'coda-caustacyst': ['corrosive-wave'],
+  caustacyst: ['corrosive-wave', 'corrosive-pool'],
+  'coda-caustacyst': ['corrosive-wave', 'corrosive-pool'],
   'tenet-agendus': ['heavy'],
   'tenet-grigori': ['energy-disk'],
   stropha: ['heavy', 'heavy-second-hit', 'second-heavy', 'ranged-attack'],

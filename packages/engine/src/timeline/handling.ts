@@ -13,7 +13,8 @@ import { bounced, chained } from './jumps';
 import { pierced } from './pierce';
 import { spreadHits } from './spreadHit';
 import type { Handled } from './reached';
-import { onExplosion, splashed } from './splash';
+import { onExplosion, outOf, setOffNow } from './goingOff';
+import { splashed } from './splash';
 import { isTicking, onTicking } from './onTicks';
 import { armedNow } from './onSwitches';
 import { afterShot, onSwap } from './incarnon';
@@ -87,11 +88,21 @@ const onFire = (context: Context, state: Fighting, event: Fire) => {
   };
 };
 
+/** A shot, once it has set off what the last one left out (ABA-466), and what it leaves out itself. */
+const onFiring = (context: Context, state: Fighting, event: Fire): Handled => {
+  const before = setOffNow(context, state, event.at);
+  const fired = onFire(context, before.state, event);
+  return {
+    state: { ...fired.state, ...outOf(fired.next) },
+    next: [...before.next, ...fired.next],
+  };
+};
+
 /** A shot, or an explosion one set off, and what an Incarnon weapon's gauge makes of its hits. */
 const onShot = (context: Context, state: Fighting, event: Shot) => {
   const from = context.hits.length;
   const handled =
-    event.kind === 'fire' ? onFire(context, state, event) : onExplosion(context, state, event);
+    event.kind === 'fire' ? onFiring(context, state, event) : onExplosion(context, state, event);
   return afterShot(context, state, { handled, from, at: event.at });
 };
 

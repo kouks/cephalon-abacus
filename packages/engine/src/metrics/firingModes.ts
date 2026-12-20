@@ -33,6 +33,17 @@ export const withLinked = (first: Attack, { attacks }: Weapon): readonly Attack[
   return chain;
 };
 
+/**
+ * An attack and what it sets off before the next shot, `every` seconds later: what that shot ends,
+ * a hit still to come of one that is out alone, isn't there (the Alternoxes' sphere, ABA-466).
+ * shortcut: `every` is the mean, reloads shared out, where a fight has the longer gap of a reload.
+ */
+export const beforeNext = (first: Attack, weapon: Weapon, every: number): readonly Attack[] =>
+  withLinked(first, weapon).filter(
+    ({ untilNextShot, repeats, explosionDelay = 0 }) =>
+      untilNextShot !== true || repeats === undefined || explosionDelay < every,
+  );
+
 /** What each reload throws as it starts, with everything that sets off (ABA-459). None: most weapons. */
 export const reloadThrowsOf = (weapon: Weapon): readonly Attack[] =>
   weapon.attacks

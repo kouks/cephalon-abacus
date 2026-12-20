@@ -71,6 +71,11 @@ const optionalShape = {
   explosionDelay: positive.exactOptional(),
   /** Its hits in all, the first as it lands, the rest `every` s apart: Tysis's DoT ticks (ABA-463). */
   repeats: object({ count: positiveInt, every: positive }).exactOptional(),
+  /**
+   * Only one is out at a time: firing again ends its hits still to come, or sets it off there and
+   * then, if it goes off once. The Alternoxes' sphere (their page, ABA-466).
+   */
+  untilNextShot: z.literal(true).exactOptional(),
   /** Set off only while aiming at this zoom level: the Komorex's explosion, at 3.5x (ABA-439). */
   zoom: positive.exactOptional(),
   /** Set off by a headshot alone, as often as the aim's head share, wherever it lands (ABA-458). */
