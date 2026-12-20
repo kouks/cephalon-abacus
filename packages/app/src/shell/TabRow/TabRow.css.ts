@@ -4,20 +4,24 @@ import { theme } from '@/theme/Theme.css';
 
 const PHONE = 'screen and (max-width: 40rem)';
 
-export const nav = style({
+/** On one row but on a phone, where `tabsOverIn` reads that it wraps and shows every tab. */
+const row = style({
   display: 'flex',
-  flexWrap: 'wrap',
   alignItems: 'center',
-  gap: theme.space[2],
+  '@media': { [PHONE]: { flexWrap: 'wrap' } },
 });
 
+export const nav = style([row, { position: 'relative', gap: theme.space[2] }]);
+
 /** A kind's tabs and the button that adds one. */
-export const group = style({
-  display: 'flex',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  gap: theme.space[1],
-});
+export const group = style([
+  row,
+  {
+    flexShrink: 0,
+    rowGap: theme.space[1],
+    '@media': { [PHONE]: { flexShrink: 1 } },
+  },
+]);
 
 const rule = `1px solid ${theme.color.line.strong}`;
 
@@ -32,7 +36,7 @@ export const comparisons = style([
     borderInlineStart: rule,
     '@media': {
       [PHONE]: {
-        flexBasis: '100%',
+        flex: '1 1 100%',
         paddingInlineStart: 0,
         paddingBlockStart: theme.space[1],
         borderInlineStart: 'none',
@@ -45,11 +49,8 @@ export const comparisons = style([
 /** The archive's button, at the nav's end (ABA-490). */
 export const archive = style({ marginInlineStart: 'auto' });
 
-export const list = style({
-  display: 'flex',
-  flexWrap: 'wrap',
-  gap: theme.space[1],
-  margin: 0,
-  padding: 0,
-  listStyle: 'none',
-});
+/** Each tab has the space after it (NavTab), so the row's width is the sum of theirs. */
+export const list = style([
+  row,
+  { rowGap: theme.space[1], margin: 0, padding: 0, listStyle: 'none' },
+]);

@@ -2,6 +2,7 @@ import type { MouseEvent } from 'react';
 
 import { Button } from '@/ui/Button/Button';
 import { Menu, type MenuProps } from '@/ui/Menu/Menu';
+import { Tooltip } from '@/ui/Tooltip/Tooltip';
 
 import * as styles from './NavTab.css';
 import { useNavTab } from './NavTab.hooks';
@@ -12,6 +13,8 @@ export type NavTabProps = {
   readonly kind: 'build' | 'comparison';
   /** What it says: "A · Felarx", "A · Compare". */
   readonly label: string;
+  /** It doesn't fit the row: out of sight, its width still there to measure (ABA-616). */
+  readonly isOver?: boolean;
   readonly tab: { readonly isCurrent: boolean; readonly onPress: () => void };
   readonly actions: MenuProps;
   readonly handleContextMenu: (event: MouseEvent) => void;
@@ -21,16 +24,21 @@ export type NavTabProps = {
 
 /**
  * A build's or comparison's tab and its menu, dragged to move it, and lit while one of its kind is
- * dragged over it, whose place it takes when dropped (ABA-489). A right-click on it opens its menu.
+ * dragged over it, whose place it takes when dropped (ABA-489). A right-click on it opens its menu. A
+ * label too long for it is cut, and whole in its tooltip.
  */
 export const NavTab = (props: NavTabProps) => {
-  const { item } = useNavTab(props);
+  const { item, name, tip, restoreFocus } = useNavTab(props);
   return (
     <li {...item} className={styles.item}>
-      <Button variant="ghost" {...props.tab}>
-        {props.label}
-      </Button>
-      <Menu {...props.actions} />
+      <Tooltip content={props.label} placement="bottom" {...tip}>
+        <Button variant="ghost" {...props.tab}>
+          <span ref={name} className={styles.name}>
+            {props.label}
+          </span>
+        </Button>
+      </Tooltip>
+      <Menu {...props.actions} restoreFocus={restoreFocus} />
     </li>
   );
 };

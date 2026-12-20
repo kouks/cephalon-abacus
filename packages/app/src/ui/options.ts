@@ -40,3 +40,15 @@ export const sectionsOf = <T extends Pick<Option, 'section'>>(
   }));
   return loose.length > 0 ? [{ options: loose }, ...named] : named;
 };
+
+/** A menu's list of settings is checkboxes, which a press toggles (`onAction`) without closing it. */
+export const checksOf = (
+  items: readonly { readonly id: string; readonly isChecked?: boolean }[],
+) =>
+  items.every((item) => item.isChecked !== undefined)
+    ? {
+        selectionMode: 'multiple' as const,
+        selectedKeys: items.filter((item) => item.isChecked).map((item) => item.id),
+        shouldCloseOnSelect: false,
+      }
+    : {};

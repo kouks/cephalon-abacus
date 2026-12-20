@@ -9,8 +9,7 @@ import { WeaponDialog } from '@/weapons/WeaponDialog/WeaponDialog';
 
 import { Archive } from '../Archive/Archive';
 import type { BuildTab, ComparisonTab } from '../buildTabs';
-import { NavTab, type NavTabProps } from '../NavTab/NavTab';
-import * as styles from './BuildTabs.css';
+import { TabRow } from '../TabRow/TabRow';
 import { useBuildTabs } from './BuildTabs.hooks';
 
 export type BuildTabsProps = {
@@ -47,21 +46,6 @@ export type BuildTabsProps = {
 
 type Tabs = ReturnType<typeof useBuildTabs>;
 
-/** One kind's tabs, a list of its own name. */
-const TabList = ({
-  label,
-  items,
-}: {
-  readonly label: string;
-  readonly items: readonly NavTabProps[];
-}) => (
-  <ul aria-label={label} className={styles.list}>
-    {items.map((item) => (
-      <NavTab key={item.id} {...item} />
-    ))}
-  </ul>
-);
-
 /** The dialogs the tabs open: a build's weapon, a comparison's builds, a label, a removal. */
 const Dialogs = ({
   tabs,
@@ -96,33 +80,23 @@ const Dialogs = ({
 );
 
 /**
- * The builds, each named by its weapon and label, and the button that adds one of the weapon
- * picked; then, ruled off after them, the comparisons (ABA-486, ABA-487) and, with two builds, the
- * button that adds one of those picked. Each tab has its actions behind its chevron or a
- * right-click. Deleting asks first, from the menu or the archive.
+ * The builds, each named by its weapon and label, and the comparisons, on one row (TabRow), with the
+ * button that adds a build of the weapon picked and, with two builds, the one that adds a comparison
+ * of those picked. Each tab has its actions behind its chevron or a right-click. Deleting asks first,
+ * from the menu or the archive.
  */
 export const BuildTabs = (props: BuildTabsProps) => {
   const tabs = useBuildTabs(props);
   return (
-    <nav ref={tabs.ref} aria-label="Builds" className={styles.nav}>
-      <div className={styles.group}>
-        <TabList label="Builds" items={tabs.buildItems} />
-        <Button variant="ghost" icon="plus" onPress={tabs.handleAdd}>
-          Build
-        </Button>
-      </div>
-      {(tabs.handleCompare !== undefined || tabs.comparisonItems.length > 0) && (
-        <div className={styles.comparisons}>
-          <TabList label="Comparisons" items={tabs.comparisonItems} />
-          {tabs.handleCompare !== undefined && (
-            <Button variant="ghost" icon="plus" onPress={tabs.handleCompare}>
-              Compare
-            </Button>
-          )}
-        </div>
-      )}
-      {tabs.isShelving && (
-        <div className={styles.archive}>
+    <>
+      <TabRow
+        navRef={tabs.ref}
+        builds={tabs.buildItems}
+        comparisons={tabs.comparisonItems}
+        onAdd={tabs.handleAdd}
+        onCompare={tabs.handleCompare}
+      >
+        {tabs.isShelving && (
           <Archive
             {...tabs.shelved}
             onOpen={props.onSelect}
@@ -130,9 +104,9 @@ export const BuildTabs = (props: BuildTabsProps) => {
             onDelete={tabs.handleDelete}
             restoreFocus={tabs.restoreFocus}
           />
-        </div>
-      )}
+        )}
+      </TabRow>
       <Dialogs tabs={tabs} weapons={props.weapons} />
-    </nav>
+    </>
   );
 };

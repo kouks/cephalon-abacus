@@ -97,6 +97,27 @@ export const Comparing: Story = {
   parameters: { damageMarks: false },
 };
 
+const LONG = 'Felarx · Viral, Corrosive vs EFV-5 Jupiter · Viral, Blast vs Corecracker vs Laetum';
+
+/** More than the row holds (ABA-616): the one on screen shows, and the menu has the rest. */
+export const Overflowing: Story = {
+  args: {
+    builds: [
+      { id: 'a', name: 'Felarx', label: 'Viral, Corrosive' },
+      { id: 'b', name: 'EFV-5 Jupiter', label: 'Viral, Blast' },
+      { id: 'c', name: 'Corecracker' },
+      { id: 'd', name: 'EFV-5 Jupiter', label: 'Viral, Blast' },
+    ],
+    comparisons: [
+      { id: 'c4', label: LONG, builds: ['a', 'b', 'c', 'd'] },
+      { id: 'c5', label: LONG, builds: ['a', 'b', 'c', 'd'] },
+      { id: 'c6', label: LONG, builds: ['a', 'b', 'c', 'd'] },
+    ],
+    selected: 'c6',
+  },
+  parameters: { damageMarks: false },
+};
+
 /** A build and a comparison archived (ABA-490): the archive at the nav's end lists them. */
 export const WithArchive: Story = {
   args: { ...Comparing.args, archived: ['c', 'c5'] },
