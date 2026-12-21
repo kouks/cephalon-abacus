@@ -1,0 +1,267 @@
+{
+  "id": "T-119",
+  "question": "What do the stacks Melee Afflictions adds deal?",
+  "bible": "§13",
+  "gameVersion": "45.0.3",
+  "reports": [
+    {
+      "on": "2026-12-16",
+      "words": "Game version : 45.0.3\nToxin tick before slam : 14\n12 stacks of toxin after slam : 14 and 135\n14 stacks of toxin after slam : 14 and 589"
+    },
+    {
+      "on": "2026-12-18",
+      "words": "Before the slam: 2 stacks, from a 69 yellow hit and a 35 white one, ticking 29 and 14. The engine has exactly these.\nThe 135 run: a white heavy slam, very low, within 1 m of the Lancer. It showed 56, then two white hits of 23 with Toxin icons. After it, the Lancer had 14 stacks: the 12 new ones ticked together for 135, and the old two went on at 29 and 14, each for 6 ticks in all.\nThe 589 run: a screenshot of the slam's impact shows 56, then two white hits of 126 and 71 with Toxin icons.\nBoth 135 and 589 showed as one number."
+    }
+  ],
+  "notes": "Read by rho in https://github.com/kouks/cephalon-abacus/issues/362, with a video and a screenshot that Pavel read the second report off. Simulacrum, AI paused, Steel Path off, a level 100 Corrupted Lancer's body, Bo Prime at rank 30 with no mods and Melee Afflictions at rank 5, the Toxin stacks from an Aklex Prime with Pathogen Rounds at rank 5: a white hit's tick is 14, a yellow's 29. The rule came with T-139: each extra hit deals the mean damage of the hits behind each status's stacks, added up over the statuses, and its 6 stacks tick as its own procs. Two things are worked out from the numbers, not reported. The slam's own 56 is 528 + 30: Swordsman's Flourish's +30 base damage, so this Bo Prime had its Incarnon Genesis. In the 589 run the slam also procced Blast, and both Toxin stacks were white: 150 + 558 is the 71, the second hit's means of 8 Toxin and 7 Blast stacks are the 126, and the 12 stacks tick 589; the screenshot's 38s and 21s are 0.3 of those two hits, as Blast detonations are. The made-up mods only say what the slam did: which statuses it procced, and that it was white.",
+  "modules": [
+    {
+      "id": "no-own-status",
+      "name": "The slam procced no status of its own",
+      "source": "https://github.com/kouks/cephalon-abacus/issues/362",
+      "gameVersion": "45.0.5.1",
+      "kind": "mod",
+      "rank": {
+        "max": 0,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["melee"]
+      },
+      "effects": [
+        {
+          "bucket": "status.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": -1
+        }
+      ]
+    },
+    {
+      "id": "procced-blast",
+      "name": "The slam was white and procced Blast",
+      "source": "https://github.com/kouks/cephalon-abacus/issues/362",
+      "gameVersion": "45.0.5.1",
+      "kind": "mod",
+      "rank": {
+        "max": 0,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["melee"]
+      },
+      "effects": [
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": -1
+        }
+      ],
+      "forcedProcs": [
+        {
+          "status": "detonate",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "The 135 run: a white and a yellow Toxin stack",
+      "scenario": {
+        "build": {
+          "weaponId": "bo-prime",
+          "attackId": "heavy-slam",
+          "modules": [
+            {
+              "moduleId": "melee-afflictions",
+              "rank": 5
+            },
+            {
+              "moduleId": "no-own-status"
+            },
+            {
+              "moduleId": "bo-swordsmans-flourish"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "corrupted-lancer",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": [],
+          "dots": [
+            {
+              "status": "poison",
+              "tier": 0,
+              "count": 1,
+              "build": {
+                "weaponId": "aklex-prime",
+                "attackId": "normal",
+                "modules": [
+                  {
+                    "moduleId": "pathogen-rounds",
+                    "rank": 5
+                  }
+                ],
+                "conditionals": {
+                  "all": "off",
+                  "overrides": []
+                },
+                "elementOrder": []
+              }
+            },
+            {
+              "status": "poison",
+              "tier": 1,
+              "count": 1,
+              "build": {
+                "weaponId": "aklex-prime",
+                "attackId": "normal",
+                "modules": [
+                  {
+                    "moduleId": "pathogen-rounds",
+                    "rank": 5
+                  }
+                ],
+                "conditionals": {
+                  "all": "off",
+                  "overrides": []
+                },
+                "elementOrder": []
+              }
+            }
+          ]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 0,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 56
+        },
+        "extras": [
+          {
+            "colour": "white",
+            "nth": 1,
+            "shown": {
+              "health": 23
+            }
+          },
+          {
+            "colour": "white",
+            "nth": 2,
+            "shown": {
+              "health": 23
+            }
+          }
+        ],
+        "extrasTick": {
+          "status": "poison",
+          "shown": 135
+        }
+      }
+    },
+    {
+      "name": "The 589 run: two white Toxin stacks, and the slam's Blast",
+      "scenario": {
+        "build": {
+          "weaponId": "bo-prime",
+          "attackId": "heavy-slam",
+          "modules": [
+            {
+              "moduleId": "melee-afflictions",
+              "rank": 5
+            },
+            {
+              "moduleId": "no-own-status"
+            },
+            {
+              "moduleId": "bo-swordsmans-flourish"
+            },
+            {
+              "moduleId": "procced-blast"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "corrupted-lancer",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": [],
+          "dots": [
+            {
+              "status": "poison",
+              "tier": 0,
+              "count": 2,
+              "build": {
+                "weaponId": "aklex-prime",
+                "attackId": "normal",
+                "modules": [
+                  {
+                    "moduleId": "pathogen-rounds",
+                    "rank": 5
+                  }
+                ],
+                "conditionals": {
+                  "all": "off",
+                  "overrides": []
+                },
+                "elementOrder": []
+              }
+            }
+          ]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 0,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 56
+        },
+        "extras": [
+          {
+            "colour": "white",
+            "nth": 1,
+            "shown": {
+              "health": 71
+            }
+          },
+          {
+            "colour": "white",
+            "nth": 2,
+            "shown": {
+              "health": 126
+            }
+          }
+        ],
+        "extrasTick": {
+          "status": "poison",
+          "shown": 589
+        }
+      }
+    }
+  ]
+}

@@ -57,6 +57,8 @@ export const breakSchema = object({
  */
 export const extraSchema = object({
   colour: colourSchema,
+  /** Which of the hit's extra hits, from 1: Melee Afflictions' second (T-139). Absent: the first. */
+  nth: positiveInt.exactOptional(),
   tick: nonNegative.exactOptional(),
   shown: z
     .partialRecord(layerSchema, nonNegative)

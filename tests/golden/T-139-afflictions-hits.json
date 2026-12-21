@@ -1,0 +1,381 @@
+{
+  "id": "T-139",
+  "question": "What are the two hits that come with a heavy slam under Melee Afflictions?",
+  "bible": "§13",
+  "gameVersion": "45.0.5.1",
+  "reports": [
+    {
+      "on": "2026-12-21",
+      "words": "Phase | The slam's own hit | Every other hit, with its icon | Biggest Toxin tick after\n1, no arcane, no status | 53 white | none | none\n2, no arcane, 2 Toxin | 53 white | none | toxin ticking for 14 (white) and 29 (yellow) slam didn't change anything\n3, low slam | 43 white | 2x30 white with puncture and toxin procs | 12 new stacks for 180 (the initial 2 stacks both ticking for 29)\n4, high slam | 52 white | 2x23 white with puncture and toxin procs | 12 new stacks for 135 (the initial 2 stacks ticking for 29 and 14)\n5, 4 m away | low slam, doing high - 48 white | 2x15 white toxin procs | 12 new stacks for 90 (the initial 2 stacks both ticking for 14)\n6, heavy attack | 240 yellow | 15 white impact, puncture and toxin procs (only 1 even though there were 2 stacks) | 6 new stacks for 45 (the initial 2 stacks both ticking for 14)"
+    },
+    {
+      "on": "2026-12-21",
+      "words": "it seems the extra 2 hits values are derived from the size of the toxin procs on the target"
+    }
+  ],
+  "notes": "Read by Pavel in https://github.com/kouks/cephalon-abacus/issues/739, on the live version, with the setup the issue asked for. Simulacrum, AI paused, Steel Path off, a level 100 Corrupted Lancer's body, Bo Prime at rank 30 with no mods and Melee Afflictions at rank 5, the Toxin stacks from an Aklex Prime with Pathogen Rounds at rank 5: a white hit's tick is 14, a yellow's 29. The two hits come with the arcane alone, whatever the drop and the distance: each deals the mean damage of the hits behind the Toxin stacks (150 white, 300 yellow, before Toxin's bonus), as the wiki's Melee Afflictions page has it now. A heavy attack that knocks down brings one hit and 6 stacks, a slam that lifts two hits and 12, which answers T-111 too. All the stacks an enemy got ticked as one number. The slam's own 43, 52 and 48 depend on how far it landed, which wasn't measured, so the cases leave them out. The made-up mod keeps the status chance out: a Blast proc of the slam's own would add to the hits (T-119).",
+  "modules": [
+    {
+      "id": "no-own-status",
+      "name": "The slam procced no status of its own",
+      "source": "https://github.com/kouks/cephalon-abacus/issues/362",
+      "gameVersion": "45.0.5.1",
+      "kind": "mod",
+      "rank": {
+        "max": 0,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["melee"]
+      },
+      "effects": [
+        {
+          "bucket": "status.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": -1
+        }
+      ]
+    }
+  ],
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "Phase 3: two yellow Toxin stacks, a low slam",
+      "scenario": {
+        "build": {
+          "weaponId": "bo-prime",
+          "attackId": "heavy-slam",
+          "modules": [
+            {
+              "moduleId": "melee-afflictions",
+              "rank": 5
+            },
+            {
+              "moduleId": "no-own-status"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "corrupted-lancer",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": [],
+          "dots": [
+            {
+              "status": "poison",
+              "tier": 1,
+              "count": 2,
+              "build": {
+                "weaponId": "aklex-prime",
+                "attackId": "normal",
+                "modules": [
+                  {
+                    "moduleId": "pathogen-rounds",
+                    "rank": 5
+                  }
+                ],
+                "conditionals": {
+                  "all": "off",
+                  "overrides": []
+                },
+                "elementOrder": []
+              }
+            }
+          ]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 0,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "extras": [
+          {
+            "colour": "white",
+            "nth": 1,
+            "shown": {
+              "health": 30
+            }
+          },
+          {
+            "colour": "white",
+            "nth": 2,
+            "shown": {
+              "health": 30
+            }
+          }
+        ],
+        "extrasTick": {
+          "status": "poison",
+          "shown": 180
+        }
+      }
+    },
+    {
+      "name": "Phase 4: a white and a yellow stack, a high slam",
+      "scenario": {
+        "build": {
+          "weaponId": "bo-prime",
+          "attackId": "heavy-slam",
+          "modules": [
+            {
+              "moduleId": "melee-afflictions",
+              "rank": 5
+            },
+            {
+              "moduleId": "no-own-status"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "corrupted-lancer",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": [],
+          "dots": [
+            {
+              "status": "poison",
+              "tier": 0,
+              "count": 1,
+              "build": {
+                "weaponId": "aklex-prime",
+                "attackId": "normal",
+                "modules": [
+                  {
+                    "moduleId": "pathogen-rounds",
+                    "rank": 5
+                  }
+                ],
+                "conditionals": {
+                  "all": "off",
+                  "overrides": []
+                },
+                "elementOrder": []
+              }
+            },
+            {
+              "status": "poison",
+              "tier": 1,
+              "count": 1,
+              "build": {
+                "weaponId": "aklex-prime",
+                "attackId": "normal",
+                "modules": [
+                  {
+                    "moduleId": "pathogen-rounds",
+                    "rank": 5
+                  }
+                ],
+                "conditionals": {
+                  "all": "off",
+                  "overrides": []
+                },
+                "elementOrder": []
+              }
+            }
+          ]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 0,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "extras": [
+          {
+            "colour": "white",
+            "nth": 1,
+            "shown": {
+              "health": 23
+            }
+          },
+          {
+            "colour": "white",
+            "nth": 2,
+            "shown": {
+              "health": 23
+            }
+          }
+        ],
+        "extrasTick": {
+          "status": "poison",
+          "shown": 135
+        }
+      }
+    },
+    {
+      "name": "Phase 5: two white stacks, 4 m away",
+      "scenario": {
+        "build": {
+          "weaponId": "bo-prime",
+          "attackId": "heavy-slam",
+          "modules": [
+            {
+              "moduleId": "melee-afflictions",
+              "rank": 5
+            },
+            {
+              "moduleId": "no-own-status"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "corrupted-lancer",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": [],
+          "dots": [
+            {
+              "status": "poison",
+              "tier": 0,
+              "count": 2,
+              "build": {
+                "weaponId": "aklex-prime",
+                "attackId": "normal",
+                "modules": [
+                  {
+                    "moduleId": "pathogen-rounds",
+                    "rank": 5
+                  }
+                ],
+                "conditionals": {
+                  "all": "off",
+                  "overrides": []
+                },
+                "elementOrder": []
+              }
+            }
+          ]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 0,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "extras": [
+          {
+            "colour": "white",
+            "nth": 1,
+            "shown": {
+              "health": 15
+            }
+          },
+          {
+            "colour": "white",
+            "nth": 2,
+            "shown": {
+              "health": 15
+            }
+          }
+        ],
+        "extrasTick": {
+          "status": "poison",
+          "shown": 90
+        }
+      }
+    },
+    {
+      "name": "Phase 6: two white stacks, a heavy attack",
+      "scenario": {
+        "build": {
+          "weaponId": "bo-prime",
+          "attackId": "heavy",
+          "modules": [
+            {
+              "moduleId": "melee-afflictions",
+              "rank": 5
+            },
+            {
+              "moduleId": "no-own-status"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "corrupted-lancer",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": [],
+          "dots": [
+            {
+              "status": "poison",
+              "tier": 0,
+              "count": 2,
+              "build": {
+                "weaponId": "aklex-prime",
+                "attackId": "normal",
+                "modules": [
+                  {
+                    "moduleId": "pathogen-rounds",
+                    "rank": 5
+                  }
+                ],
+                "conditionals": {
+                  "all": "off",
+                  "overrides": []
+                },
+                "elementOrder": []
+              }
+            }
+          ]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 0,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 240
+        },
+        "extras": [
+          {
+            "colour": "white",
+            "nth": 1,
+            "shown": {
+              "health": 15
+            }
+          }
+        ],
+        "extrasTick": {
+          "status": "poison",
+          "shown": 45
+        }
+      }
+    }
+  ]
+}

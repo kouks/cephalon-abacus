@@ -1,6 +1,7 @@
 import type { Library } from '@abacus/data/load/library';
 import type { DamageType } from '@abacus/data/schema/damageType';
 import type { SpawnInstance } from '@abacus/data/schema/effect';
+import type { Proc } from '@abacus/data/schema/status';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { Equipped } from './equip';
@@ -16,6 +17,10 @@ export type Spawn = Omit<CollectedSpawn, 'damageType'> & {
   readonly status?: string;
   /** A hit makes one for each proc of this status it inflicts (Cascadia Empowered). Absent: one. */
   readonly onProc?: string;
+  /** The share each type has of its damage, where it has more than one. Absent: all of `damageType`. */
+  readonly shares?: ReadonlyMap<DamageType, number>;
+  /** The stacks it forces, in place of its type's one: Melee Afflictions' 6 of each status. */
+  readonly forced?: readonly Proc[];
 };
 
 /** Its rank scales the chance a hit makes it, where it has one, or else its share (BIBLE §13). */

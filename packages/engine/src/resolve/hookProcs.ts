@@ -34,6 +34,12 @@ const pickedBy = (added: readonly AddedProcs[], roller: Roller): readonly Picked
 const countsOf = (procs: readonly Proc[]) =>
   new Map(procs.map(({ status, count }) => [status, count]));
 
+/** A hit's procs as the hooks read them: Archon Vitality adds one to Melee Afflictions' 6 (its page). */
+const readBy = ({ procHooks }: BuiltAttack, procs: readonly Proc[]): readonly Proc[] =>
+  procHooks?.asOne === true
+    ? procs.map(({ status, count }) => ({ status, count: Math.min(count, 1) }))
+    : procs;
+
 const countsIn = (picked: readonly Picked[]) => picked.map(({ counts }) => counts);
 
 const pickedIn = (added: readonly Added[]) => added.flatMap(({ picked }) => picked);
@@ -88,8 +94,9 @@ const addedBy = (
 
 /**
  * A hit's procs, with those the build's hooks add from the stacks on the enemy (BIBLE §14): Primary
- * Debilitate's base status, Secondary Encumber's random one, Melee Afflictions' stacks, Archon
- * Continuity's Corrosive after them, Hunter Munitions' Slash on a crit. The trace names each hook that added some, as having changed `procs`.
+ * Debilitate's base status, Secondary Encumber's random one, Archon Continuity's Corrosive after
+ * them, Hunter Munitions' Slash on a crit. The trace names each hook that added some, as having
+ * changed `procs`.
  */
 export const withHookProcs = (
   built: BuiltAttack,
@@ -97,7 +104,7 @@ export const withHookProcs = (
   rolled: Rolled,
 ): Hooked => {
   if (built.procHooks === undefined) return { procs, extra: [], critOnly: [], hooked: [] };
-  const { own, onCrit } = addedBy(built, procs, rolled);
+  const { own, onCrit } = addedBy(built, readBy(built, procs), rolled);
   const picked = [...pickedIn(own), ...pickedIn(onCrit)];
   return {
     procs: merged(countsOf(procs), ...countsIn(picked)),

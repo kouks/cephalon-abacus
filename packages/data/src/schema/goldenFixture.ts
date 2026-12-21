@@ -80,6 +80,8 @@ const observedSchema = object({
   breaks: list(breakSchema).exactOptional(),
   /** What the extra hits of the hits showed, by the hits' colours. */
   extras: list(extraSchema).exactOptional(),
+  /** What the DoTs of all a hit's extra hits ticked, as the one number the game showed (T-119). */
+  extrasTick: pulseSchema.exactOptional(),
 })
   .refine((observed) => Object.keys(observed).length > 0, 'Expected something observed')
   .refine(({ hits, hitsOf }) => hitsOf === undefined || hits !== undefined, 'hitsOf needs hits');

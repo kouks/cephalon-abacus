@@ -9,6 +9,7 @@ import { asDrawn, critDrawn } from './drawnTier';
 import { type EnemyState, takenFrom } from './enemyState';
 import { extrasLanded } from './extraHits';
 import type { Fight, Pellet, PelletHit } from './pellet';
+import { carriedOn } from './stackDot';
 import { stacksOn, type Statuses, statusTypesAt } from './statuses';
 import { landedShare, partsPicked, type Strike } from './strikes';
 
@@ -43,7 +44,10 @@ export const landedOn = (state: EnemyState, strike: Strike, struck: Struck & Mee
   const landed = landedShare(parts, weight);
   const { distance, reach, passed } = strike;
   const outcomes = [...parts].map(([{ part, missBy, built: forPart }, amount]) => {
-    const built = metEnemy(forPart, { taken, statusTypes, stacks: stacksOn(meets, state.at) });
+    const built = metEnemy(forPart, {
+      ...{ taken, statusTypes, stacks: stacksOn(meets, state.at) },
+      carried: () => carriedOn(meets, state.at),
+    });
     const { ramp, multishot } = struck;
     const at = { target, part, distance, reach, missBy, ramp, multishot, passed, landed };
     const all = dealtOnLayers(built, at, defence);
