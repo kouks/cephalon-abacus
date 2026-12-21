@@ -929,6 +929,30 @@
       }
     },
     {
+      "module": "deadly-maneuvers",
+      "reason": "+400% headshot critical chance on the next 2 shots after a dodge: x5 on the whole chance, after the flat bonuses (its page's note). The page's example has x6, and T-134 read x5 at rank 3 (ABA-532). A dodge is the player's, so its switch sets it, and 2 shots use it up.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "crit.chanceHeadshot",
+            "op": "STACKING_MULTIPLY",
+            "value": 4,
+            "condition": {
+              "trigger": "onRoll",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "all",
+                "resetOn": "onHit",
+                "resetAfter": 2
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
       "module": "critical-precision",
       "reason": "+10% critical chance a headshot, each projectile's, up to 500%, on the burst fire alone, added to Point Strike's (its page). Missing a burst loses 100%, and a fight doesn't miss.",
       "fields": {

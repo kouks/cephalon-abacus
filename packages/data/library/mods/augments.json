@@ -423,6 +423,38 @@
       "effects": [{ "bucket": "damage.element.viral", "op": "STACKING_MULTIPLY", "value": 2.4 }]
     },
     {
+      "id": "deadly-maneuvers",
+      "name": "Deadly Maneuvers",
+      "uniqueName": "/Lotus/Upgrades/Mods/Nightwave/MagnusNightwaveMod",
+      "source": "https://wiki.warframe.com/w/Deadly_Maneuvers",
+      "gameVersion": "45.0.5.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "naramon",
+      "description": ["On Dodge, gain 400% Headshot Critical Chance for your next 2 shots."],
+      "compat": { "slots": ["secondary"], "families": ["magnus"] },
+      "effects": [
+        {
+          "bucket": "crit.chanceHeadshot",
+          "op": "STACKING_MULTIPLY",
+          "value": 4,
+          "condition": {
+            "trigger": "onRoll",
+            "target": "self",
+            "stacks": {
+              "max": 1,
+              "perTrigger": 1,
+              "decay": "all",
+              "resetOn": "onHit",
+              "resetAfter": 2
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "deadly-sequence",
       "name": "Deadly Sequence",
       "uniqueName": "/Lotus/Upgrades/Mods/Syndicate/GrinlokMod",

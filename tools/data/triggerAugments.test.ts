@@ -172,6 +172,42 @@ describe('Hata-Satya: +1.2% critical chance a hit, gone on a reload (its page, A
   });
 });
 
+describe('Deadly Maneuvers: headshot critical chance x5 for the 2 shots after a dodge (T-134, ABA-532)', () => {
+  const modules = ['primed-pistol-gambit', 'deadly-maneuvers'];
+
+  it('a Magnus’s 63.1% is 315.7% on a head, so 84.3% red and 15.7% red!, and 63.1% on a body', () => {
+    const chances = (head: number) => {
+      const { hit } = must(
+        attackOf({ weaponId: 'magnus', modules, head }).shots[0]?.shot.hits[0],
+        'A hit',
+      );
+      return hit.tiers.map(({ tier, chance }) => [tier, Number(chance.toFixed(3))]);
+    };
+    expect(chances(1)).toEqual([
+      [3, 0.843],
+      [4, 0.157],
+    ]);
+    expect(chances(0)).toEqual([
+      [0, 0.369],
+      [1, 0.631],
+    ]);
+  });
+
+  it('is spent by the first 2 shots of a fight, which never dodges again', () => {
+    const build = {
+      ...scenario.build,
+      weaponId: 'magnus',
+      modules: modules.map((moduleId) => ({ moduleId })),
+      conditionals: { all: 'on', overrides: [] },
+    };
+    const enemy = { id: 'heavy-gunner', level: 100, steelPath: false, modifiers: [] };
+    const fight = { ...scenario, build, enemy, aim: { head: 1, body: 0 }, duration: 2 };
+    const { trace } = simulate(scenarioSchema.parse(fight), library);
+    const stacks = trace.map(({ switches = [] }) => switches[0]?.stacks ?? 0);
+    expect(stacks.slice(0, 4)).toEqual([1, 1, 0, 0]);
+  });
+});
+
 describe('Sentient Surge: +60% a tendril, a kill each, at most 4, gone on a reload (its page, ABA-523)', () => {
   it('builds an Ocucor’s tendrils at the kill rate, then loses them at the reload', () => {
     const build = {

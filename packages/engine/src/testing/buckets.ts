@@ -41,6 +41,7 @@ export const buckets = libraryFile(
   stat('crit.chanceCombo', { scope: { direct: 1, aoe: 1 } }),
   stat('crit.chanceWeakPoint', { scope: { direct: 1 }, bodyPart: 'weakPoint' }),
   stat('crit.chanceFlat', { scope: { direct: 1, aoe: 1 }, op: 'ADD' }),
+  stat('crit.chanceHeadshot', { scope: { direct: 1 }, bodyPart: 'head' }),
   stat('crit.chanceLeast', { scope: { direct: 1, aoe: 1 }, op: 'ADD' }),
   stat('crit.damage', { scope: { direct: 1, proc: 1, aoe: 1 } }),
   stat('crit.damageFlat', { scope: { direct: 1, aoe: 1 }, op: 'ADD' }),
