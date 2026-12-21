@@ -7,6 +7,7 @@ import { expect, it, vi } from 'vitest';
 import type { Engine } from '@/engine/connectEngine';
 import type { FightReply } from '@/engine/protocol';
 import { engineNow, makeEngineNow } from '@/testing/engine';
+import '@/testing/tutorialAnswered';
 import { felarxRiven, userModules } from '@/testing/userRiven';
 
 import type { TopBarProps } from '../TopBar/TopBar';

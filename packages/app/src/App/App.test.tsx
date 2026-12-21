@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router';
 import { expect, it } from 'vitest';
 
 import type { Engine } from '@/engine/connectEngine';
+import '@/testing/tutorialAnswered';
 
 import { App } from './App';
 

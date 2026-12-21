@@ -6,7 +6,7 @@ const tab = (id: string) => `[role="tab"][data-key="${id}"]`;
 
 const isExpected = ({ isMonteCarlo }: Seen) => !isMonteCarlo;
 
-/** What a first-time visitor is offered, before any step (ABA-627). */
+/** What a first-time visitor is offered, before any step (ABA-627, ABA-648). */
 export const OFFER = {
   title: 'First build',
   text: 'Set a target, mod your weapon, set up the fight, run it and read the result. About five minutes.',

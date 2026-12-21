@@ -40,8 +40,9 @@ const renderAt = (title: string, page: string) => {
 const ringed = () => [...document.querySelectorAll('[data-tutorial-ring]')].map(({ id }) => id);
 const show = () => screen.getByRole('button', { name: 'Show me' });
 
-// jsdom lays nothing out, so it has no scrolling.
+// jsdom lays nothing out, so it has no scrolling, and nothing is in view: `view.test.ts` places it.
 const scrollIntoView = vi.fn();
+const scrolledTo = () => scrollIntoView.mock.contexts.map((each) => (each as Element).id);
 beforeEach(() => {
   scrollIntoView.mockClear();
   Element.prototype.scrollIntoView = scrollIntoView;
@@ -54,6 +55,9 @@ beforeEach(() => {
 
 const LINE = '<button id="line" data-tutorial="buffs"></button>';
 const LIST = '<div role="dialog"><div id="list" data-tutorial="buff-list"><input /></div></div>';
+
+const SLOTS = '<div id="slots" data-tutorial="mods"></div>';
+const SEARCH = '<div id="search" data-tutorial="mod-search"><input /></div>';
 
 it('rings what the step means, and the ring moves into a dialog as it opens', async () => {
   const { host } = renderAt('Add a buff', LINE);
@@ -68,10 +72,34 @@ it('rings what the step means, and the ring moves into a dialog as it opens', as
   });
 });
 
+it('brings the control into view as the step starts, and as it moves, but not the focus', async () => {
+  const { host } = renderAt('Four more', SLOTS);
+  expect(scrolledTo()).toEqual(['slots']);
+  host.insertAdjacentHTML('beforeend', SEARCH);
+  await waitFor(() => {
+    expect(scrolledTo()).toEqual(['slots', 'search']);
+  });
+  expect(document.activeElement).toBe(document.body);
+});
+
+it('brings a control under a dialog into view once the dialog is gone', async () => {
+  const { host } = renderAt('Add a mod', SLOTS);
+  host.setAttribute('inert', '');
+  await waitFor(() => {
+    expect(show().getAttribute('aria-disabled')).toBe('true');
+  });
+  scrollIntoView.mockClear();
+  host.removeAttribute('inert');
+  await waitFor(() => {
+    expect(scrolledTo()).toEqual(['slots']);
+  });
+});
+
 it('shows it: scrolls to it and focuses the first thing to press in it', async () => {
-  const { host } = renderAt('Add a buff', LINE + LIST);
+  const { host } = renderAt('Four more', SLOTS + SEARCH);
+  scrollIntoView.mockClear();
   await userEvent.click(show());
-  expect(scrollIntoView).toHaveBeenCalledOnce();
+  expect(scrolledTo()).toEqual(['search']);
   expect(document.activeElement).toBe(host.querySelector('input'));
 });
 
@@ -82,11 +110,12 @@ it('focuses what is there to read itself, where nothing in it takes focus', asyn
 });
 
 it('says why where it has nothing to show: under a dialog, or not on the screen', async () => {
-  const { host } = renderAt('Add a mod', '<div id="slots" data-tutorial="mods"></div>');
+  const { host } = renderAt('Add a mod', SLOTS);
   host.setAttribute('inert', '');
   await waitFor(() => {
     expect(show().getAttribute('aria-disabled')).toBe('true');
   });
+  scrollIntoView.mockClear();
   await userEvent.click(show());
   expect(scrollIntoView).not.toHaveBeenCalled();
   expect((await screen.findByRole('tooltip')).textContent).toBe('It’s under the dialog');
@@ -98,7 +127,7 @@ it('says why where it has nothing to show: under a dialog, or not on the screen'
 });
 
 it('takes the ring off as it goes', () => {
-  const { view } = renderAt('Add a mod', '<div id="slots" data-tutorial="mods"></div>');
+  const { view } = renderAt('Add a mod', SLOTS);
   expect(ringed()).toEqual(['slots']);
   view.unmount();
   expect(ringed()).toEqual([]);

@@ -37,6 +37,17 @@ export const partsOf = ({ passed }: Tutorial) =>
     isDone: STEPS.every((step, index) => step.part !== part || passed[index] === 'done'),
   }));
 
+/** A pip for each step, by part: how it was passed, or whether it is the one on now. */
+export const pipsOf = ({ isOn, passed }: Tutorial) =>
+  PARTS.map((part) => ({
+    part,
+    steps: STEPS.flatMap((step, index) =>
+      step.part === part
+        ? [{ key: step.title, state: isOn && index === passed.length ? 'current' : passed[index] }]
+        : [],
+    ),
+  }));
+
 /** The step on now, or none while it is closed. */
 export const stepOf = ({ isOn, passed }: Tutorial): Step | undefined =>
   isOn ? STEPS[passed.length] : undefined;

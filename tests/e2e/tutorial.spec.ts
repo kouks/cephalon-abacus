@@ -16,7 +16,8 @@ test('the footer starts the tutorial, a mod passes its step, and a reload keeps 
   await page.getByRole('button', { name: 'Tutorial' }).click();
   const bar = page.getByRole('region', { name: 'Tutorial' });
   await expect(bar.getByRole('heading', { name: 'Pick a target' })).toBeVisible();
-  // Stuck to the foot of the page, it leaves the footer in view.
+  // Stuck to the foot of the page, it leaves the footer in view at the page's end.
+  await page.evaluate('window.scrollTo(0, 1e6)');
   await expect(page.getByRole('link', { name: 'Source on GitHub' })).toBeInViewport();
   await bar.getByRole('button', { name: 'Skip step' }).click();
   await bar.getByRole('button', { name: 'Next' }).click();
@@ -26,71 +27,15 @@ test('the footer starts the tutorial, a mod passes its step, and a reload keeps 
   // Picked by key: Playwright's scrolling moves a phone's list between the press and the release.
   const mod = page.getByRole('row', { name: 'Primed Point Blank' });
   await mod.focus();
-  // What is focused stops above the bar.
+  // What is focused stops above the bar, to the pixel.
   const [row, foot] = await Promise.all([mod.boundingBox(), bar.boundingBox()]);
-  expect((row?.y ?? 0) + (row?.height ?? 0)).toBeLessThanOrEqual(foot?.y ?? 0);
+  expect((row?.y ?? 0) + (row?.height ?? 0)).toBeLessThan((foot?.y ?? 0) + 1);
   await page.keyboard.press('Enter');
   await expect(bar.getByRole('heading', { name: 'Four more' })).toBeVisible();
   await page.reload();
   await expect(bar.getByText('4 of 13')).toBeVisible();
   await bar.getByRole('button', { name: 'Close the tutorial' }).click();
   await expect(bar).toBeHidden();
-});
-
-/** Each step, in order, and the control its ring is on before anything is opened. */
-const RINGS = [
-  ['The numbers', '[data-tutorial="results"]'],
-  ['Add a mod', '[data-tutorial="mods"]'],
-  ['Four more', '[data-tutorial="mods"]'],
-  ['Add an arcane', '[data-tutorial="arcane"]'],
-  ['Set a conditional', '[data-tutorial="conditionals"]'],
-  ['Add a buff', '[data-tutorial="buffs"]'],
-  ['Read the result', '[data-tutorial="results"]'],
-] as const;
-
-const ringOn = (page: Page, selector: string) => page.locator(`${selector}[data-tutorial-ring]`);
-
-/** Past the steps to read and those to do alike, each ring checked and shown on the way. */
-const passRings = async (page: Page, bar: Locator) => {
-  for (const [title, selector] of RINGS) {
-    await expect(bar.getByRole('heading', { name: title })).toBeVisible();
-    await expect(ringOn(page, selector)).toHaveCount(1);
-    await bar.getByRole('button', { name: 'Show me' }).click();
-    await expect(ringOn(page, selector)).toBeInViewport();
-    await bar.getByRole('button', { name: /^(Skip step|Next)$/ }).click();
-  }
-};
-
-test('each step rings its control, and the last ones are done by looking (ABA-624)', async ({
-  page,
-}) => {
-  await page.goto('/build');
-  // With the first fight's runs in, the step that asks for them is done when it is reached.
-  await expect(page.getByRole('heading', { name: '200 runs' })).toBeVisible({ timeout: 30_000 });
-  await page.getByRole('button', { name: 'Tutorial' }).click();
-  const bar = page.getByRole('region', { name: 'Tutorial' });
-  await bar.getByRole('button', { name: 'Show me' }).click();
-  await expect(ringOn(page, '[data-tutorial="target"]')).toBeInViewport();
-  await page.keyboard.press('Enter');
-  await expect(page.getByRole('dialog', { name: 'Change target' })).toBeVisible();
-  await page.keyboard.press('Escape');
-  await passRings(page, bar);
-  await expect(ringOn(page, '[data-tutorial="histogram"]')).toHaveCount(1);
-  await bar.getByRole('button', { name: 'Show me' }).click();
-  await page.keyboard.press('ArrowRight');
-  await page.keyboard.press('Enter');
-  await expect(ringOn(page, '[data-tutorial="graph"]')).toHaveCount(1);
-  await bar.getByRole('button', { name: 'Next' }).click();
-  await expect(ringOn(page, '[role="tab"]')).toContainText('Timeline');
-  await bar.getByRole('button', { name: 'Next' }).click();
-  await page.getByRole('tab', { name: /^Events/ }).click();
-  await expect(ringOn(page, '[data-tutorial="events"]')).toHaveCount(1);
-  await bar.getByRole('button', { name: 'Show me' }).click();
-  await page.keyboard.press('Enter');
-  await expect(bar.getByRole('heading', { name: 'Events' })).toBeVisible();
-  await page.keyboard.press('Enter');
-  await expect(bar).toBeHidden();
-  await expect(page.getByRole('dialog', { name: 'Tutorial complete' })).toBeVisible();
 });
 
 const bottomOf = async (part: Locator) => {

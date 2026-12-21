@@ -13,11 +13,14 @@ const on = (fores: Record<string, string>, backs: Record<string, string>, prefix
     Object.entries(backs).map(([b, back]) => ({ what: `${prefix}.${f} on ${b}`, fore, back })),
   );
 
-/** A colour faded to `PENDING_FADE` over what is under it, as a gain being worked out is. */
-const faded = (hex: string, under: string) => {
+/** A colour faded over what is under it: to `PENDING_FADE`, as a gain being worked out is. */
+const faded = (hex: string, under: string, opacity = PENDING_FADE) => {
   const rgb = [1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16));
-  return over(`rgba(${rgb.join(',')},${String(PENDING_FADE)})`, under);
+  return over(`rgba(${rgb.join(',')},${String(opacity)})`, under);
 };
+
+/** The tutorial's glow where it is densest, its two layers over each other (`Ring.css.ts`). */
+const glowOn = (under: string) => faded(accent.base, faded(accent.base, under, 0.32), 0.16);
 
 /** A mod card's gain pill, its words and all, faded over the card while its gains are fought. */
 const pendingOn = (name: string, r: (typeof rarity)[keyof typeof rarity]) =>
@@ -80,6 +83,16 @@ const GRAPHIC: readonly Pair[] = [
     { control: line.control, focus: accent.base },
     { ...grounds, raised: surface.raised },
     'line',
+  ),
+  // The tutorial's ring, in its own glow (ABA-648).
+  ...on(
+    { ring: accent.base },
+    {
+      ground: glowOn(surface.ground),
+      panel: glowOn(surface.panel),
+      raised: glowOn(surface.raised),
+    },
+    'tutorial',
   ),
   ...on(crit, grounds, 'crit'),
   ...on(status, grounds, 'status'),

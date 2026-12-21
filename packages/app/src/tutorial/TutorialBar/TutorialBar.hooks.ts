@@ -6,49 +6,47 @@ import { useLandmark } from 'react-aria/useLandmark';
 import { footRoom } from '@/ui/FootRoom.css';
 import { defined } from '@/ui/props';
 
-import { isHidden, showMe, targetOf, watchPage } from '../page';
+import { isHidden, targetOf, watchPage } from '../page';
 import { RING } from '../Ring.css';
 import { PARTS, type Step } from '../step';
-import { OFFER, STEPS } from '../steps';
-import { closed, isToDo, type Outcome, passing, started, textOf, type Tutorial } from '../tutorial';
+import { STEPS } from '../steps';
+import { closed, isToDo, type Outcome, passing, textOf } from '../tutorial';
+import { bringIntoView, showMe } from '../view';
 import type { TutorialBarProps } from './TutorialBar';
-
-/** A pip for each step, by part: how it was passed, or whether it is the one on now. */
-const pipsOf = ({ isOn, passed }: Tutorial) =>
-  PARTS.map((part) => ({
-    part,
-    steps: STEPS.flatMap((step, index) =>
-      step.part === part
-        ? [{ key: step.title, state: isOn && index === passed.length ? 'current' : passed[index] }]
-        : [],
-    ),
-  }));
 
 const coverFoot = (height: number) => {
   setElementVars(document.documentElement, { [footRoom]: `${String(height)}px` });
 };
 
-/** Tells the page how much of its foot the bar covers, as it wraps. jsdom has no ResizeObserver. */
-const useFootRoom = (ref: RefObject<HTMLElement | null>) => {
+/**
+ * Tells the page how much of its foot the bar covers: at each step, before its control is brought
+ * into view above it, and as it wraps. jsdom has no ResizeObserver.
+ */
+const useFootRoom = (ref: RefObject<HTMLElement | null>, step: Step) => {
   useEffect(() => {
     const bar = ref.current;
     if (bar === null || typeof ResizeObserver === 'undefined') return undefined;
-    const observer = new ResizeObserver(() => {
+    const measure = () => {
       coverFoot(Math.ceil(bar.getBoundingClientRect().height));
-    });
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
     observer.observe(bar);
     return () => {
       observer.disconnect();
       coverFoot(0);
     };
-  }, [ref]);
+  }, [ref, step]);
 };
 
-/** The control the step means, with the ring on it, as the page changes under it. */
-const useRing = (step: Step | undefined) => {
+/**
+ * The control the step means, brought into view with the ring on it as the step starts, and again as
+ * the page changes under it: a dialog opens, a tab is picked.
+ */
+const useRing = (step: Step) => {
   const target = useSyncExternalStore(
     watchPage,
-    () => step && targetOf(step),
+    () => targetOf(step),
     () => undefined,
   );
   const isUnderDialog = useSyncExternalStore(
@@ -57,9 +55,15 @@ const useRing = (step: Step | undefined) => {
     () => false,
   );
   useEffect(() => {
-    target?.setAttribute(RING, '');
-    return () => target?.removeAttribute(RING);
-  }, [target]);
+    if (target === undefined) return undefined;
+    // It measures the control before the ring is back on it, which starts the ring's pulse over
+    // where the step before had it on the same one.
+    if (!isUnderDialog) bringIntoView(target);
+    target.setAttribute(RING, '');
+    return () => {
+      target.removeAttribute(RING);
+    };
+  }, [step, target, isUnderDialog]);
   return { target, isUnderDialog };
 };
 
@@ -101,37 +105,15 @@ const stepBar = (
   };
 };
 
-/** The invitation, before any step: Not now is its close. */
-const offerBar = ({ tutorial, onChange }: At) => ({
-  part: 'Tutorial',
-  count: `${String(STEPS.length)} steps`,
-  ...OFFER,
-  aside: {
-    children: 'Not now',
-    variant: 'ghost',
-    onPress: () => {
-      onChange(closed(tutorial));
-    },
-  } as const,
-  main: {
-    children: 'Start',
-    variant: 'primary',
-    onPress: () => {
-      onChange(started(tutorial));
-    },
-  } as const,
-  handleClose: undefined,
-});
-
 /** What the bar says and does, in a landmark that F6 goes to. */
 export const useTutorialBar = ({ step, ...at }: TutorialBarProps) => {
   const ref = useRef<HTMLElement>(null);
   const { landmarkProps } = useLandmark({ role: 'region', 'aria-label': 'Tutorial' }, ref);
-  useFootRoom(ref);
+  useFootRoom(ref, step);
   const ring = useRing(step);
   return {
     bar: { ...landmarkProps, ref },
-    pips: pipsOf(at.tutorial),
-    ...(step === undefined ? offerBar(at) : stepBar(step, at, ring)),
+    tutorial: at.tutorial,
+    ...stepBar(step, at, ring),
   };
 };

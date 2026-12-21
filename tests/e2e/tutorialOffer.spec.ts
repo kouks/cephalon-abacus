@@ -8,24 +8,33 @@ const violationsOn = async (page: Page) => {
   return violations.map(({ id, help }) => `${id}: ${help}`);
 };
 
+const offerOn = (page: Page) => page.getByRole('dialog', { name: 'Tutorial' });
 const barOn = (page: Page) => page.getByRole('region', { name: 'Tutorial' });
 
-test('a first visit is offered the tutorial, and Not now puts it away for good (ABA-627)', async ({
+// A first visit: the browser keeps nothing.
+test.use({ storageState: { cookies: [], origins: [] } });
+
+test('a first visit is offered the tutorial until it is answered, and Not now is for good (ABA-648)', async ({
   page,
 }) => {
   await page.goto('/build');
-  const bar = barOn(page);
-  await expect(bar.getByRole('heading', { name: 'First build' })).toBeInViewport();
+  const offer = offerOn(page);
+  await expect(offer.getByRole('heading', { name: 'First build' })).toBeInViewport();
   expect(await violationsOn(page)).toEqual([]);
-  await bar.getByRole('button', { name: 'Not now' }).click();
-  await expect(bar).toBeHidden();
+  // A press outside it is no answer, and a reload brings it back.
+  await page.mouse.click(4, 4);
+  await expect(offer).toBeVisible();
+  await page.reload();
+  await expect(offer).toBeVisible();
+  await offer.getByRole('button', { name: 'Not now' }).click();
+  await expect(offer).toBeHidden();
   await expect(page.getByRole('button', { name: 'Tutorial' })).toBeFocused();
   await page.reload();
   await expect(page.getByText('DoT DPS', { exact: true })).toBeVisible();
-  await expect(bar).toBeHidden();
+  await expect(offer).toBeHidden();
 });
 
-test('the offer starts the tutorial on the weapon picked, the keyboard staying in the bar (ABA-627)', async ({
+test('the offer starts the tutorial on the weapon picked, the keyboard going on to the bar (ABA-648)', async ({
   page,
 }) => {
   await page.goto('/');
@@ -35,9 +44,11 @@ test('the offer starts the tutorial on the weapon picked, the keyboard staying i
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
   await picker.getByRole('button', { name: 'Add build' }).click();
-  const bar = barOn(page);
-  await bar.getByRole('button', { name: 'Start' }).focus();
+  const offer = offerOn(page);
+  await offer.getByRole('button', { name: 'Start' }).focus();
   await page.keyboard.press('Enter');
+  await expect(offer).toBeHidden();
+  const bar = barOn(page);
   await expect(bar.getByRole('heading', { name: 'Pick a target' })).toBeVisible();
-  await expect(bar.getByRole('button', { name: 'Skip step' })).toBeFocused();
+  await expect(bar.getByRole('button', { name: 'Show me' })).toBeFocused();
 });

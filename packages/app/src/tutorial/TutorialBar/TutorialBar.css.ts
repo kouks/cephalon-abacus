@@ -48,25 +48,7 @@ export const part = style({
 });
 
 export const pips = style({
-  display: 'flex',
-  gap: theme.space[2],
   '@media': { [NARROW]: { gridArea: 'pips', marginTop: theme.space[1] } },
-});
-
-export const group = style({ display: 'flex', gap: '3px' });
-
-export const pip = style({
-  width: '10px',
-  height: '6px',
-  borderRadius: '1px',
-  background: theme.color.line.control,
-  selectors: {
-    '&[data-state="done"]': { background: theme.color.accent.base },
-    '&[data-state="current"]': {
-      background: 'none',
-      boxShadow: `inset 0 0 0 1.5px ${theme.color.accent.base}`,
-    },
-  },
 });
 
 export const count = style({
@@ -92,13 +74,7 @@ export const title = style({
 
 export const text = style({ margin: '2px 0 0', color: theme.color.text.secondary });
 
-/** With no close button after them, they end where it would. */
-export const actions = style({
-  gridArea: 'actions',
-  display: 'flex',
-  gap: theme.space[2],
-  selectors: { '&:last-child': { gridColumnEnd: 'close' } },
-});
+export const actions = style({ gridArea: 'actions', display: 'flex', gap: theme.space[2] });
 
 /** After a rule on the line. */
 export const close = style({

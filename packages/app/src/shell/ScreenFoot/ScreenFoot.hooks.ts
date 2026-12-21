@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { type RefObject, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { flushSync } from 'react-dom';
 
 import { browserStorage } from '@/sample/stored';
@@ -7,7 +7,6 @@ import type { Seen, Sight } from '@/tutorial/step';
 import { loadTutorial, saveTutorial, TUTORIAL_KEY } from '@/tutorial/storedTutorial';
 import { isOver, settled, started, stepOf, type Tutorial } from '@/tutorial/tutorial';
 
-import { BUILDS_KEY } from '../savedBuilds';
 import { type OnScreen, seenOf } from '../tutorialSeen';
 import type { ScreenFootProps } from './ScreenFoot';
 
@@ -56,55 +55,73 @@ const nextOf = (close: () => void) =>
   );
 
 /**
- * Whether the browser kept nothing from an earlier visit. A shared link keeps its builds before the
- * screen starts, so whoever came by one isn't on a first visit. Where nothing can be kept, it isn't
- * one either: Not now couldn't be.
+ * Whether to offer the tutorial: until it is answered, over reloads, as it is kept from the answer
+ * on. Whoever comes by a shared link has it kept for them. Where nothing can be kept, it isn't
+ * offered: Not now couldn't be.
  */
-const isFirstVisit = (storage: ScreenFootProps['storage']) =>
-  [BUILDS_KEY, TUTORIAL_KEY].every((key) => storage?.getItem(key) === null);
+const isUnanswered = (storage: ScreenFootProps['storage']) =>
+  storage?.getItem(TUTORIAL_KEY) === null;
 
-/**
- * Whether to offer the tutorial: on a first visit, until it is answered. It waits for the first
- * numbers, as a live region says only what comes into it once it is on the page.
- */
-const useOffer = (hasNumbers: boolean, storage: ScreenFootProps['storage']) => {
-  const [offer, setOffer] = useState(() => (isFirstVisit(storage) ? 'waiting' : 'none'));
-  if (offer === 'waiting' && hasNumbers) setOffer('on');
-  return {
-    isOffered: offer === 'on',
-    answer: () => {
-      setOffer('none');
-    },
+type Refs = {
+  readonly barRef: RefObject<HTMLDivElement | null>;
+  readonly tutorialRef: RefObject<HTMLButtonElement | null>;
+};
+
+/** What each answer to the offer does, and where the focus goes as its dialog does. */
+const offerOf = (tutorial: Tutorial, onAnswer: (next: Tutorial) => void, refs: Refs) => {
+  const answering = (next: Tutorial, focused: () => HTMLElement | null | undefined) => () => {
+    // Gone before the focus moves: while a dialog is open, it keeps it.
+    flushSync(() => {
+      onAnswer(next);
+    });
+    focused()?.focus({ preventScroll: true });
   };
+  return {
+    onStart: answering(started(tutorial), () => refs.barRef.current?.querySelector('button')),
+    onNotNow: answering(tutorial, () => refs.tutorialRef.current),
+  };
+};
+
+/** The tutorial as the browser keeps it, from the answer to its offer on. */
+const useKept = (storage: ScreenFootProps['storage']) => {
+  const [isOffered, setOffered] = useState(() => isUnanswered(storage));
+  const [kept, setTutorial] = useState(() => loadTutorial(storage));
+  useEffect(() => {
+    if (!isOffered) saveTutorial(storage, kept);
+  }, [isOffered, storage, kept]);
+  const answer = (next: Tutorial) => {
+    setOffered(false);
+    setTutorial(next);
+  };
+  return { isOffered, kept, setTutorial, answer };
 };
 
 /** The tutorial, kept in the browser, past every step the build on screen already meets. */
 export const useScreenFoot = ({ screen, engine, storage = browserStorage() }: ScreenFootProps) => {
-  const [kept, setTutorial] = useState(() => loadTutorial(storage));
+  const { isOffered, kept, setTutorial, answer } = useKept(storage);
   // Ended on an earlier visit, its end was shown then.
   const [isEndSeen, setEndSeen] = useState(() => isOver(kept));
-  const { isOffered, answer } = useOffer(screen.attacks !== undefined, storage);
   const seen = useSeen(screen, kept.isOn);
   const tutorial = settled(kept, seen);
   if (tutorial !== kept) setTutorial(tutorial);
-  useEffect(() => saveTutorial(storage, tutorial), [storage, tutorial]);
-  const tutorialRef = useRef<HTMLButtonElement>(null);
+  const refs: Refs = { barRef: useRef(null), tutorialRef: useRef(null) };
   const step = stepOf(tutorial);
   const closeEnd = () => {
     setEndSeen(true);
   };
   return {
-    bar: (step !== undefined || isOffered) && {
+    offer: isOffered && offerOf(tutorial, answer, refs),
+    barRef: refs.barRef,
+    bar: step !== undefined && {
       ...{ tutorial, step, seen },
       onChange: (next: Tutorial) => {
-        answer();
         setTutorial(next);
         // Back to what starts it again, as the bar goes with the button pressed.
-        if (!next.isOn) tutorialRef.current?.focus({ preventScroll: true });
+        if (!next.isOn) refs.tutorialRef.current?.focus({ preventScroll: true });
       },
     },
     footer: {
-      tutorialRef,
+      tutorialRef: refs.tutorialRef,
       onTutorial: () => {
         setTutorial(started(tutorial));
         setEndSeen(false);
