@@ -33,11 +33,11 @@ const Hero = ({ page }: Of) => (
   <section aria-labelledby="top" className={styles.hero}>
     <div className={styles.intro}>
       <h1 id="top" className={styles.title}>
-        A Warframe damage calculator that shows every factor
+        A Warframe DPS calculator and damage simulator that shows every factor
       </h1>
       <p className={lead}>
-        It simulates a weapon build against an enemy at its level, shot by shot, and its numbers are
-        checked against in-game tests.
+        It works out a weapon build’s DPS and time to kill against an enemy at its level, shot by
+        shot, and its numbers are checked against in-game tests.
       </p>
       <div className={styles.call}>
         <Button variant="primary" size="lg" onPress={page.handleStart}>

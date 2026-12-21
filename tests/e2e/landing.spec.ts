@@ -11,7 +11,7 @@ test('the landing page shows a real shot and its runs, and axe finds nothing on 
 }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'A Warframe damage calculator that shows every factor',
+    'A Warframe DPS calculator and damage simulator that shows every factor',
   );
   await expect(page.getByRole('radiogroup', { name: /pellets/i })).toBeVisible();
   await expect(page.getByRole('table', { name: 'In-game tests' })).toBeVisible();
