@@ -1,0 +1,833 @@
+{
+  "id": "T-105",
+  "question": "What does an Innodem build show in its heavy attack and Incarnon form?",
+  "bible": "§12",
+  "gameVersion": "45.0.5.1",
+  "reports": [
+    {
+      "on": "2026-12-21",
+      "words": "Phase | Numbers, with colour | Combo shown | Notes\n1 at 1x | 2176 white impact, 7884 white, 2135 white, 3285 white slash | 0>1>4>5>7 | 920 slash tick\n1 heavy attack | 4106 white impact and slash, 12319 | 7>0 | 2 hits on the heavy attack, 1150 slash tick\n2 form, swings | 2176 white, 7884 white, 2135 white, 3285 slash | 0>1>4>5>7 | 920 slash tick\n2 form, daggers | 886 white radiation and impact, 912 white radiation and impact, 838 white radiation and impact, 3534 yellow impact | projectiles don't give combo | I assume you mean the aerial projectiles?\n\nInnodem.\nas: 1.2, cc: 22%, cd: 5x, sc: 22%, slash: 657, impact: 131.4, puncture 535.6, total: 1314, range 1.8m\n45.0.5.1"
+    }
+  ],
+  "notes": "Read by Pavel in https://github.com/kouks/cephalon-abacus/issues/275, with the setup it asked for: Simulacrum, AI paused, Steel Path off, a level 200 Infested Runner at melee range, Innodem at rank 30 with no stance, Bladed Harmony, not Incarnon Imago, the six mods at max rank and no arcane. The neutral combo without a stance has four swings, 100%, 300%, 100% and 200%, and all four were read. The first's Puncture × 2 lands before quantization: 2,176, where multiplying after it would show 2,168. The counter went 0, 1, 4, 5, 7, a point for each 100% of a swing, as the wiki says and the engine has it; a fixture doesn't read the counter. The heavy attack is two hits of 250%, the wiki's, and 12,319 is 3 × 4,106: a headshot, and Pavel, asked, said the second hit did or probably did land on the head. The form changes no swing's size, only its range and speed. The arsenal's Puncture was written 535.6, and the total of 1,314 leaves 525.6 for it, the engine's, so it is in no case. The daggers were thrown while aim gliding, from about 14 to 16 m, as Pavel said when asked, past the 12 m where their falloff starts: the cases use the middle, 15 m, and the tolerance is a metre of the line and half a point. The other two whites, 886 and 838, are between the 912 and the engine's 821 at 15 m. Up close a dagger would show 1,314 white and 6,572 yellow, which nobody has read. Every dagger shows Impact, its forced Knockback.",
+  "tolerance": {
+    "arsenal": 0.05,
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "The arsenal",
+      "scenario": {
+        "build": {
+          "weaponId": "innodem",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "gladiator-might"
+            },
+            {
+              "moduleId": "primed-fury"
+            },
+            {
+              "moduleId": "spoiled-strike"
+            }
+          ],
+          "evolutions": ["innodem-bladed-harmony"],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "combo": 0
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "arsenalDamage": {
+          "impact": 131.4,
+          "slash": 657
+        },
+        "arsenalTotal": 1314,
+        "arsenal": {
+          "fireRate": 1.2,
+          "critChance": 0.22,
+          "critMultiplier": 5,
+          "statusChance": 0.22
+        }
+      }
+    },
+    {
+      "name": "Phase 1, 1x: the first swing",
+      "scenario": {
+        "build": {
+          "weaponId": "innodem",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "gladiator-might"
+            },
+            {
+              "moduleId": "primed-fury"
+            },
+            {
+              "moduleId": "spoiled-strike"
+            }
+          ],
+          "evolutions": ["innodem-bladed-harmony"],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-dagger",
+            "combo": "neutral"
+          },
+          "combo": 0
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 2176
+        },
+        "swing": 1
+      }
+    },
+    {
+      "name": "Phase 1, 1x: the second swing",
+      "scenario": {
+        "build": {
+          "weaponId": "innodem",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "gladiator-might"
+            },
+            {
+              "moduleId": "primed-fury"
+            },
+            {
+              "moduleId": "spoiled-strike"
+            }
+          ],
+          "evolutions": ["innodem-bladed-harmony"],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-dagger",
+            "combo": "neutral"
+          },
+          "combo": 0
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 7884
+        },
+        "swing": 2
+      }
+    },
+    {
+      "name": "Phase 1, 1x: the third swing",
+      "scenario": {
+        "build": {
+          "weaponId": "innodem",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "gladiator-might"
+            },
+            {
+              "moduleId": "primed-fury"
+            },
+            {
+              "moduleId": "spoiled-strike"
+            }
+          ],
+          "evolutions": ["innodem-bladed-harmony"],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-dagger",
+            "combo": "neutral"
+          },
+          "combo": 0
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 2135
+        },
+        "swing": 3
+      }
+    },
+    {
+      "name": "Phase 1, 1x: the fourth swing, and its Slash",
+      "scenario": {
+        "build": {
+          "weaponId": "innodem",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "gladiator-might"
+            },
+            {
+              "moduleId": "primed-fury"
+            },
+            {
+              "moduleId": "spoiled-strike"
+            }
+          ],
+          "evolutions": ["innodem-bladed-harmony"],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-dagger",
+            "combo": "neutral"
+          },
+          "combo": 0
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 3285
+        },
+        "ticks": [
+          {
+            "status": "bleed",
+            "of": "white",
+            "shown": 920
+          }
+        ],
+        "swing": 4
+      }
+    },
+    {
+      "name": "Phase 1: the heavy attack’s first hit, and its Slash",
+      "scenario": {
+        "build": {
+          "weaponId": "innodem",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "gladiator-might"
+            },
+            {
+              "moduleId": "primed-fury"
+            },
+            {
+              "moduleId": "spoiled-strike"
+            }
+          ],
+          "evolutions": ["innodem-bladed-harmony"],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "heavy",
+          "combo": 0
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 4106
+        },
+        "ticks": [
+          {
+            "status": "bleed",
+            "of": "white",
+            "shown": 1150
+          }
+        ]
+      }
+    },
+    {
+      "name": "Phase 1: the heavy attack’s second hit, on the head",
+      "scenario": {
+        "build": {
+          "weaponId": "innodem",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "gladiator-might"
+            },
+            {
+              "moduleId": "primed-fury"
+            },
+            {
+              "moduleId": "spoiled-strike"
+            }
+          ],
+          "evolutions": ["innodem-bladed-harmony"],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "heavy",
+          "combo": 0
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 12319
+        },
+        "hitsOf": "heavy-second-hit"
+      }
+    },
+    {
+      "name": "Phase 2, the form: the first swing",
+      "scenario": {
+        "build": {
+          "weaponId": "innodem",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "gladiator-might"
+            },
+            {
+              "moduleId": "primed-fury"
+            },
+            {
+              "moduleId": "spoiled-strike"
+            }
+          ],
+          "evolutions": ["innodem-bladed-harmony"],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "innodem",
+                "trigger": "incarnonFormActive",
+                "state": "on"
+              }
+            ]
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-dagger",
+            "combo": "neutral"
+          },
+          "combo": 0
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 2176
+        },
+        "swing": 1
+      }
+    },
+    {
+      "name": "Phase 2, the form: the second swing",
+      "scenario": {
+        "build": {
+          "weaponId": "innodem",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "gladiator-might"
+            },
+            {
+              "moduleId": "primed-fury"
+            },
+            {
+              "moduleId": "spoiled-strike"
+            }
+          ],
+          "evolutions": ["innodem-bladed-harmony"],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "innodem",
+                "trigger": "incarnonFormActive",
+                "state": "on"
+              }
+            ]
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-dagger",
+            "combo": "neutral"
+          },
+          "combo": 0
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 7884
+        },
+        "swing": 2
+      }
+    },
+    {
+      "name": "Phase 2, the form: the third swing",
+      "scenario": {
+        "build": {
+          "weaponId": "innodem",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "gladiator-might"
+            },
+            {
+              "moduleId": "primed-fury"
+            },
+            {
+              "moduleId": "spoiled-strike"
+            }
+          ],
+          "evolutions": ["innodem-bladed-harmony"],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "innodem",
+                "trigger": "incarnonFormActive",
+                "state": "on"
+              }
+            ]
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-dagger",
+            "combo": "neutral"
+          },
+          "combo": 0
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 2135
+        },
+        "swing": 3
+      }
+    },
+    {
+      "name": "Phase 2, the form: the fourth swing, and its Slash",
+      "scenario": {
+        "build": {
+          "weaponId": "innodem",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "gladiator-might"
+            },
+            {
+              "moduleId": "primed-fury"
+            },
+            {
+              "moduleId": "spoiled-strike"
+            }
+          ],
+          "evolutions": ["innodem-bladed-harmony"],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "innodem",
+                "trigger": "incarnonFormActive",
+                "state": "on"
+              }
+            ]
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-dagger",
+            "combo": "neutral"
+          },
+          "combo": 0
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 3285
+        },
+        "ticks": [
+          {
+            "status": "bleed",
+            "of": "white",
+            "shown": 920
+          }
+        ],
+        "swing": 4
+      }
+    },
+    {
+      "name": "Phase 2, the form: a dagger from about 15 m, a white hit",
+      "scenario": {
+        "build": {
+          "weaponId": "innodem",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "gladiator-might"
+            },
+            {
+              "moduleId": "primed-fury"
+            },
+            {
+              "moduleId": "spoiled-strike"
+            }
+          ],
+          "evolutions": ["innodem-bladed-harmony"],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "innodem",
+                "trigger": "incarnonFormActive",
+                "state": "on"
+              }
+            ]
+          },
+          "elementOrder": [],
+          "attackId": "dagger-projectile",
+          "combo": 0
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 15,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "tolerance": {
+        "hits": 164.75
+      },
+      "observed": {
+        "hits": {
+          "white": 912
+        }
+      }
+    },
+    {
+      "name": "Phase 2, the form: a dagger from about 15 m, a yellow hit",
+      "scenario": {
+        "build": {
+          "weaponId": "innodem",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "gladiator-might"
+            },
+            {
+              "moduleId": "primed-fury"
+            },
+            {
+              "moduleId": "spoiled-strike"
+            }
+          ],
+          "evolutions": ["innodem-bladed-harmony"],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "innodem",
+                "trigger": "incarnonFormActive",
+                "state": "on"
+              }
+            ]
+          },
+          "elementOrder": [],
+          "attackId": "dagger-projectile",
+          "combo": 0
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 15,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "tolerance": {
+        "hits": 822
+      },
+      "observed": {
+        "hits": {
+          "yellow": 3534
+        }
+      }
+    }
+  ]
+}
