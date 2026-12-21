@@ -20,7 +20,7 @@ import type { LandingPageProps } from './LandingPage';
  * (ABA-398). The shot waits for the library, which names its parts.
  */
 const useShowcase = (engine: Engine) => {
-  const [library, setLibrary] = useState<Library>();
+  const [library, setLibrary] = useState(() => engine.keptLibrary());
   useEffect(() => {
     void engine.library().then(setLibrary);
     // The user's items change it: a riven deleted or imported (ABA-493).

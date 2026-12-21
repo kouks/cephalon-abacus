@@ -10,11 +10,6 @@ import { type ReadWord, wordsOf } from './words';
 /** The app's own copies, absolute, as Tesseract's worker (a blob) fetches them. */
 const absolute = (url: string) => new URL(url, location.href).href;
 
-// shortcut: tesseract.js 7.0.0 loads a language given as bytes, then starts with the bytes as its
-// name; so the hashed file's URL, with a "?", is the folder it adds "/eng.traineddata.gz" to, a
-// query the server ignores. Pass `{ code, data }` once that is fixed.
-const LANG_PATH = `${absolute(langUrl)}?`;
-
 /** The image larger where it is small, its text black on white, as Tesseract reads best. */
 const prepared = async (image: Blob): Promise<Blob> => {
   const bitmap = await createImageBitmap(image);
@@ -47,7 +42,10 @@ const recognized = async (image: Blob, blocks: boolean) => {
   const options = {
     workerPath: absolute(workerUrl),
     corePath: absolute(coreUrl),
-    langPath: LANG_PATH,
+    // shortcut: tesseract.js 7.0.0 loads a language given as bytes, then starts with the bytes as
+    // its name; so the hashed file's URL, with a "?", is the folder it adds "/eng.traineddata.gz"
+    // to, a query the server ignores. Pass `{ code, data }` once that is fixed.
+    langPath: `${absolute(langUrl)}?`,
     cacheMethod: 'none',
     errorHandler: (error: unknown) => {
       failed.reject(new Error(String(error)));

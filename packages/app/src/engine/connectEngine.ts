@@ -28,6 +28,8 @@ export type Engine = {
   readonly catalog: () => Promise<Catalog>;
   /** The library the Worker loaded, for the names and items a screen shows. */
   readonly library: () => Promise<Library>;
+  /** The library if it is in already: no wait, so a page can open on it. */
+  readonly keptLibrary: () => Library | undefined;
   /** Tells `listener` each library the user's files make, until the returned function is called. */
   readonly onLibrary: (listener: (library: Library) => void) => () => void;
   /** Loads the user's files with the library's (ABA-351), in place of those before, or says why not. */

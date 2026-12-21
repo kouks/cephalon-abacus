@@ -25,16 +25,26 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
+/** The featured builds' labels are as their players typed them. */
+const parameters = { damageMarks: false };
+
 /** The page on the showcase's real fight, the library's counts and the in-game tests. */
-export const Default: Story = {};
+export const Default: Story = { parameters };
 
 /** While the library loads: the runs are there, the shot waits for its names. */
 export const Loading: Story = {
-  args: { engine: { ...meta.args.engine, library: () => new Promise(() => undefined) } },
+  args: {
+    engine: {
+      ...meta.args.engine,
+      library: () => new Promise(() => undefined),
+      keptLibrary: () => undefined,
+    },
+  },
 };
 
 /** With builds kept: the build screen's bar and their tabs, each opening the build screen on it. */
 export const WithBuilds: Story = {
+  parameters,
   beforeEach: () => {
     saveBuilds(browserStorage(), addBuild(DEFAULT_BUILDS, weaponOf('laetum')));
     return () => {

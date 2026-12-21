@@ -9,6 +9,7 @@ import { must } from '@abacus/data/assert';
 
 import { App } from '@/App/App';
 import { createEngine } from '@/engine/createEngine';
+import { takeOver } from '@/landing/takeOver';
 import { browserStorage } from '@/sample/stored';
 import { BUILDS_KEY } from '@/shell/savedBuilds';
 import { keepRivenIds } from '@/user/rivenIds';
@@ -18,6 +19,14 @@ const root = must(document.getElementById('root'), 'index.html has no #root elem
 // Before the engine and the builds read what the browser keeps (ABA-509).
 keepRivenIds(browserStorage(), [BUILDS_KEY]);
 
-const app = createElement(App, { engine: createEngine() });
+const engine = createEngine();
+const app = createElement(App, { engine });
 
-createRoot(root).render(createElement(StrictMode, null, createElement(BrowserRouter, null, app)));
+await takeOver(root, {
+  ready: engine.library,
+  render: () => {
+    createRoot(root).render(
+      createElement(StrictMode, null, createElement(BrowserRouter, null, app)),
+    );
+  },
+});
