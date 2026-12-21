@@ -2,12 +2,29 @@ import type { Attack } from '@abacus/data/schema/attack';
 import type { StanceHit } from '@abacus/data/schema/stance';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
-import type { Factor } from '@/trace/hitTrace';
-
 import type { Contribution, Source } from './types';
 
-/** A stance's hit as a swing lands it: its first may set off what the normal attack does (ABA-482). */
-export type SwungHit = StanceHit & { readonly setsOff?: true };
+/** A stance's hit as a swing lands it. */
+export type SwungHit = StanceHit & {
+  /** It sets off what the normal attack does, as a swing's first may (ABA-482). */
+  readonly setsOff?: true;
+  /** Its swing has hits of its own besides, so Condition Overload's bonus takes no multiplier. */
+  readonly besideOthers?: true;
+};
+
+/** Whether a hit is the weapon's sweep, not its slam, a wave or an attack the combo names. */
+const isSweep = ({ kind, attack }: StanceHit) =>
+  attack === undefined && kind !== 'slam' && kind !== 'ranged';
+
+/**
+ * A swing's hits, marked where the wiki lists two or more for it, slams and waves aside: "inputs with
+ * multiple hits", whose stance multiplier Condition Overload's bonus skips (T-104, BIBLE §12). A hit
+ * that lands twice alone is one, as the Condition Overload (Mechanic) page's table has it.
+ */
+export const swungTogether = (hits: readonly StanceHit[]): readonly SwungHit[] =>
+  hits.filter(isSweep).length < 2
+    ? hits
+    : hits.map((hit) => (isSweep(hit) ? { ...hit, besideOthers: true } : hit));
 
 const PHYSICAL = ['impact', 'puncture', 'slash'] as const;
 
@@ -82,17 +99,3 @@ export const stanceBonuses = (
     if (value === undefined) return [];
     return [{ source, bucket: `damage.ips.${type}`, op: 'MULTIPLY' as const, value: value - 1 }];
   });
-
-/**
- * A stance hit's multiplier (BIBLE §12), which a wave keeps only for its first metres: Exalted
- * Blade's 300% wave read 1,040 at 6 m and 340 at 7 m (T-86), 300% and 100% of the same line.
- */
-export const stanceFactors = (
-  hit: StanceHit | undefined,
-  { stanceWithin = Number.POSITIVE_INFINITY }: Attack,
-  distance: number,
-): readonly Factor[] => {
-  if (hit === undefined) return [];
-  const value = distance <= stanceWithin ? hit.multiplier : 1;
-  return [{ name: 'stance', value, effects: [] }];
-};

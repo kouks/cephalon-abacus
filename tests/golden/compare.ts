@@ -107,12 +107,15 @@ const compareProcs = ({ neverProcs = [] }: Observed, { attack }: Side) =>
 
 /**
  * The attack whose hits were read: the firing mode's, or a hit of a swing of its stance combo, its
- * first or the one of `hitsOf` (Exalted Blade's wave).
+ * first, the one `swingHit` counts to or the one of `hitsOf` (Exalted Blade's wave).
  */
-const attackOf = ({ swing, hitsOf }: Observed, { byAttack, attackId, stance }: Run['result']) => {
+const attackOf = (
+  { swing, swingHit = 1, hitsOf }: Observed,
+  { byAttack, attackId, stance }: Run['result'],
+) => {
   if (swing !== undefined) {
     const hits = stance?.swings[swing - 1]?.hits ?? [];
-    const hit = hits.find(({ attack }) => attack.attackId === hitsOf) ?? hits[0];
+    const hit = hits.find(({ attack }) => attack.attackId === hitsOf) ?? hits[swingHit - 1];
     return must(hit, `The scenario's stance combo has no swing ${String(swing)}`).attack;
   }
   const found = byAttack.find((attack) => attack.attackId === attackId);

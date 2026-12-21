@@ -1,6 +1,5 @@
 import type { BuiltAttack } from '@/build/buildAttack';
 import { isAbilityCombo, isHeavy } from '@/build/combo';
-import { stanceFactors } from '@/build/stanceHit';
 import type { ModdedStat } from '@/build/stats/moddedStat';
 import type { Factor } from '@/trace/hitTrace';
 
@@ -17,6 +16,7 @@ import { mergesMultishot } from './merged';
 import { layerFactors } from './factors/layerFactors';
 import { radialFalloffFactor } from './factors/radialFalloffFactor';
 import { rangeFactor } from './factors/rangeFactor';
+import { stanceFactors } from './factors/stanceFactor';
 import { damageFactors, vulnerabilityFactors } from './factors/typeFactors';
 import type { Target, TargetPart } from './target';
 
@@ -91,7 +91,7 @@ export const chainOf = (
   ...finalFactors(built.totals),
   ...comboFactors(built),
   ...sniperFactors(built),
-  ...stanceFactors(built.stance, built.attack, distance),
+  ...stanceFactors(built, distance),
   ...critFactors(crit),
   bodyPartFactor(built.totals, part),
   rangeFactor(reach, distance),

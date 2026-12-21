@@ -1,6 +1,5 @@
 import type { Attack } from '@abacus/data/schema/attack';
 import type { BodyPart } from '@abacus/data/schema/effect';
-import type { StanceHit } from '@abacus/data/schema/stance';
 
 import type { Assumptions } from '@/assumptions';
 import type { Patched } from '@/hooks/patchAttack';
@@ -10,6 +9,7 @@ import type { Carried } from '@/hooks/registry';
 
 import type { Composition } from './composition/composeDamage';
 import { momentOf } from './moment';
+import type { SwungHit } from './stanceHit';
 import { convertedBase, convertsAt } from './converts';
 import { switchesAt } from './conditionals';
 import type { Moment, Stacks } from './contributions';
@@ -60,7 +60,7 @@ export type BuiltAttack = {
   /** The build's switches, at the stacks it was built with (BIBLE §13). Absent: it has none. */
   readonly switches?: readonly Switched[];
   /** The stance hit it is (BIBLE §12). Absent: none, as an extra hit of its own type has. */
-  readonly stance?: StanceHit | undefined;
+  readonly stance?: SwungHit | undefined;
   /** What its effects that scale with what a hit meets add there (BIBLE §5, §13). Absent: none. */
   readonly atHit?: AtHit;
   /** How many status types the hit met, once it has met them. */
