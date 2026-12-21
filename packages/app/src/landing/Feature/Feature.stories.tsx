@@ -8,7 +8,7 @@ const meta = {
   title: 'Landing/Feature',
   component: Feature,
   args: {
-    title: 'Simulated fights',
+    title: 'DPS and time to kill, simulated',
     children:
       'A fight empties the magazine, reloads, stacks statuses and ticks their damage, second by second.',
     picture: <EmptyState title="A panel of the app">Each feature shows the app’s own.</EmptyState>,
