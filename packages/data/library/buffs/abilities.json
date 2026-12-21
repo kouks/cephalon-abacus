@@ -349,7 +349,7 @@
       "id": "redline",
       "name": "Redline (at full battery)",
       "source": "https://wiki.warframe.com/w/Redline",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.5.1",
       "kind": "buff",
       "compat": {
         "slots": ["primary", "secondary", "melee"]
@@ -358,7 +358,7 @@
         {
           "bucket": "fireRate",
           "op": "STACKING_MULTIPLY",
-          "value": 0.75,
+          "value": { "value": 0.75, "times": ["abilityDuration"] },
           "filter": {
             "attackTags": ["primary", "secondary"]
           }
@@ -366,7 +366,7 @@
         {
           "bucket": "fireRate",
           "op": "STACKING_MULTIPLY",
-          "value": 0.4,
+          "value": { "value": 0.4, "times": ["abilityDuration"] },
           "filter": {
             "attackTags": ["melee"]
           }
@@ -374,7 +374,7 @@
         {
           "bucket": "reload",
           "op": "STACKING_MULTIPLY",
-          "value": 0.5
+          "value": { "value": 0.5, "times": ["abilityDuration"] }
         }
       ]
     },

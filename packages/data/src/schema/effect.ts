@@ -17,8 +17,8 @@ export const bucketNameSchema = z
   .regex(/^[a-z][A-Za-z0-9-]*(?:\.[a-z][A-Za-z0-9-]*)*$/, 'Expected a bucket, e.g. "damage.base"');
 
 /**
- * What a value can scale with. `abilityRange` is the build's (Seek, ABA-606); `comboTier` the combo
- * multiplier minus 1; `stacksOf:<type>` the stacks of the status that type procs on the enemy the
+ * What a value can scale with. `abilityRange` is the build's (Seek, ABA-606), as `abilityDuration`
+ * is (Redline, T-121); `comboTier` the combo multiplier minus 1; `stacksOf:<type>` the stacks of the status that type procs on the enemy the
  * hit meets (Secondary Shiver's Cold); `health` to `maxEnergy` the build's `player`.
  */
 const variableSchema = z.union([
@@ -26,7 +26,7 @@ const variableSchema = z.union([
     'stack',
     'statusType',
     'comboTier',
-    ...(['abilityStrength', 'abilityRange'] as const),
+    ...(['abilityStrength', 'abilityRange', 'abilityDuration'] as const),
     'health',
     'armor',
     'shields',

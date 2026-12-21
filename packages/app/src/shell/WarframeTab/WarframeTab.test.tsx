@@ -6,7 +6,7 @@ import { library } from '@/testing/library';
 
 import { withMaxEnergy } from '@/conditions/warframeStats';
 
-import { type Build, DEFAULT_BUILDS } from '../builds';
+import { type Build, DEFAULT_BUILDS, withBuffs } from '../builds';
 import { WarframeTab } from './WarframeTab';
 
 const felarx = DEFAULT_BUILDS.builds[0];
@@ -168,6 +168,13 @@ it('has ability range and duration only where a module scales with them (ABA-642
   await userEvent.type(field('Ability duration'), '145{Enter}');
   expect(onChange.mock.lastCall?.[0].build.abilityDuration).toBe(1.45);
   expect(field('Ability range').value).toBe('100%');
+});
+
+it('has ability duration alone for Redline (T-121)', () => {
+  if (felarx === undefined) throw new Error('No default build');
+  renderTab(withBuffs(felarx, [{ moduleId: 'redline' }]));
+  expect(field('Ability duration').value).toBe('100%');
+  expect(screen.queryByRole('textbox', { name: 'Ability range' })).toBeNull();
 });
 
 it('has ability range alone for Seek (ABA-606)', () => {

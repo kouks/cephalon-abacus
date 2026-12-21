@@ -11,18 +11,19 @@ type Setup = {
   readonly weaponId?: string;
   readonly modules?: readonly string[];
   readonly abilityStrength?: number;
+  readonly abilityDuration?: number;
   readonly head?: boolean;
 };
 
 /** A rank 30 weapon's first attack, a Braton unless named, at a level 1 Lancer's body or head. */
-const attackOf = ({ weaponId = 'braton', modules = [], abilityStrength, head }: Setup) => {
+const attackOf = ({ weaponId = 'braton', modules = [], head, ...ability }: Setup) => {
   const parsed = scenarioSchema.parse({
     ...scenario,
     build: {
       ...scenario.build,
       weaponId,
       modules: modules.map((moduleId) => ({ moduleId })),
-      ...(abilityStrength === undefined ? {} : { abilityStrength }),
+      ...ability,
     },
     enemy: { ...scenario.enemy, id: 'lancer', level: 1 },
     aim: head === true ? { head: 1, body: 0 } : { head: 0, body: 1 },
@@ -48,11 +49,16 @@ const base = (setup: Setup) =>
 const gram = 'gram-prime';
 
 describe('ability buffs on fire rate and attack speed (ABA-347)', () => {
-  it('Redline at full battery: +75% fire rate, +40% attack speed, +50% reload', () => {
-    expect(gain(fireRate, { modules: ['redline'] })).toBeCloseTo(1.75, 9);
-    expect(gain(fireRate, { weaponId: gram, modules: ['redline'] })).toBeCloseTo(1.4, 9);
-    expect(gain(reloadSpeed, { modules: ['redline'] })).toBeCloseTo(1.5, 9);
-  });
+  it.each([1, 1.3])(
+    'Redline at full battery: +75%% fire rate, +40%% attack speed, +50%% reload, × %d duration (T-121)',
+    (abilityDuration) => {
+      const setup = { modules: ['redline'], abilityDuration, abilityStrength: 2 };
+      expect(gain(fireRate, setup)).toBeCloseTo(1 + 0.75 * abilityDuration, 9);
+      const melee = { ...setup, weaponId: gram };
+      expect(gain(fireRate, melee)).toBeCloseTo(1 + 0.4 * abilityDuration, 9);
+      expect(gain(reloadSpeed, setup)).toBeCloseTo(1 + 0.5 * abilityDuration, 9);
+    },
+  );
 
   it('Penance: +35% fire rate and attack speed, +70% reload, × strength', () => {
     const setup = { modules: ['penance'], abilityStrength: 1.3 };

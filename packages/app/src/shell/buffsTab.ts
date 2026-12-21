@@ -97,6 +97,7 @@ export const chipsOf = (props: ConditionsSectionProps, hit: HitTrace | undefined
         ),
       }),
       playerStrength: build.build.abilityStrength ?? 1,
+      playerDuration: build.build.abilityDuration ?? 1,
       onStrengthChange: (abilityStrength: number | undefined) => {
         const { moduleId, rank, element } = buff;
         replace(buff, { moduleId, ...defined({ rank, element, abilityStrength }) });

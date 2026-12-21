@@ -63,7 +63,9 @@ const ownEffectsOf = (weapon: Weapon, zoom: readonly Effect[], strength: number)
 const equippedIn = ({ build, enemy }: Scenario, library: Library, weapon: Weapon) => {
   const { modules, instances } = withEvolutions(build, weapon, library);
   const { abilityStrength: strength = 1, abilityRange: range = 1 } = build;
-  return equip([...instances, ...carriedBy(enemy, library)], { modules, strength, range });
+  const { abilityDuration: duration = 1 } = build;
+  const equipping = { modules, strength, range, duration };
+  return equip([...instances, ...carriedBy(enemy, library)], equipping);
 };
 
 type Checked = {

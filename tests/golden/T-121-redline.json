@@ -1,0 +1,185 @@
+{
+  "id": "T-121",
+  "question": "Does Redline's fire rate scale with strength or duration, and add to the mods?",
+  "bible": "§13",
+  "gameVersion": "45.0.5",
+  "reports": [
+    {
+      "on": "2026-12-21",
+      "words": "Game version: 45.0.5. All tests except Phase 1 were done at battery of 100%. Data format = Phase: Start time (70 bullets) - End time (0 bullets), Duration. All in seconds.\nNo redline: 1.396 - 4.604, 3.208\nRedline 100 strength: 3.194 - 5.472, 2.278\nRedline 130 strength: 1.493 - 3.736, 2.243\nRedline 130 duration: 1.896 - 3.938, 2.042"
+    }
+  ],
+  "notes": "Read by rho-94 in https://github.com/kouks/cephalon-abacus/issues/400, with a video (https://youtu.be/OLctORRCA4I), and confirmed by Pavel. The issue's setup: Simulacrum, AI paused, a rank 30 Afuris (70 rounds, 12.5 shots a second) with Gunslinger at rank 5 (+72%) at a level 100 Heavy Gunner's body, its trigger held through a full magazine, and Gauss's Redline at max rank. The times go from 70 rounds to 0, so 69 gaps, first shot to last. Redline adds +75% to Gunslinger: 69 / (12.5 x 2.47) = 2.235 s, where multiplying would give 1.834 s. 130% strength changes nothing, and 130% duration makes it +97.5%: 69 / (12.5 x 2.695) = 2.048 s, as the wiki's Ability Duration icon on it says. The 2.278 s at 100% is 0.043 s over, two to three frames at 60 a second, where the other three are within 0.008 s; the tolerance is 0.05 s for it, a quarter of the 0.19 s that duration makes. The wiki marks Redline's attack speed and reload speed with the same icon; the test read the fire rate alone.",
+  "tolerance": {
+    "seconds": 0.05
+  },
+  "cases": [
+    {
+      "name": "Gunslinger, no Redline",
+      "scenario": {
+        "build": {
+          "weaponId": "afuris",
+          "modules": [
+            {
+              "moduleId": "gunslinger"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "heavy-gunner",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "firing": [
+          {
+            "shots": 69,
+            "seconds": 3.208
+          }
+        ]
+      }
+    },
+    {
+      "name": "Redline",
+      "scenario": {
+        "build": {
+          "weaponId": "afuris",
+          "modules": [
+            {
+              "moduleId": "gunslinger"
+            },
+            {
+              "moduleId": "redline"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "heavy-gunner",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "firing": [
+          {
+            "shots": 69,
+            "seconds": 2.278
+          }
+        ]
+      }
+    },
+    {
+      "name": "Redline at 130% strength",
+      "scenario": {
+        "build": {
+          "weaponId": "afuris",
+          "modules": [
+            {
+              "moduleId": "gunslinger"
+            },
+            {
+              "moduleId": "redline"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "abilityStrength": 1.3
+        },
+        "enemy": {
+          "id": "heavy-gunner",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "firing": [
+          {
+            "shots": 69,
+            "seconds": 2.243
+          }
+        ]
+      }
+    },
+    {
+      "name": "Redline at 130% duration",
+      "scenario": {
+        "build": {
+          "weaponId": "afuris",
+          "modules": [
+            {
+              "moduleId": "gunslinger"
+            },
+            {
+              "moduleId": "redline"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "abilityDuration": 1.3
+        },
+        "enemy": {
+          "id": "heavy-gunner",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "firing": [
+          {
+            "shots": 69,
+            "seconds": 2.042
+          }
+        ]
+      }
+    }
+  ]
+}

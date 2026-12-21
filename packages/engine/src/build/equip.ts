@@ -16,8 +16,9 @@ export type Equipped = {
   /** Its rank, which some effects need (`fromRank`). */
   readonly rank: number;
   readonly strength: number;
-  /** The build's ability range (ABA-606). Absent: 100%. */
+  /** The build's ability range (ABA-606) and duration (T-121). Absent: 100%. */
   readonly range?: number;
+  readonly duration?: number;
   readonly element?: DamageType;
 };
 
@@ -41,19 +42,19 @@ type Equipping = {
   /** The build's ability strength, for modules that don't name their caster's. */
   readonly strength: number;
   readonly range?: number;
+  readonly duration?: number;
 };
 
 /** A module at its rank, with its caster's ability strength, or the build's, and its element. */
 const equippedOf = (
   module: Module,
   { element, abilityStrength }: ModuleInstance,
-  { rank, strength, range }: Omit<Equipping, 'modules'> & { readonly rank: number },
+  { strength, ...scale }: Omit<Equipping, 'modules'> & { readonly rank: number },
 ): Equipped => ({
+  ...scale,
   module,
-  share: rankShareOf(module, rank),
-  rank,
+  share: rankShareOf(module, scale.rank),
   strength: abilityStrength ?? strength,
-  ...(range === undefined ? {} : { range }),
   ...(element === undefined ? {} : { element }),
 });
 

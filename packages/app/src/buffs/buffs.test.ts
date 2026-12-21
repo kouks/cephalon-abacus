@@ -78,6 +78,13 @@ describe('givesOf, on a weapon', () => {
     expect(givesOf(gambit, 1, on('corecracker'))).toBe('+150% multishot');
   });
 
+  it('scales Redline with its caster’s duration, not strength (T-121)', () => {
+    const redline = moduleOf('redline');
+    expect(givesOf(redline, 1.3, on('braton'))).toBe('+75% fire rate');
+    expect(givesOf(redline, 1, { ...on('braton'), duration: 1.3 })).toBe('+97.5% fire rate');
+    expect(givesOf(redline, 1, { ...on('gram-prime'), duration: 1.3 })).toBe('+52% fire rate');
+  });
+
   it('says what reaches the weapon: Metronome’s melee damage on a sword', () => {
     expect(givesOf(moduleOf('metronome'), 1, on('braton'))).toBe('+30% multishot');
     expect(givesOf(moduleOf('metronome'), 1, on('gram-prime'))).toBe('+30% damage');
