@@ -4,9 +4,10 @@ import { checkBranch, checkHeader, fillScope, headerOf, ticketOf } from './rules
 
 const BRANCH = 'feat/aba-14-quantization';
 const DEPENDABOT = 'dependabot/npm_and_yarn/minor-and-patch-1a2b';
+const RELEASE = 'release/0.2.0';
 
 describe('checkBranch', () => {
-  it.each([BRANCH, 'fix/aba-22-armor-cap', 'build/aba-5-scaffold', DEPENDABOT])(
+  it.each([BRANCH, 'fix/aba-22-armor-cap', 'build/aba-5-scaffold', DEPENDABOT, RELEASE])(
     'accepts %s',
     (branch) => {
       expect(checkBranch(branch)).toEqual([]);
@@ -26,6 +27,8 @@ describe('checkBranch', () => {
     'feat/aba-14--quantization',
     'feat/xyz-14-quantization',
     'feature/aba-14-quantization',
+    'release/0.2',
+    'release/v0.2.0',
   ])('refuses "%s"', (branch) => {
     expect(checkBranch(branch)).toHaveLength(1);
   });
@@ -80,6 +83,13 @@ describe('checkHeader', () => {
     expect(checkHeader('chore(deps): bump the minor-and-patch group', DEPENDABOT)).toEqual([]);
     expect(checkHeader('chore(deps-dev): bump vite from 8.3.8 to 8.3.9', DEPENDABOT)).toEqual([]);
     expect(checkHeader('feat: add a thing', DEPENDABOT)).toHaveLength(1);
+  });
+
+  it('exempts only a release branch’s own chore(release) title, of its version', () => {
+    expect(checkHeader('chore(release): 0.2.0', RELEASE)).toEqual([]);
+    expect(checkHeader('chore(release): 0.3.0', RELEASE)).toHaveLength(1);
+    expect(checkHeader('chore(release): 0.2.0', BRANCH)).toHaveLength(1);
+    expect(checkHeader('feat: add a thing', RELEASE)).toHaveLength(1);
   });
 });
 
