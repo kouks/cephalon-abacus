@@ -231,7 +231,7 @@ Split long files by concern, extract helpers, and use early returns and lookup t
   - a `feat` bumps the minor, and anything else the patch;
   - `feat`, `fix` and `perf` summaries are the changelog's lines, so write them for a player.
 
-  1.0.0 is the public launch.
+  1.0.0 is the first release, the public launch.
 
 ## CI (GitHub Actions)
 
