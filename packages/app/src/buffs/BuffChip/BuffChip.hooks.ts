@@ -56,12 +56,12 @@ const strengthOf = ({ abilityStrength, playerStrength, onStrengthChange }: BuffC
  * Override where it scales, and the element's where its caster picks one.
  */
 export const useBuffChip = (props: BuffChipProps) => {
-  const { module, abilityStrength, playerStrength } = props;
+  const { module, abilityStrength, playerStrength, playerDuration: duration } = props;
   const strength = abilityStrength ?? playerStrength;
   const element = elementOf(props);
   const scales = scalesWithStrength(module);
   return {
-    gives: givesOf(module, strength, { element: props.element, tags: props.tags }),
+    gives: givesOf(module, strength, { element: props.element, tags: props.tags, duration }),
     element,
     hasControls:
       scales || element !== undefined || props.stacks !== undefined || props.reload !== undefined,

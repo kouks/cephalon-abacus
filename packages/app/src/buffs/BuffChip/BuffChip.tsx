@@ -19,6 +19,8 @@ export type BuffChipProps = {
   readonly abilityStrength?: number;
   /** The player's, which it takes without one of its own. */
   readonly playerStrength: number;
+  /** The player's ability duration, which Redline's bonuses scale with (T-121). Absent: 100%. */
+  readonly playerDuration?: number;
   /** A strength typed in or Override switched on, or none where it was cleared or switched off. */
   readonly onStrengthChange: (strength: number | undefined) => void;
   readonly onRemove: () => void;

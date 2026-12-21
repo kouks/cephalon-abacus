@@ -15,6 +15,8 @@ export type Scale = {
   readonly strength: number;
   /** The build's ability range, for a value that names it (Seek's punch through, ABA-606). */
   readonly range?: number;
+  /** The build's ability duration, the same way (Redline, T-121). */
+  readonly duration?: number;
   readonly rank?: number;
   readonly boost?: number;
   readonly shards?: Shards;
@@ -34,11 +36,15 @@ export const shardsIn = (modules: readonly Module[]): Shards => {
 
 /**
  * The shards a value counts: Violet's Electricity, more for each Crimson, Azure or Violet (its page),
- * and the ability range it takes: Seek's punch through (ABA-606).
+ * and the ability range or duration it takes: Seek's punch through (ABA-606), Redline (T-121).
  */
-const countIn = (times: readonly Variable[], { shards = new Map(), range = 1 }: Scale) =>
+const countIn = (
+  times: readonly Variable[],
+  { shards = new Map(), range = 1, duration = 1 }: Scale,
+) =>
   times.reduce((product, name) => {
     if (name === 'abilityRange') return product * range;
+    if (name === 'abilityDuration') return product * duration;
     return name.startsWith(SHARDS)
       ? product * (shards.get(name.slice(SHARDS.length)) ?? 0)
       : product;
@@ -56,10 +62,8 @@ const strengthIn = (shape: Shape, strength: number | undefined) => {
   return shaped ? { factor: 1, rest: { shape, strength } } : { factor: strength, rest: {} };
 };
 
-const FIXED: ReadonlySet<Variable> = new Set(['abilityStrength', 'abilityRange']);
-
-/** What a fight reads: not ability strength, range or shards, which the build fixes. */
-const isRead = (name: Variable) => !FIXED.has(name) && !name.startsWith(SHARDS);
+/** What a fight reads: not ability strength, range, duration or shards, which the build fixes. */
+const isRead = (name: Variable) => !name.startsWith('ability') && !name.startsWith(SHARDS);
 
 /** A source's effects at its scale. */
 export const collect = ({ id, name }: Source, effects: readonly Effect[], scale: Scale) =>

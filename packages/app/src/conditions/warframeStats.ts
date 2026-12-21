@@ -102,13 +102,15 @@ const STRENGTH: Ability = ['abilityStrength', 'Ability strength'];
 const RANGE: Ability = ['abilityRange', 'Ability range'];
 const DURATION: Ability = ['abilityDuration', 'Ability duration'];
 
-/** Contagion Cloud takes range and duration (ABA-642); Seek's punch through range (ABA-606). */
+/**
+ * Contagion Cloud takes range and duration (ABA-642), Seek's punch through range (ABA-606) and
+ * Redline duration (T-121).
+ */
 const readsOf = (module: Module): readonly Ability[] => {
   if (module.deathExplosion?.byAbility === true) return [RANGE, DURATION];
-  const ranged = module.effects.some(
-    ({ value }) => typeof value !== 'number' && value.times.includes('abilityRange'),
+  return [RANGE, DURATION].filter(([name]) =>
+    module.effects.some(({ value }) => typeof value !== 'number' && value.times.includes(name)),
   );
-  return ranged ? [RANGE] : [];
 };
 
 /** The range and duration a module in the build scales with, in that order. */
