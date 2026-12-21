@@ -22,7 +22,6 @@ jobs:
       - run: pnpm format:check
       - run: pnpm lint
       - run: pnpm typecheck
-      - run: pnpm test:coverage
       - run: pnpm test:golden
       - run: pnpm data:validate
       - run: pnpm build
@@ -30,6 +29,17 @@ jobs:
       # Shared runners are noisy, so a slow run doesn't fail the pull request.
       - run: pnpm bench
         continue-on-error: true
+
+  # The unit tests, then the engine's again with coverage, beside `checks`: together they came close to
+  # its 15 minutes on a slow runner (ABA-655).
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm test
+      - run: pnpm test:coverage
 
   # Whether a pull request changes the app, which is when e2e runs on it, and whether it changes what
   # the featured builds' numbers rest on: the engine, the library or the app.
@@ -94,10 +104,11 @@ jobs:
   # A pull request that changes the app gets a preview: a version uploaded, not deployed (ABA-174).
   # Forks and Dependabot get no secrets, so only this repository's own pull requests do.
   preview:
-    needs: [checks, changes]
+    needs: [checks, unit, changes]
     if: >-
       ${{ !cancelled() && github.event_name == 'pull_request'
-      && needs.checks.result == 'success' && needs.changes.outputs.app == 'true'
+      && needs.checks.result == 'success' && needs.unit.result == 'success'
+      && needs.changes.outputs.app == 'true'
       && github.event.pull_request.head.repo.full_name == github.repository
       && github.actor != 'dependabot[bot]' }}
     runs-on: ubuntu-latest
@@ -130,12 +141,12 @@ jobs:
 
   # A push to main that passes the checks goes live on Cloudflare Workers (ABA-172).
   deploy:
-    needs: [checks, e2e, featured]
+    needs: [checks, unit, e2e, featured]
     # Explicit results: `changes`, skipped on a push, would otherwise skip every job after it.
     if: >-
       ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main'
-      && needs.checks.result == 'success' && needs.e2e.result == 'success'
-      && needs.featured.result == 'success' }}
+      && needs.checks.result == 'success' && needs.unit.result == 'success'
+      && needs.e2e.result == 'success' && needs.featured.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     concurrency:

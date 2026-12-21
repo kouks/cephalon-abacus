@@ -50,7 +50,7 @@ pnpm lint                 # ESLint, zero warnings allowed
 pnpm format               # Prettier write  (format:check in CI)
 pnpm typecheck            # tsc -b across the workspace, tools last
 pnpm test                 # Vitest: unit and property tests in every package, plus tools (not golden or featured)
-pnpm test:coverage        # …with coverage; fails if packages/engine drops below 90% (what CI runs)
+pnpm test:coverage        # the engine's tests again, with coverage; fails if packages/engine drops below 90%
 pnpm test:golden          # the in-game fixtures in tests/golden, through the public engine API
 pnpm test:e2e             # Playwright and axe against the built app, desktop and phone (`pnpm exec playwright install chromium` once)
 pnpm data:validate        # load the whole library; fails on any error or a missing source or gameVersion
@@ -184,7 +184,7 @@ Split long files by concern, extract helpers, and use early returns and lookup t
 
 ## Testing
 
-- **Vitest**, one project per package plus `tools`. Pure logic gets thorough unit tests. Coverage of `packages/engine` must stay at or above 90%.
+- **Vitest**, one project per package plus `tools`. Pure logic gets thorough unit tests. Coverage of `packages/engine`, from its own tests, must stay at or above 90%. The test files of every package but the app share a worker's modules (`isolate: false`, ABA-655), so a test mustn't leave module state behind for the next file.
 - **Every worked example in the BIBLE is a unit test**, named after it (`gram crit chance at 7x combo is 69%`).
 - **Property tests** (fast-check): the Monte Carlo mean converges to the expected value; damage is never negative; a module with only positive effects never lowers expected damage, except documented traps (Acuity locks multishot; an element can re-pair the others).
 - **Golden fixtures** run through the public API on every pull request (`tests/golden/CLAUDE.md`). A mismatch prints the hit's factors, and what each would have to be to explain the reported number on its own. What a fixture covers needs no test elsewhere.
@@ -212,10 +212,10 @@ Split long files by concern, extract helpers, and use early returns and lookup t
 
 ## CI (GitHub Actions)
 
-- `.github/workflows/ci.yml`, on every pull request and push to `main`: `checks` (format, lint, typecheck, unit tests with coverage, golden fixtures, `data:validate`, build, Storybook's build, and `pnpm bench`, which can't fail it) and `e2e` (Playwright's Chromium, `pnpm test:e2e`). `e2e` runs on every push to `main`, and on a pull request only where it changes the app (`packages/app/`, `tests/e2e/`, `playwright.config.ts` or `pnpm-lock.yaml`, as the `changes` job finds); skipped, it counts as passed, so it can be a required check. A failed e2e run uploads the Playwright report and traces.
+- `.github/workflows/ci.yml`, on every pull request and push to `main`: `checks` (format, lint, typecheck, golden fixtures, `data:validate`, build, Storybook's build, and `pnpm bench`, which can't fail it), `unit` (the unit tests, then the engine's again with coverage, ABA-655) and `e2e` (Playwright's Chromium, `pnpm test:e2e`). `e2e` runs on every push to `main`, and on a pull request only where it changes the app (`packages/app/`, `tests/e2e/`, `playwright.config.ts` or `pnpm-lock.yaml`, as the `changes` job finds); skipped, it counts as passed, so it can be a required check. A failed e2e run uploads the Playwright report and traces.
 - `featured`, in the same workflow: `pnpm featured:check`, the landing page's featured builds against what the engine and library give their links now (ABA-497). Each link fights its own runs on the main thread, about 45 s for 200, too slow for `pnpm test`, so it is a Vitest project of its own, out of `test` and `test:coverage`. It runs on every push to `main`, and on a pull request where the engine, the library or the app changes (`packages/engine/`, `packages/data/`, `packages/app/`, `vitest.config.ts` or `pnpm-lock.yaml`, as `changes` finds); skipped, it counts as passed.
-- `preview`, in the same workflow, on a pull request that changes the app, after `checks`, from this repository alone (forks and Dependabot get no secrets): `pnpm app:preview pr-<number>`, a version uploaded but not deployed, at a workers.dev preview address it puts in one comment on the pull request and keeps up to date (ABA-174). Not a required check: Cloudflare being down mustn't block a merge.
-- `deploy`, in the same workflow, after `checks`, `e2e` and `featured` on a push to `main` alone: `pnpm app:deploy`, with the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (ABA-172). `wrangler.jsonc` sits at the root, since the build runs across the workspace: the Worker serves `packages/app/dist` with single-page-app fallback, at its custom domain, abacus.idalon.com. Cloudflare's own Git builds stay off, so only CI deploys.
+- `preview`, in the same workflow, on a pull request that changes the app, after `checks` and `unit`, from this repository alone (forks and Dependabot get no secrets): `pnpm app:preview pr-<number>`, a version uploaded but not deployed, at a workers.dev preview address it puts in one comment on the pull request and keeps up to date (ABA-174). Not a required check: Cloudflare being down mustn't block a merge.
+- `deploy`, in the same workflow, after `checks`, `unit`, `e2e` and `featured` on a push to `main` alone: `pnpm app:deploy`, with the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (ABA-172). `wrangler.jsonc` sits at the root, since the build runs across the workspace: the Worker serves `packages/app/dist` with single-page-app fallback, at its custom domain, abacus.idalon.com. Cloudflare's own Git builds stay off, so only CI deploys.
 - `.github/workflows/pull-request-title.yml` checks the title and its ticket ID against the branch.
 - `.github/workflows/audit.yml`: `pnpm deps:audit` on pull requests, pushes to `main` and weekly. Fails on high or critical.
 - **Dependabot** (`.github/dependabot.yml`): npm, weekly, minor and patch only, grouped into one pull request, and only for releases a week old. Majors are done by hand (TypeScript stays `~6.0`).

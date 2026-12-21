@@ -29,7 +29,7 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc -b",
     "test": "vitest run --project '!golden' --project '!featured'",
-    "test:coverage": "vitest run --project '!golden' --project '!featured' --coverage",
+    "test:coverage": "vitest run --project engine --coverage",
     "test:golden": "vitest run --project golden",
     "test:e2e": "playwright test",
     "storybook": "pnpm --filter @abacus/app storybook",
