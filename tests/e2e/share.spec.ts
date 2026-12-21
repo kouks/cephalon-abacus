@@ -10,6 +10,8 @@ const dpsOn = (page: Page) =>
     .locator('dt', { hasText: /^DPS$/ })
     .locator('xpath=following-sibling::dd[1]');
 
+const NOTHING_KEPT = { cookies: [], origins: [] };
+
 /** 200 Monte Carlo runs take several seconds in the Worker on a slow CI runner. */
 const RUNS_DONE = { timeout: 30_000 };
 
@@ -42,7 +44,8 @@ test('a shared link opens the same builds and results in a fresh browser', async
   const link = String(await page.evaluate('navigator.clipboard.readText()'));
   expect(link).toMatch(/\/share#3\.[\w-]+$/);
 
-  const fresh = await (await browser.newContext()).newPage();
+  // It keeps nothing, the answer to the tutorial's offer neither.
+  const fresh = await (await browser.newContext({ storageState: NOTHING_KEPT })).newPage();
   await fresh.goto(link);
   await expect(fresh).toHaveURL(/\/build$/);
   await expect(
@@ -51,5 +54,5 @@ test('a shared link opens the same builds and results in a fresh browser', async
   await expect(fresh.getByRole('radio', { name: 'Expected value' })).toBeChecked();
   await expect(dpsOn(fresh)).toHaveText(dps ?? 'no DPS read');
   // Who came for someone's build isn't offered the tutorial (ABA-627).
-  await expect(fresh.getByRole('region', { name: 'Tutorial' })).toBeHidden();
+  await expect(fresh.getByRole('dialog', { name: 'Tutorial' })).toBeHidden();
 });

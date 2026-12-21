@@ -23,7 +23,26 @@ export type DialogProps = {
   readonly size?: 'md' | 'wide' | 'lg' | 'xl';
   /** Its body edge to edge, with no padding, for what draws its own: the target dialog's columns. */
   readonly isFlush?: boolean;
+  /** Whether a press outside closes it too: not where it asks what mustn't be answered by a slip. */
+  readonly isDismissable?: boolean;
 };
+
+type HeadProps = Pick<DialogProps, 'title' | 'tools'> & {
+  readonly detail: string | undefined;
+  readonly onClose: () => void;
+};
+
+/** Its title, what it is of beside it, and the buttons at its end, the one that closes it last. */
+const Head = ({ title, detail, tools, onClose }: HeadProps) => (
+  <header className={styles.header}>
+    <Heading slot="title" className={detail === undefined ? styles.title : styles.named}>
+      {title}
+    </Heading>
+    {detail !== undefined && <p className={styles.detail}>{detail}</p>}
+    {tools}
+    <Button icon="close" label="Close" variant="ghost" onPress={onClose} />
+  </header>
+);
 
 /** Its buttons, the one that finishes it last, and before them what went wrong. */
 const Foot = ({ actions, footNote }: Pick<DialogProps, 'actions' | 'footNote'>) => (
@@ -35,7 +54,7 @@ const Foot = ({ actions, footNote }: Pick<DialogProps, 'actions' | 'footNote'>) 
 
 /**
  * A task on top of the screen. Focus moves into it and stays there; Escape, the close button or a
- * click outside closes it, and focus goes back to what opened it.
+ * click outside, unless it says not, closes it, and focus goes back to what opened it.
  */
 export const Dialog = ({
   title,
@@ -48,25 +67,19 @@ export const Dialog = ({
   footNote,
   size = 'md',
   isFlush = false,
+  isDismissable = true,
 }: DialogProps) => (
   <ModalOverlay
     className={styles.overlay}
     isOpen={isOpen}
     onOpenChange={onOpenChange}
-    isDismissable
+    isDismissable={isDismissable}
   >
     <Modal className={styles.modals[size]}>
       <AriaDialog className={styles.dialog}>
         {({ close }) => (
           <>
-            <header className={styles.header}>
-              <Heading slot="title" className={detail === undefined ? styles.title : styles.named}>
-                {title}
-              </Heading>
-              {detail !== undefined && <p className={styles.detail}>{detail}</p>}
-              {tools}
-              <Button icon="close" label="Close" variant="ghost" onPress={close} />
-            </header>
+            <Head title={title} detail={detail} tools={tools} onClose={close} />
             <div className={isFlush ? styles.flush : styles.body}>{children}</div>
             {(actions !== undefined || footNote !== undefined) && (
               <Foot actions={actions} footNote={footNote} />

@@ -1,9 +1,10 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 
 import { Button } from '../Button/Button';
+import { defined } from '../props';
 import { Dialog } from './Dialog';
 
 const Opener = () => {
@@ -43,4 +44,18 @@ it('closes with its close button', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Change target' }));
   await userEvent.click(screen.getByRole('button', { name: 'Close' }));
   expect(screen.queryByRole('dialog')).toBeNull();
+});
+
+it.each([
+  ['closes', undefined, 1],
+  ['stays, where it isn’t dismissable,', false, 0],
+])('%s on a press outside', async (_, isDismissable, times) => {
+  const onOpenChange = vi.fn();
+  render(
+    <Dialog title="Target" isOpen onOpenChange={onOpenChange} {...defined({ isDismissable })}>
+      Its body
+    </Dialog>,
+  );
+  await userEvent.click(document.body);
+  expect(onOpenChange).toHaveBeenCalledTimes(times);
 });

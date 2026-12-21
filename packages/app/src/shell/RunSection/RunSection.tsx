@@ -130,6 +130,7 @@ export const RunSection = ({ reply, ...props }: RunSectionProps) => {
       aria-label="Target and run"
       className={styles.section}
       style={run.style}
+      data-tutorial="band"
     >
       <Target {...props} run={run} />
       <div className={styles.run}>

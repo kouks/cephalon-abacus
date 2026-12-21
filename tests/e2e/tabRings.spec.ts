@@ -27,7 +27,7 @@ test('a ring on a dialog’s tab is whole, the tutorial’s and the keyboard’s
 }) => {
   await page.goto('/build');
   const bar = page.getByRole('region', { name: 'Tutorial' });
-  await bar.getByRole('button', { name: 'Start' }).click();
+  await page.getByRole('button', { name: 'Tutorial' }).click();
   for (let step = 1; step < 6; step += 1)
     await bar.getByRole('button', { name: /^(Skip step|Next)$/ }).click();
   await expect(bar.getByRole('heading', { name: 'Set a conditional' })).toBeVisible();
