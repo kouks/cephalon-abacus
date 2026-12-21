@@ -372,6 +372,107 @@
       "fields": {
         "role": "heavy"
       }
+    },
+    {
+      "enemy": "alliance-clotholyst",
+      "reason": "The Drowner Clotholyst's stats, so its head and its role too: a Drowner's head is 3x with the headcrit, as most Sentients' are (the Enemy Body Parts page; Pavel, ABA-647).",
+      "fields": {
+        "bodyParts": [
+          { "id": "body", "multiplier": 1 },
+          { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+        ],
+        "role": "heavy"
+      }
+    },
+    {
+      "enemy": "drowner-clotholyst",
+      "reason": "Role: the Drowners' one heavy unit (the wiki's FornaxDrownersNav), as BIBLE §18's heavies; its Type gives Melee.",
+      "fields": { "role": "heavy" }
+    },
+    {
+      "enemy": "drowner-vomvalyst",
+      "reason": "No head, as the parts table gives the Eidolon Vomvalyst none (Pavel, ABA-647).",
+      "fields": { "bodyParts": [{ "id": "body", "multiplier": 1 }] }
+    },
+    {
+      "enemy": "hokra-ruuv",
+      "reason": "A Hokra Brother, a boss (the wiki's Fornax Drowners page) in the Acolytes' place on Tau's Steel Path. Its head is 3x with the headcrit, as every Drowner's (Pavel, ABA-647).",
+      "fields": {
+        "bodyParts": [
+          { "id": "body", "multiplier": 1 },
+          { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+        ],
+        "statusCaps": { "cold": 4 },
+        "flags": ["boss"],
+        "role": "heavy"
+      }
+    },
+    {
+      "enemy": "hokra-skoth",
+      "reason": "A Hokra Brother, a boss (the wiki's Fornax Drowners page) in the Acolytes' place on Tau's Steel Path. Its head is 3x with the headcrit, as every Drowner's (Pavel, ABA-647).",
+      "fields": {
+        "bodyParts": [
+          { "id": "body", "multiplier": 1 },
+          { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+        ],
+        "statusCaps": { "cold": 4 },
+        "flags": ["boss"],
+        "role": "heavy"
+      }
+    },
+    {
+      "enemy": "hokra-sten",
+      "reason": "A Hokra Brother, a boss (the wiki's Fornax Drowners page) in the Acolytes' place on Tau's Steel Path. Its head is 3x with the headcrit, as every Drowner's (Pavel, ABA-647).",
+      "fields": {
+        "bodyParts": [
+          { "id": "body", "multiplier": 1 },
+          { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+        ],
+        "statusCaps": { "cold": 4 },
+        "flags": ["boss"],
+        "role": "heavy"
+      }
+    },
+    {
+      "enemy": "hokra-vekk",
+      "reason": "A Hokra Brother, a boss (the wiki's Fornax Drowners page) in the Acolytes' place on Tau's Steel Path. Its head is 3x with the headcrit, as every Drowner's (Pavel, ABA-647).",
+      "fields": {
+        "bodyParts": [
+          { "id": "body", "multiplier": 1 },
+          { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+        ],
+        "statusCaps": { "cold": 4 },
+        "flags": ["boss"],
+        "role": "heavy"
+      }
+    },
+    {
+      "enemy": "hokra-zef",
+      "reason": "A Hokra Brother, a boss (the wiki's Fornax Drowners page) in the Acolytes' place on Tau's Steel Path. Its head is 3x with the headcrit, as every Drowner's (Pavel, ABA-647).",
+      "fields": {
+        "bodyParts": [
+          { "id": "body", "multiplier": 1 },
+          { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+        ],
+        "statusCaps": { "cold": 4 },
+        "flags": ["boss"],
+        "role": "heavy"
+      }
+    },
+    {
+      "enemy": "sump-captor",
+      "reason": "Role: one of the Sump's heavy units (the wiki's SumpDazannahNav), as BIBLE §18's heavies; its Type gives Ranged.",
+      "fields": { "role": "heavy" }
+    },
+    {
+      "enemy": "sump-marauder",
+      "reason": "Role: one of the Sump's heavy units (the wiki's SumpDazannahNav), as BIBLE §18's heavies; its Type gives Melee.",
+      "fields": { "role": "heavy" }
+    },
+    {
+      "enemy": "support-drone",
+      "reason": "A drone among the Sump's Dax: no source gives it a head.",
+      "fields": { "bodyParts": [{ "id": "body", "multiplier": 1 }] }
     }
   ],
   "additions": [
@@ -631,6 +732,90 @@
             "headcrit": 2
           }
         ]
+      }
+    },
+    {
+      "enemy": "drowner-aerofolis-eximus",
+      "from": "drowner-aerofolis",
+      "reason": "Its Eximus, which the wiki's Codex page lists and its enemy data has no EximusHealth for: it grows from its own stats, as every Eximus does (Enemy Level Scaling), with an Eximus's 12 Overguard (ABA-647).",
+      "fields": {
+        "name": "Drowner Aerofolis Eximus",
+        "uniqueName": null,
+        "baseOverguard": 12,
+        "flags": ["eximus"],
+        "role": "eximus"
+      }
+    },
+    {
+      "enemy": "drowner-aeroglabe-eximus",
+      "from": "drowner-aeroglabe",
+      "reason": "Its Eximus, which the wiki's Codex page lists and its enemy data has no EximusHealth for: it grows from its own stats, as every Eximus does (Enemy Level Scaling), with an Eximus's 12 Overguard (ABA-647).",
+      "fields": {
+        "name": "Drowner Aeroglabe Eximus",
+        "uniqueName": null,
+        "baseOverguard": 12,
+        "flags": ["eximus"],
+        "role": "eximus"
+      }
+    },
+    {
+      "enemy": "drowner-aerospira-eximus",
+      "from": "drowner-aerospira",
+      "reason": "Its Eximus, which the wiki's Codex page lists and its enemy data has no EximusHealth for: it grows from its own stats, as every Eximus does (Enemy Level Scaling), with an Eximus's 12 Overguard (ABA-647).",
+      "fields": {
+        "name": "Drowner Aerospira Eximus",
+        "uniqueName": null,
+        "baseOverguard": 12,
+        "flags": ["eximus"],
+        "role": "eximus"
+      }
+    },
+    {
+      "enemy": "drowner-soldato-eximus",
+      "from": "drowner-soldato",
+      "reason": "Its Eximus, which the wiki's Codex page lists and its enemy data has no EximusHealth for: it grows from its own stats, as every Eximus does (Enemy Level Scaling), with an Eximus's 12 Overguard (ABA-647).",
+      "fields": {
+        "name": "Drowner Soldato Eximus",
+        "uniqueName": null,
+        "baseOverguard": 12,
+        "flags": ["eximus"],
+        "role": "eximus"
+      }
+    },
+    {
+      "enemy": "drowner-stevidact-eximus",
+      "from": "drowner-stevidact",
+      "reason": "Its Eximus, which the wiki's Codex page lists and its enemy data has no EximusHealth for: it grows from its own stats, as every Eximus does (Enemy Level Scaling), with an Eximus's 12 Overguard (ABA-647).",
+      "fields": {
+        "name": "Drowner Stevidact Eximus",
+        "uniqueName": null,
+        "baseOverguard": 12,
+        "flags": ["eximus"],
+        "role": "eximus"
+      }
+    },
+    {
+      "enemy": "drowner-summulyst-eximus",
+      "from": "drowner-summulyst",
+      "reason": "Its Eximus, which the wiki's Codex page lists and its enemy data has no EximusHealth for: it grows from its own stats, as every Eximus does (Enemy Level Scaling), with an Eximus's 12 Overguard (ABA-647).",
+      "fields": {
+        "name": "Drowner Summulyst Eximus",
+        "uniqueName": null,
+        "baseOverguard": 12,
+        "flags": ["eximus"],
+        "role": "eximus"
+      }
+    },
+    {
+      "enemy": "sump-feldsher-eximus",
+      "from": "sump-feldsher",
+      "reason": "Its Eximus, which the wiki's Codex page lists and its enemy data has no EximusHealth for: it grows from its own stats, as every Eximus does (Enemy Level Scaling), with an Eximus's 12 Overguard (ABA-647).",
+      "fields": {
+        "name": "Sump Feldsher Eximus",
+        "uniqueName": null,
+        "baseOverguard": 12,
+        "flags": ["eximus"],
+        "role": "eximus"
       }
     }
   ]

@@ -20,11 +20,13 @@ export const FACTIONS: Readonly<Record<string, string>> = {
   Anarchs: 'anarchs',
   Narmer: 'narmer',
   Zariman: 'zariman',
+  'Sump Dazannah': 'sump-dazannah',
+  'Fornax Drowners': 'fornax-drowners',
 };
 
 /**
  * Its `Faction`: whose curves its stats grow along (scaling.json). A faction with no curve of its own
- * (Stalker, the Thrax's Unknown) scales on the default ones, `unaffiliated` (Module:Enemies/infobox).
+ * (Stalker, the Thrax's Unknown, Tau's two) scales on the default ones, `unaffiliated` (Module:Enemies/infobox).
  */
 export const PROFILES: Readonly<Record<string, string>> = {
   Grineer: 'grineer',
@@ -40,6 +42,8 @@ export const PROFILES: Readonly<Record<string, string>> = {
   Techrot: 'techrot',
   Scaldra: 'scaldra',
   Anarchs: 'anarchs',
+  'Sump Dazannah': 'unaffiliated',
+  'Fornax Drowners': 'unaffiliated',
   Unknown: 'unaffiliated',
 };
 
@@ -67,6 +71,13 @@ export const HEADCRIT_FACTIONS: ReadonlySet<string> = new Set([
   'scaldra',
 ]);
 
+/**
+ * The factions the table lists none of, whose units in the Simulacrum have their kin's heads, 3x with
+ * the headcrit (ABA-647): the Sump are Anarchs' descendants, whose heads all have both, and the
+ * Drowners are Sentients, whose heads are 3x and "most can be headcrit" (Enemy Body Parts; Pavel).
+ */
+export const KIN_HEADED: ReadonlySet<string> = new Set(['sump-dazannah', 'fornax-drowners']);
+
 /** "Stats apply to all variants … including Corrupted and Narmer versions" (Enemy Body Parts). */
 export const VARIANT_PREFIXES: readonly string[] = ['Corrupted ', 'Narmer '];
 
@@ -85,3 +96,9 @@ export const ADAPTATION = {
   ],
   ignores: ['true', 'finisher', 'cinematic'],
 } as const;
+
+/**
+ * The Drowners that adapt too: of these Sentients, "the only exception are the members of the Hokra
+ * Brothers" (the Fornax Drowners page).
+ */
+export const ADAPTING_KIN = /^Hokra-/;

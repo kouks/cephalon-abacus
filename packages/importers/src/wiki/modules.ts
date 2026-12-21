@@ -13,6 +13,8 @@ export const ENEMY_PARTITIONS = [
   'techrot',
   'scaldra',
   'anarchs',
+  'sumpdazannah',
+  'fornaxdrowners',
   'unaffiliated',
 ] as const;
 

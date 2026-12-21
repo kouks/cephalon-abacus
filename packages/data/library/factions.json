@@ -164,6 +164,29 @@
       }
     },
     {
+      "id": "sump-dazannah",
+      "name": "Sump Dazannah",
+      "source": "https://wiki.warframe.com/w/Sump_Dazannah",
+      "gameVersion": "45.0.5.1",
+      "damageProfile": {
+        "impact": 1.5,
+        "tau": 1.5,
+        "radiation": 0.5
+      }
+    },
+    {
+      "id": "fornax-drowners",
+      "name": "Fornax Drowners",
+      "source": "https://wiki.warframe.com/w/Fornax_Drowners",
+      "gameVersion": "45.0.5.1",
+      "damageProfile": {
+        "cold": 1.5,
+        "electricity": 1.5,
+        "toxin": 0.5
+      },
+      "factionModGroup": "sentient"
+    },
+    {
       "id": "stalker",
       "name": "Stalker",
       "source": "https://wiki.warframe.com/w/Acolytes",

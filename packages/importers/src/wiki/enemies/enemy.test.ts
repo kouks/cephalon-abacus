@@ -44,6 +44,36 @@ describe('an enemy the parts table doesn’t list (ABA-162)', () => {
   });
 });
 
+describe('Tau’s enemies, none of whom the parts table lists (ABA-647)', () => {
+  const tau = (name: string, faction: string, general = {}) => {
+    const notes: Note[] = [];
+    const entry = entryOf(faction, []);
+    const enemy = enemyOf(
+      { ...entry, General: { ...entry.General, Name: name, ...general } },
+      { notes: notesFor(name, notes), gameVersion: '45.0.5.1', table: new Map(), key: name },
+    );
+    return { enemy, notes };
+  };
+
+  it.each([
+    ['Drowner Soldato', 'Fornax Drowners', 'fornax-drowners'],
+    ['Sump Bushi', 'Sump Dazannah', 'sump-dazannah'],
+  ])('gives %s its kin’s head, and no adaptation', (name, word, faction) => {
+    const { enemy, notes } = tau(name, word);
+    expect(enemy).toMatchObject({ faction, scalingProfile: 'unaffiliated' });
+    expect(enemy.bodyParts[1]).toMatchObject({ id: 'head', multiplier: 3, headcrit: 2 });
+    expect(enemy).not.toHaveProperty('adaptation');
+    expect(notes).toEqual([]);
+  });
+
+  it('leaves the head of one the Simulacrum hasn’t to a person, and has the Hokra adapt', () => {
+    const { enemy, notes } = tau('Hokra-Ruuv', 'Fornax Drowners', { ExcludedFromSimulacrum: true });
+    expect(enemy.bodyParts).toEqual([{ id: 'body', multiplier: 1 }]);
+    expect(notes.map(({ field }) => field)).toEqual(['bodyParts']);
+    expect(enemy).toHaveProperty('adaptation');
+  });
+});
+
 describe('an enemy’s role (ABA-564)', () => {
   it.each([
     ['Ranged', 'fodder'],

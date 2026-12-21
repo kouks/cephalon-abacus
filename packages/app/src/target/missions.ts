@@ -56,17 +56,52 @@ const VOID_CASCADE: Mission = {
   },
 };
 
-/** The missions a group can start from, Steel Path's levels 100 higher. */
-export const MISSIONS: readonly Mission[] = [
-  VOID_CASCADE,
-  {
-    ...VOID_CASCADE,
-    id: 'void-cascade-sp',
-    name: 'Void Cascade, Steel Path',
-    level: 153,
-    steelPath: true,
+/**
+ * Lastbloom Lounge to Elder Rustgarden on Fornax, level 70 to 75, as a phase's hit squad comes: four
+ * Eximus (Pavel) of any kind. Clotholysts keep to the Lounge and Raknolysts to the Rustgarden (their
+ * Codex entries); who else comes, and how many, no source says.
+ */
+const MAYHEM: Mission = {
+  id: 'mayhem',
+  name: 'Mayhem',
+  source: 'https://wiki.warframe.com/w/Mayhem',
+  level: 73,
+  steelPath: false,
+  group: {
+    formation: 'packs',
+    count: 24,
+    roster: [
+      estimate({ id: 'drowner-clotholyst-eximus', count: 1 }),
+      estimate({ id: 'drowner-raknolyst-eximus', count: 1 }),
+      estimate({ id: 'drowner-alkonost-eximus', count: 1 }),
+      estimate({ id: 'drowner-soldato-eximus', count: 1 }),
+      estimate({ id: 'drowner-soldato', share: 0.35 }),
+      estimate({ id: 'drowner-brachiolyst', share: 0.15 }),
+      estimate({ id: 'drowner-clotholyst', share: 0.1 }),
+      estimate({ id: 'drowner-raknolyst', share: 0.1 }),
+      estimate({ id: 'drowner-summulyst', share: 0.1 }),
+      estimate({ id: 'drowner-stevidact', share: 0.1 }),
+      estimate({ id: 'drowner-alkonost', share: 0.05 }),
+      estimate({ id: 'drowner-aeroglabe', share: 0.05 }),
+    ],
+    targeting: { rule: 'density', radius: 5 },
   },
-];
+};
+
+/** A mission on the Steel Path, its level 100 higher. */
+const onSteelPath = (mission: Mission): Mission => ({
+  ...mission,
+  id: `${mission.id}-sp`,
+  name: `${mission.name}, Steel Path`,
+  level: mission.level + 100,
+  steelPath: true,
+});
+
+/** The missions a group can start from, each on the Steel Path too. */
+export const MISSIONS: readonly Mission[] = [VOID_CASCADE, MAYHEM].flatMap((mission) => [
+  mission,
+  onSteelPath(mission),
+]);
 
 /** A mission's group as a scenario holds it: what is an estimate is the picker's to say. */
 const formedOf = ({ group }: Mission): Formed => ({
