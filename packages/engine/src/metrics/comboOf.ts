@@ -3,7 +3,7 @@ import type { ComboInput, Stance, StanceHit } from '@abacus/data/schema/stance';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { Loadout } from '@/build/loadout';
-import type { SwungHit } from '@/build/stanceHit';
+import { swungTogether, type SwungHit } from '@/build/stanceHit';
 import type { Warning } from '@/build/types';
 
 import { firingModes } from './firingModes';
@@ -80,6 +80,12 @@ const settingOff = (combo: Combo, { melee }: Weapon): Combo => {
   };
 };
 
+/** The combo with the hits of each swing marked where it has several (`swungTogether`). */
+const together = (combo: Combo): Combo => ({
+  ...combo,
+  swings: combo.swings.map((each) => ({ ...each, hits: swungTogether(each.hits) })),
+});
+
 /** The combo the scenario asks for, the weapon's own where it has one, or why there is none. */
 export const comboOf = (asked: Asked, loadout: Loadout) => {
   const { library, weapon } = loadout;
@@ -95,7 +101,7 @@ export const comboOf = (asked: Asked, loadout: Loadout) => {
     ownCombo(loadout, asked.combo) ?? stance.combos.find(({ input }) => input === asked.combo);
   return combo === undefined
     ? { warnings: [{ code: 'noStanceCombo', stanceId, combo: asked.combo } as const] }
-    : { combo: settingOff(combo, weapon), warnings: [] };
+    : { combo: settingOff(together(combo), weapon), warnings: [] };
 };
 
 /**

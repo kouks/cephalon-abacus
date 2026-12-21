@@ -56,6 +56,8 @@ const observedSchema = object({
   hitsOf: slugSchema.exactOptional(),
   /** The swing of the scenario's stance combo, from 1, whose first hit or hit of `hitsOf` they are. */
   swing: positiveInt.exactOptional(),
+  /** Which of the swing's hits they are, from 1, in the stance's order (T-104). Absent: the first. */
+  swingHit: positiveInt.exactOptional(),
   /** The hits read are those that Attrition multiplied (BIBLE §14). Absent: those it didn't. */
   boosted: z.literal(true).exactOptional(),
   /** The hits read are of the explosions aimed at a head that took headshot bonuses (T-102). Absent: the others. */

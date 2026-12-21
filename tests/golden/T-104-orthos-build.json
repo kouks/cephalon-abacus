@@ -1,0 +1,507 @@
+{
+  "id": "T-104",
+  "question": "What do an Orthos build's swings and ticks show with Condition Overload and Galvanized Elementalist?",
+  "bible": "§12",
+  "gameVersion": "45.0.5.1",
+  "reports": [
+    {
+      "on": "2026-12-21",
+      "words": "Phase | Hits: number, colour, icons before | Toxin ticks | Slash ticks\n1 at 1x | 1860 white toxin, 2422 white slash, 4844 white, 2983 white, 2983 white toxin, 4844 white, 2983 white toxin, 2983 white toxin, 4844 white impact | 4 toxin icons | 1 slash icon - dot numbers are 2373x3, 1480, 509 - unsure which is which\n2 at 3x | 7789 yellow, 5581 white impact, 107573 yellow toxin - enemy died | - | -\nOrthos prime, 45.0.5.1"
+    },
+    {
+      "on": "2026-12-21",
+      "words": "Phase 2: no heavy - maybe headshot? The second swing showed two numbers."
+    }
+  ],
+  "notes": "Read by Pavel in https://github.com/kouks/cephalon-abacus/issues/274, with the setup it asked for: Simulacrum, AI paused, Steel Path off, a level 200 Infested Runner at melee range, Orthos Prime at rank 30 with Bleeding Willow and the eight mods at max rank, no arcane, no kills before, the neutral combo. A word beside a number is the status that hit inflicted, which the ones after it count: 2,422 meets Toxin alone, and all after it Toxin and Slash. Its 200% hits, 4,844, give Condition Overload's bonus the 100% hit's size, 234 × (2 × 2.65 + 2 × 0.7998), where twice the 100% hit would show 5,966. Phase 2's last two were on the head: 5,581 is three times 1,860, and 107,573 is the 200% hit's yellow after an Impact, × 3 and × 2 for a headshot crit, where the multiplier on the whole would show 121,678. The ticks are 1,480 of the first hit's Toxin, 2,373 of the three 2,983 hits', and 509 of the 2,422 hit's Slash. The second swing showed two numbers in each of the four combos, where the wiki's Module:Stances/data gives it three hits, 2 × 100% and 200%: the library keeps the wiki's.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "Phase 1, 1x: the first swing on a fresh Runner, and its Toxin",
+      "scenario": {
+        "build": {
+          "weaponId": "orthos-prime",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "condition-overload"
+            },
+            {
+              "moduleId": "galvanized-elementalist"
+            },
+            {
+              "moduleId": "primed-fever-strike"
+            },
+            {
+              "moduleId": "weeping-wounds"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "primed-fury"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "bleeding-willow",
+            "combo": "neutral"
+          },
+          "combo": 0
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 1860
+        },
+        "ticks": [
+          {
+            "status": "poison",
+            "of": "white",
+            "shown": 1480
+          }
+        ],
+        "swing": 1
+      }
+    },
+    {
+      "name": "Phase 1, 1x: the second swing's 100%, after the Toxin, and its Slash",
+      "scenario": {
+        "build": {
+          "weaponId": "orthos-prime",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "condition-overload"
+            },
+            {
+              "moduleId": "galvanized-elementalist"
+            },
+            {
+              "moduleId": "primed-fever-strike"
+            },
+            {
+              "moduleId": "weeping-wounds"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "primed-fury"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "bleeding-willow",
+            "combo": "neutral"
+          },
+          "combo": 0
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "poison": 1
+          }
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 2422
+        },
+        "ticks": [
+          {
+            "status": "bleed",
+            "of": "white",
+            "shown": 509
+          }
+        ],
+        "swing": 2
+      }
+    },
+    {
+      "name": "Phase 1, 1x: the second swing's 200%, after Toxin and Slash",
+      "scenario": {
+        "build": {
+          "weaponId": "orthos-prime",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "condition-overload"
+            },
+            {
+              "moduleId": "galvanized-elementalist"
+            },
+            {
+              "moduleId": "primed-fever-strike"
+            },
+            {
+              "moduleId": "weeping-wounds"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "primed-fury"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "bleeding-willow",
+            "combo": "neutral"
+          },
+          "combo": 0
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "poison": 1,
+            "bleed": 1
+          }
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 4844
+        },
+        "swing": 2,
+        "swingHit": 2
+      }
+    },
+    {
+      "name": "Phase 1, 1x: the later 100% hits, after Toxin and Slash, and their Toxin",
+      "scenario": {
+        "build": {
+          "weaponId": "orthos-prime",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "condition-overload"
+            },
+            {
+              "moduleId": "galvanized-elementalist"
+            },
+            {
+              "moduleId": "primed-fever-strike"
+            },
+            {
+              "moduleId": "weeping-wounds"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "primed-fury"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "bleeding-willow",
+            "combo": "neutral"
+          },
+          "combo": 0
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "poison": 1,
+            "bleed": 1
+          }
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 2983
+        },
+        "ticks": [
+          {
+            "status": "poison",
+            "of": "white",
+            "shown": 2373
+          }
+        ],
+        "swing": 1
+      }
+    },
+    {
+      "name": "Phase 2, 3x: the first swing on a fresh Runner, a yellow",
+      "scenario": {
+        "build": {
+          "weaponId": "orthos-prime",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "condition-overload"
+            },
+            {
+              "moduleId": "galvanized-elementalist"
+            },
+            {
+              "moduleId": "primed-fever-strike"
+            },
+            {
+              "moduleId": "weeping-wounds"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "primed-fury"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "bleeding-willow",
+            "combo": "neutral"
+          },
+          "combo": 40
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 7789
+        },
+        "swing": 1
+      }
+    },
+    {
+      "name": "Phase 2, 3x: the second swing's 100% on the head",
+      "scenario": {
+        "build": {
+          "weaponId": "orthos-prime",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "condition-overload"
+            },
+            {
+              "moduleId": "galvanized-elementalist"
+            },
+            {
+              "moduleId": "primed-fever-strike"
+            },
+            {
+              "moduleId": "weeping-wounds"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "primed-fury"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "bleeding-willow",
+            "combo": "neutral"
+          },
+          "combo": 40
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 5581
+        },
+        "swing": 2
+      }
+    },
+    {
+      "name": "Phase 2, 3x: the second swing's 200% on the head, after an Impact",
+      "scenario": {
+        "build": {
+          "weaponId": "orthos-prime",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point"
+            },
+            {
+              "moduleId": "condition-overload"
+            },
+            {
+              "moduleId": "galvanized-elementalist"
+            },
+            {
+              "moduleId": "primed-fever-strike"
+            },
+            {
+              "moduleId": "weeping-wounds"
+            },
+            {
+              "moduleId": "organ-shatter"
+            },
+            {
+              "moduleId": "blood-rush"
+            },
+            {
+              "moduleId": "primed-fury"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "bleeding-willow",
+            "combo": "neutral"
+          },
+          "combo": 40
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "knockback": 1
+          }
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 107573
+        },
+        "swing": 2,
+        "swingHit": 2
+      }
+    }
+  ]
+}

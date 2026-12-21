@@ -1,6 +1,5 @@
 import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
-import type { StanceHit } from '@abacus/data/schema/stance';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { Assumptions } from '@/assumptions';
@@ -11,6 +10,7 @@ import { collectEffects } from './collectEffects';
 import type { Combo } from './combo';
 import { findWeapon } from './incarnon';
 import { comboOf } from './combo';
+import type { SwungHit } from './stanceHit';
 import type { SniperCombo } from './sniperCombo';
 import { sniperComboOf } from './sniperCombo';
 import type { Collected } from './types';
@@ -26,7 +26,7 @@ export type Loadout = {
   /** A sniper rifle's shot combo, while aiming (BIBLE §4). Absent: any other weapon, or from the hip. */
   readonly sniper?: SniperCombo;
   /** The stance hit its attacks are built as (BIBLE §12). Absent: the attacks as they are. */
-  readonly stance?: StanceHit;
+  readonly stance?: SwungHit;
   readonly assumptions: Assumptions;
 };
 
