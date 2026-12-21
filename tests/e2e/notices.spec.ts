@@ -9,9 +9,38 @@ const violationsOn = async (page: Page) => {
   return violations.map(({ id, help }) => `${id}: ${help}`);
 };
 
-test('a status added in the target dialog closes its list, and what Magnetize assumes shows', async ({
+/** An Acceltra with Primary Deadhead, aimed at a head: it reads the open rule of blasts near one (T-102). */
+const NEAR_HEAD = {
+  builds: [
+    {
+      id: '1',
+      name: 'Acceltra',
+      build: {
+        weaponId: 'acceltra',
+        modules: [{ moduleId: 'primary-deadhead' }],
+        conditionals: { all: 'on', overrides: [] },
+        elementOrder: [],
+      },
+      slots: { arcane: { moduleId: 'primary-deadhead' } },
+    },
+  ],
+  selected: '1',
+  nextId: 2,
+  shared: {
+    enemy: { id: 'clem-armorless', level: 9999, steelPath: true, modifiers: [] },
+    aim: { head: 1, body: 0, missBy: 0 },
+    distance: 10,
+    duration: 20,
+    mode: 'montecarlo',
+  },
+};
+
+test('a status added in the target dialog closes its list, and what the build assumes shows', async ({
   page,
 }) => {
+  await page.addInitScript((kept) => {
+    localStorage.setItem('abacus.builds.v1', kept);
+  }, JSON.stringify(NEAR_HEAD));
   await page.goto('/build');
   await page.getByRole('button', { name: 'Change target' }).click();
   const dialog = page.getByRole('dialog', { name: 'Change target' });
@@ -20,19 +49,9 @@ test('a status added in the target dialog closes its list, and what Magnetize as
   await expect(page.getByRole('listbox')).toHaveCount(0);
   await dialog.getByRole('button', { name: 'Use this target' }).click();
   await expect(dialog).toBeHidden();
-  // Magnetize reads the open rule of a bullet shot into its field from outside (ABA-287, T-129).
-  await page
-    .getByRole('region', { name: 'Fight conditions' })
-    .getByRole('button', { name: /^Buffs and debuffs/ })
-    .click();
-  const conditions = page.getByRole('dialog', { name: 'Fight conditions' });
-  await conditions.getByRole('checkbox', { name: /^Magnetize / }).focus();
-  await page.keyboard.press('Space');
-  await page.keyboard.press('Escape');
-  await expect(conditions).toBeHidden();
   await page.getByRole('button', { name: 'Show 1 assumed' }).click();
   const notices = page.getByRole('dialog', { name: 'Left out of the numbers' });
-  await expect(notices.getByText('Open until T-129').first()).toBeVisible();
+  await expect(notices.getByText('Open until T-102').first()).toBeVisible();
   expect(await violationsOn(page)).toEqual([]);
   await notices.getByRole('button', { name: /^All \d+ assumptions$/ }).click();
   await expect(notices.getByRole('link', { name: 'T-81' })).toBeVisible();

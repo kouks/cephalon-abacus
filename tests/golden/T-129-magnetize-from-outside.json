@@ -1,0 +1,162 @@
+{
+  "id": "T-129",
+  "question": "Does Magnetize steer a bullet from outside to the head, or give it x3 of its own?",
+  "bible": "§11",
+  "gameVersion": "45.0.5",
+  "reports": [
+    {
+      "on": "2026-12-21",
+      "words": "Game version: 45.0.5\nMag strength: 100%\nAKLEX PRIME\n- No ability: 157 white, 314 yellow.\n- Inside bubble: 314 white, 628 yellow.\n- Outside bubble: 314 white, 628 yellow.\n\nAKBOLTO PRIME\n- No ability: 45 white, 125 yellow.\n- Inside bubble: 89 white, 250 yellow.\n- Outside bubble: 89 white, 250 yellow.\n\n[Video](https://youtu.be/pwECd6k2f-M)"
+    },
+    {
+      "on": "2026-12-21",
+      "words": "I can confirm rho's numbers."
+    }
+  ],
+  "notes": "Read by rho-94 in https://github.com/kouks/cephalon-abacus/issues/499, with a video, and confirmed by Pavel in chat. Simulacrum, AI paused, Steel Path off, Mag at 100% strength, rank 30 weapons with no mods, a level 100 Charger, whose head, the mouth, takes x1, aimed at the body. rho shot an Akbolto Prime where the sheet asked for a Bolto: both are projectiles. A bullet from outside the bubble showed what one from inside did, hitscan and projectile alike, where a x3 of its own would have shown 942. So it takes Magnetize's x2 alone and goes to the field's centre, as the wiki says, which was the x3 head on T-123's Ancient Disruptor. From inside and from outside are one case here. The yellow 628 is a plain crit. A headshot crit would have shown 1,256, so the bullet didn't hit the mouth, or the mouth takes no headshot crits, as Pavel expects. The wiki's body parts table doesn't mark it as without them, so the library keeps them.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "Aklex Prime, no ability",
+      "scenario": {
+        "build": {
+          "weaponId": "aklex-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "charger",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 157,
+          "yellow": 314
+        }
+      }
+    },
+    {
+      "name": "Aklex Prime under Magnetize, from inside and from outside",
+      "scenario": {
+        "build": {
+          "weaponId": "aklex-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "charger",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": [
+            {
+              "moduleId": "magnetize"
+            }
+          ]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 314,
+          "yellow": 628
+        }
+      }
+    },
+    {
+      "name": "Akbolto Prime, no ability",
+      "scenario": {
+        "build": {
+          "weaponId": "akbolto-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "charger",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 45,
+          "yellow": 125
+        }
+      }
+    },
+    {
+      "name": "Akbolto Prime under Magnetize, from inside and from outside",
+      "scenario": {
+        "build": {
+          "weaponId": "akbolto-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "charger",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": [
+            {
+              "moduleId": "magnetize"
+            }
+          ]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 89,
+          "yellow": 250
+        }
+      }
+    }
+  ]
+}
