@@ -36,13 +36,13 @@ it('opens the build screen at /build, the app name its heading, while the librar
 
 it('titles the page with the build on screen, and with the app alone off it (ABA-397)', () => {
   // index.html's title, which React's goes in front of.
-  document.head.innerHTML = '<title>Cephalon Abacus</title>';
+  document.head.innerHTML = '<title>The app</title>';
   const { unmount } = render(at('/build'));
   expect(document.title).toBe('Felarx – Cephalon Abacus');
   unmount();
-  expect(document.title).toBe('Cephalon Abacus');
+  expect(document.title).toBe('The app');
   render(at('/'));
-  expect(document.title).toBe('Cephalon Abacus');
+  expect(document.title).toBe('The app');
 });
 
 it.each(['/', '/nowhere'])('opens the landing page at %s', async (path) => {

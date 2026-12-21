@@ -15,7 +15,7 @@ test('a reload keeps the builds and run settings, and the name leads home and ba
   await expect(page).toHaveTitle('Felarx · Viral – Cephalon Abacus');
   await page.getByRole('link', { name: 'Cephalon Abacus' }).click();
   await expect(page).toHaveURL(/\/$/);
-  await expect(page).toHaveTitle('Cephalon Abacus');
+  await expect(page).toHaveTitle('Warframe DPS Calculator & Damage Simulator – Cephalon Abacus');
   await page.goBack();
   await expect(page.getByRole('button', { name: 'A · Felarx · Viral', exact: true })).toBeVisible();
 });

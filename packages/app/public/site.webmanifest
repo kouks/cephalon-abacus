@@ -1,7 +1,7 @@
 {
   "name": "Cephalon Abacus",
   "short_name": "Abacus",
-  "description": "A damage calculator for Warframe that shows every factor: a weapon build against an enemy at its level, shot by shot, checked against in-game tests.",
+  "description": "Simulate a Warframe build’s DPS and time to kill: mods, crits, statuses and armor, against enemies of any level, Steel Path included. Free and open source.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0E1013",
