@@ -14,10 +14,12 @@ import {
 import type { TablePart, TableRow } from './bodyParts';
 import {
   ADAPTATION,
+  ADAPTING_KIN,
   BOSS_TYPES,
   FACTIONS,
   HEAVY_TYPE,
   HEADCRIT_FACTIONS,
+  KIN_HEADED,
   PROFILES,
   UNSHIELDED,
   VARIANT_PREFIXES,
@@ -61,12 +63,25 @@ const multisOf = (stats: LuaTable, faction: string | undefined, notes: Notes): T
   });
 };
 
-type Named = { readonly name: string; readonly stats: LuaTable; readonly faction?: string };
+type Named = { readonly general: LuaTable; readonly stats: LuaTable; readonly faction?: string };
 
-const partsOf = ({ name, stats, faction }: Named, context: EnemyContext) => {
-  const row = rowOf(name, context.table);
+const KIN_HEAD: TablePart = {
+  id: 'head',
+  multiplier: 3,
+  countsAs: ['head', 'weakPoint'],
+  headcrit: 2,
+};
+
+/** The head of a unit whose faction has its kin's: a boss or a vehicle, out of the Simulacrum, needs a person. */
+const headsOf = ({ general, stats, faction }: Named, notes: Notes) =>
+  faction !== undefined && KIN_HEADED.has(faction) && general['ExcludedFromSimulacrum'] !== true
+    ? [KIN_HEAD]
+    : multisOf(stats, faction, notes);
+
+const partsOf = (named: Named, context: EnemyContext) => {
+  const row = rowOf(stringAt(named.general, 'Name') ?? '', context.table);
   for (const problem of row?.problems ?? []) context.notes.add('bodyParts', problem);
-  return row?.parts ?? [{ id: 'body', multiplier: 1 }, ...multisOf(stats, faction, context.notes)];
+  return row?.parts ?? [{ id: 'body', multiplier: 1 }, ...headsOf(named, context.notes)];
 };
 
 /** The faction it takes damage as: its override, unless that is an internal path. */
@@ -120,9 +135,9 @@ export const enemyOf = (entry: LuaTable, context: EnemyContext) => {
     ...field('faction', faction),
     ...field('scalingProfile', profile),
     ...statsOf(stats),
-    bodyParts: partsOf({ name, stats, ...field('faction', faction) }, context),
+    bodyParts: partsOf({ general, stats, ...field('faction', faction) }, context),
     ...field('damageReduction', rowOf(name, context.table)?.reduction),
     ...typeOf(general),
-    ...(faction === 'sentient' ? { adaptation: ADAPTATION } : {}),
+    ...(faction === 'sentient' || ADAPTING_KIN.test(name) ? { adaptation: ADAPTATION } : {}),
   };
 };

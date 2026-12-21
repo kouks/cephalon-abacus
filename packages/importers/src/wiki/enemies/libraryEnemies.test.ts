@@ -107,6 +107,10 @@ describe('the library’s enemy files (ABA-163)', () => {
     ['corpus', 'crewman', 'overridden'],
     ['sentient', 'symbilyst', 'overridden'],
     ['sentient', 'aerolyst', 'notes'],
+    ['fornaxdrowners', 'drowner-soldato', 'mapped'],
+    ['fornaxdrowners', 'drowner-soldato-eximus', 'added'],
+    ['fornaxdrowners', 'jeldrin', 'notes'],
+    ['sumpdazannah', 'salvaged-bolkor', 'notes'],
     ['unaffiliated', 'thrax-centurion-spectral', 'added'],
   ] as const)('judges, in %s, %s %s', (partition, id, outcome) => {
     const { each } = judgedEnemies(partition, sources);

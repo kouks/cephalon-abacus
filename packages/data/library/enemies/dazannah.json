@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "45.0.5.1",
+  "source": "https://wiki.warframe.com/w/Module:Enemies/data/sumpdazannah",
+  "items": [
+    {
+      "id": "sump-arcus",
+      "name": "Sump Arcus",
+      "uniqueName": "/Lotus/Types/Enemies/TauHighMoon/HMTauDaxArcherLustratus/HMTauDaxArcherLustratusAgent",
+      "source": "https://wiki.warframe.com/w/Sump_Arcus",
+      "gameVersion": "45.0.5.1",
+      "faction": "sump-dazannah",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 35,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "role": "fodder"
+    },
+    {
+      "id": "sump-arcus-eximus",
+      "name": "Sump Arcus Eximus",
+      "source": "https://wiki.warframe.com/w/Sump_Arcus",
+      "gameVersion": "45.0.5.1",
+      "faction": "sump-dazannah",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 35,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"],
+      "role": "eximus"
+    },
+    {
+      "id": "sump-breachgunner",
+      "name": "Sump Breachgunner",
+      "uniqueName": "/Lotus/Types/Enemies/TauHighMoon/HMTauDaxHeavyArchgun/HMTauDaxHeavyArchgunAgent",
+      "source": "https://wiki.warframe.com/w/Sump_Breachgunner",
+      "gameVersion": "45.0.5.1",
+      "faction": "sump-dazannah",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 325,
+      "baseShield": 0,
+      "baseArmor": 150,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "role": "heavy"
+    },
+    {
+      "id": "sump-breachgunner-eximus",
+      "name": "Sump Breachgunner Eximus",
+      "source": "https://wiki.warframe.com/w/Sump_Breachgunner",
+      "gameVersion": "45.0.5.1",
+      "faction": "sump-dazannah",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 325,
+      "baseShield": 0,
+      "baseArmor": 150,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"],
+      "role": "eximus"
+    },
+    {
+      "id": "sump-bushi",
+      "name": "Sump Bushi",
+      "uniqueName": "/Lotus/Types/Enemies/TauHighMoon/HMTauDaxSwordsman/HMTauDaxSwordsmanAgent",
+      "source": "https://wiki.warframe.com/w/Sump_Bushi",
+      "gameVersion": "45.0.5.1",
+      "faction": "sump-dazannah",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 175,
+      "baseShield": 0,
+      "baseArmor": 125,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "role": "fodder"
+    },
+    {
+      "id": "sump-bushi-eximus",
+      "name": "Sump Bushi Eximus",
+      "source": "https://wiki.warframe.com/w/Sump_Bushi",
+      "gameVersion": "45.0.5.1",
+      "faction": "sump-dazannah",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 175,
+      "baseShield": 0,
+      "baseArmor": 125,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"],
+      "role": "eximus"
+    },
+    {
+      "id": "sump-captor",
+      "name": "Sump Captor",
+      "uniqueName": "/Lotus/Types/Enemies/TauHighMoon/Abductor/HMAbductorAgent",
+      "source": "https://wiki.warframe.com/w/Sump_Captor",
+      "gameVersion": "45.0.5.1",
+      "faction": "sump-dazannah",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 5000,
+      "baseShield": 0,
+      "baseArmor": 150,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "role": "heavy"
+    },
+    {
+      "id": "sump-feldsher",
+      "name": "Sump Feldsher",
+      "uniqueName": "/Lotus/Types/Enemies/TauHighMoon/HMTauDaxMedic/HMTauDaxMedicAgent",
+      "source": "https://wiki.warframe.com/w/Sump_Feldsher",
+      "gameVersion": "45.0.5.1",
+      "faction": "sump-dazannah",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 75,
+      "baseShield": 0,
+      "baseArmor": 20,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "role": "fodder"
+    },
+    {
+      "id": "sump-fusilier",
+      "name": "Sump Fusilier",
+      "uniqueName": "/Lotus/Types/Enemies/TauHighMoon/HMTauDaxArcher/HMTauDaxArcherAgent",
+      "source": "https://wiki.warframe.com/w/Sump_Fusilier",
+      "gameVersion": "45.0.5.1",
+      "faction": "sump-dazannah",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 35,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "role": "fodder"
+    },
+    {
+      "id": "sump-fusilier-eximus",
+      "name": "Sump Fusilier Eximus",
+      "source": "https://wiki.warframe.com/w/Sump_Fusilier",
+      "gameVersion": "45.0.5.1",
+      "faction": "sump-dazannah",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 35,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"],
+      "role": "eximus"
+    },
+    {
+      "id": "sump-marauder",
+      "name": "Sump Marauder",
+      "uniqueName": "/Lotus/Types/Enemies/TauHighMoon/HMTauDaxHammerLeap/HMTauDaxHammerLeapAgent",
+      "source": "https://wiki.warframe.com/w/Sump_Marauder",
+      "gameVersion": "45.0.5.1",
+      "faction": "sump-dazannah",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 325,
+      "baseShield": 0,
+      "baseArmor": 150,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "role": "heavy"
+    },
+    {
+      "id": "sump-marauder-eximus",
+      "name": "Sump Marauder Eximus",
+      "source": "https://wiki.warframe.com/w/Sump_Marauder",
+      "gameVersion": "45.0.5.1",
+      "faction": "sump-dazannah",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 325,
+      "baseShield": 0,
+      "baseArmor": 150,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"],
+      "role": "eximus"
+    },
+    {
+      "id": "sump-sandstalker",
+      "name": "Sump Sandstalker",
+      "uniqueName": "/Lotus/Types/Enemies/TauHighMoon/HMTauDaxNinja/HMTauDaxNinjaAgent",
+      "source": "https://wiki.warframe.com/w/Sump_Sandstalker",
+      "gameVersion": "45.0.5.1",
+      "faction": "sump-dazannah",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 50,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "role": "fodder"
+    },
+    {
+      "id": "sump-sandstalker-eximus",
+      "name": "Sump Sandstalker Eximus",
+      "source": "https://wiki.warframe.com/w/Sump_Sandstalker",
+      "gameVersion": "45.0.5.1",
+      "faction": "sump-dazannah",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 50,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"],
+      "role": "eximus"
+    },
+    {
+      "id": "support-drone",
+      "name": "Support Drone",
+      "uniqueName": "/Lotus/Types/Enemies/TauHighMoon/HMTauDaxDrone/HMTauDaxDroneAgent",
+      "source": "https://wiki.warframe.com/w/Support_Drone",
+      "gameVersion": "45.0.5.1",
+      "faction": "sump-dazannah",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 250,
+      "baseShield": 0,
+      "baseArmor": 150,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }],
+      "role": "fodder"
+    },
+    {
+      "id": "sump-feldsher-eximus",
+      "name": "Sump Feldsher Eximus",
+      "source": "https://wiki.warframe.com/w/Sump_Feldsher",
+      "gameVersion": "45.0.5.1",
+      "faction": "sump-dazannah",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 75,
+      "baseShield": 0,
+      "baseArmor": 20,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"],
+      "role": "eximus"
+    }
+  ]
+}

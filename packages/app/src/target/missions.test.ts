@@ -47,3 +47,13 @@ it('marks a Void Cascade’s Thrax Centurion as sourced, its other kinds as esti
   const sourced = must(mission, 'A mission').group.roster.filter(({ isEstimate }) => !isEstimate);
   expect(sourced.map(({ id }) => id)).toEqual(['thrax-centurion']);
 });
+
+it('brings a phase’s four Eximus to Mayhem, all its kinds as estimates', () => {
+  const { group } = must(
+    MISSIONS.find(({ id }) => id === 'mayhem'),
+    'Mayhem',
+  );
+  const eximus = group.roster.filter(({ id }) => library.enemies.get(id)?.role === 'eximus');
+  expect(eximus.map((kind) => 'count' in kind && kind.count)).toEqual([1, 1, 1, 1]);
+  expect(group.roster.every(({ isEstimate }) => isEstimate)).toBe(true);
+});

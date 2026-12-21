@@ -19,6 +19,8 @@ const FILES: Readonly<Record<EnemyPartition, string>> = {
   techrot: 'techrot',
   scaldra: 'scaldra',
   anarchs: 'anarchs',
+  sumpdazannah: 'dazannah',
+  fornaxdrowners: 'drowners',
   unaffiliated: 'unaffiliated',
 };
 

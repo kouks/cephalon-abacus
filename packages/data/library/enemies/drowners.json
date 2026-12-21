@@ -1,0 +1,617 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "45.0.5.1",
+  "source": "https://wiki.warframe.com/w/Module:Enemies/data/fornaxdrowners",
+  "items": [
+    {
+      "id": "alliance-clotholyst",
+      "name": "Alliance Clotholyst",
+      "uniqueName": "/Lotus/Types/Enemies/TauFornax/Sentients/TscClotholyst/TscClotholystAgent",
+      "source": "https://wiki.warframe.com/w/Alliance_Clotholyst",
+      "gameVersion": "45.0.5.1",
+      "faction": "fornax-drowners",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 375,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "role": "heavy"
+    },
+    {
+      "id": "alliance-clotholyst-eximus",
+      "name": "Alliance Clotholyst Eximus",
+      "source": "https://wiki.warframe.com/w/Alliance_Clotholyst",
+      "gameVersion": "45.0.5.1",
+      "faction": "fornax-drowners",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 375,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"],
+      "role": "eximus"
+    },
+    {
+      "id": "drowner-aerofolis",
+      "name": "Drowner Aerofolis",
+      "uniqueName": "/Lotus/Types/Enemies/TauFornax/Sentients/TscAerolyst/TscAerolystAgentA",
+      "source": "https://wiki.warframe.com/w/Drowner_Aerofolis",
+      "gameVersion": "45.0.5.1",
+      "faction": "fornax-drowners",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 325,
+      "baseShield": 0,
+      "baseArmor": 50,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "role": "fodder"
+    },
+    {
+      "id": "drowner-aeroglabe",
+      "name": "Drowner Aeroglabe",
+      "uniqueName": "/Lotus/Types/Enemies/TauFornax/Sentients/TscAerolyst/TscAerolystAgentB",
+      "source": "https://wiki.warframe.com/w/Drowner_Aeroglabe",
+      "gameVersion": "45.0.5.1",
+      "faction": "fornax-drowners",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 325,
+      "baseShield": 0,
+      "baseArmor": 50,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "role": "fodder"
+    },
+    {
+      "id": "drowner-aerospira",
+      "name": "Drowner Aerospira",
+      "uniqueName": "/Lotus/Types/Enemies/TauFornax/Sentients/TscAerolyst/TscAerolystAgentC",
+      "source": "https://wiki.warframe.com/w/Drowner_Aerospira",
+      "gameVersion": "45.0.5.1",
+      "faction": "fornax-drowners",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 325,
+      "baseShield": 0,
+      "baseArmor": 50,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "role": "fodder"
+    },
+    {
+      "id": "drowner-alkonost",
+      "name": "Drowner Alkonost",
+      "uniqueName": "/Lotus/Types/Enemies/TauFornax/Sentients/TscAlkonost/TscAlkonostAgent",
+      "source": "https://wiki.warframe.com/w/Drowner_Alkonost",
+      "gameVersion": "45.0.5.1",
+      "faction": "fornax-drowners",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 375,
+      "baseShield": 0,
+      "baseArmor": 50,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "role": "fodder"
+    },
+    {
+      "id": "drowner-alkonost-eximus",
+      "name": "Drowner Alkonost Eximus",
+      "source": "https://wiki.warframe.com/w/Drowner_Alkonost",
+      "gameVersion": "45.0.5.1",
+      "faction": "fornax-drowners",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 375,
+      "baseShield": 0,
+      "baseArmor": 50,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"],
+      "role": "eximus"
+    },
+    {
+      "id": "drowner-brachiolyst",
+      "name": "Drowner Brachiolyst",
+      "uniqueName": "/Lotus/Types/Enemies/TauFornax/Sentients/TscBrachiolyst/TscBrachiolystAgent",
+      "source": "https://wiki.warframe.com/w/Drowner_Brachiolyst",
+      "gameVersion": "45.0.5.1",
+      "faction": "fornax-drowners",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 200,
+      "baseShield": 0,
+      "baseArmor": 20,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "role": "fodder"
+    },
+    {
+      "id": "drowner-clotholyst",
+      "name": "Drowner Clotholyst",
+      "uniqueName": "/Lotus/Types/Enemies/TauFornax/Sentients/TscClotholyst/TscClotholystAgent",
+      "source": "https://wiki.warframe.com/w/Drowner_Clotholyst",
+      "gameVersion": "45.0.5.1",
+      "faction": "fornax-drowners",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 375,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "role": "heavy"
+    },
+    {
+      "id": "drowner-clotholyst-eximus",
+      "name": "Drowner Clotholyst Eximus",
+      "source": "https://wiki.warframe.com/w/Drowner_Clotholyst",
+      "gameVersion": "45.0.5.1",
+      "faction": "fornax-drowners",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 375,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"],
+      "role": "eximus"
+    },
+    {
+      "id": "drowner-raknolyst",
+      "name": "Drowner Raknolyst",
+      "uniqueName": "/Lotus/Types/Enemies/TauFornax/Sentients/TscRaknolyst/TscRaknolystAgent",
+      "source": "https://wiki.warframe.com/w/Drowner_Raknolyst",
+      "gameVersion": "45.0.5.1",
+      "faction": "fornax-drowners",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 325,
+      "baseShield": 0,
+      "baseArmor": 50,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "role": "fodder"
+    },
+    {
+      "id": "drowner-raknolyst-eximus",
+      "name": "Drowner Raknolyst Eximus",
+      "source": "https://wiki.warframe.com/w/Drowner_Raknolyst",
+      "gameVersion": "45.0.5.1",
+      "faction": "fornax-drowners",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 325,
+      "baseShield": 0,
+      "baseArmor": 50,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"],
+      "role": "eximus"
+    },
+    {
+      "id": "drowner-soldato",
+      "name": "Drowner Soldato",
+      "uniqueName": "/Lotus/Types/Enemies/TauFornax/Sentients/TscSoldato/TscSoldatoAgent",
+      "source": "https://wiki.warframe.com/w/Drowner_Soldato",
+      "gameVersion": "45.0.5.1",
+      "faction": "fornax-drowners",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 175,
+      "baseShield": 0,
+      "baseArmor": 25,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "role": "fodder"
+    },
+    {
+      "id": "drowner-stevidact",
+      "name": "Drowner Stevidact",
+      "uniqueName": "/Lotus/Types/Enemies/TauFornax/Sentients/TscLobalyst/TscLobalystAgent",
+      "source": "https://wiki.warframe.com/w/Drowner_Stevidact",
+      "gameVersion": "45.0.5.1",
+      "faction": "fornax-drowners",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 325,
+      "baseShield": 0,
+      "baseArmor": 50,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "role": "fodder"
+    },
+    {
+      "id": "drowner-summulyst",
+      "name": "Drowner Summulyst",
+      "uniqueName": "/Lotus/Types/Enemies/TauFornax/Sentients/TscSummulyst/TscSummulystAgent",
+      "source": "https://wiki.warframe.com/w/Drowner_Summulyst",
+      "gameVersion": "45.0.5.1",
+      "faction": "fornax-drowners",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 325,
+      "baseShield": 0,
+      "baseArmor": 50,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "role": "fodder"
+    },
+    {
+      "id": "drowner-vomvalyst",
+      "name": "Drowner Vomvalyst",
+      "uniqueName": "/Lotus/Types/Enemies/TauFornax/Sentients/TscVomalyst/TscVomalystAgent",
+      "source": "https://wiki.warframe.com/w/Drowner_Vomvalyst",
+      "gameVersion": "45.0.5.1",
+      "faction": "fornax-drowners",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 50,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }],
+      "role": "fodder"
+    },
+    {
+      "id": "drowner-vomvalyst-eximus",
+      "name": "Drowner Vomvalyst Eximus",
+      "source": "https://wiki.warframe.com/w/Drowner_Vomvalyst",
+      "gameVersion": "45.0.5.1",
+      "faction": "fornax-drowners",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 50,
+      "baseOverguard": 12,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }],
+      "flags": ["eximus"],
+      "role": "eximus"
+    },
+    {
+      "id": "fornax-vulchie",
+      "name": "Fornax Vulchie",
+      "uniqueName": "/Lotus/Types/Enemies/TauFornax/Sentients/TscVulchie/TscVulchieAgent",
+      "source": "https://wiki.warframe.com/w/Fornax_Vulchie",
+      "gameVersion": "45.0.5.1",
+      "faction": "fornax-drowners",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 125,
+      "baseShield": 0,
+      "baseArmor": 25,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "role": "fodder"
+    },
+    {
+      "id": "hokra-ruuv",
+      "name": "Hokra-Ruuv",
+      "uniqueName": "/Lotus/Types/Enemies/TauFornax/Sentients/TscEsoptrolyst/TscEsoptrolystAgentD",
+      "source": "https://wiki.warframe.com/w/Hokra-Ruuv",
+      "gameVersion": "45.0.5.1",
+      "faction": "fornax-drowners",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 10000,
+      "baseShield": 0,
+      "baseArmor": 1000,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"],
+      "role": "heavy",
+      "adaptation": {
+        "gates": [0.25, 0.45, 0.65, 0.8],
+        "resistances": [0.9, 0.8, 0.75, 0.7],
+        "lasting": 0.4,
+        "hitCap": [
+          { "above": 0.75, "most": 0.25 },
+          { "above": 0.35, "most": 0.2 },
+          { "above": 0.2, "most": 0.15 }
+        ],
+        "ignores": ["true", "finisher", "cinematic"]
+      }
+    },
+    {
+      "id": "hokra-skoth",
+      "name": "Hokra-Skoth",
+      "uniqueName": "/Lotus/Types/Enemies/TauFornax/Sentients/TscEsoptrolyst/TscEsoptrolystAgentC",
+      "source": "https://wiki.warframe.com/w/Hokra-Skoth",
+      "gameVersion": "45.0.5.1",
+      "faction": "fornax-drowners",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 10000,
+      "baseShield": 0,
+      "baseArmor": 1000,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"],
+      "role": "heavy",
+      "adaptation": {
+        "gates": [0.25, 0.45, 0.65, 0.8],
+        "resistances": [0.9, 0.8, 0.75, 0.7],
+        "lasting": 0.4,
+        "hitCap": [
+          { "above": 0.75, "most": 0.25 },
+          { "above": 0.35, "most": 0.2 },
+          { "above": 0.2, "most": 0.15 }
+        ],
+        "ignores": ["true", "finisher", "cinematic"]
+      }
+    },
+    {
+      "id": "hokra-sten",
+      "name": "Hokra-Sten",
+      "uniqueName": "/Lotus/Types/Enemies/TauFornax/Sentients/TscEsoptrolyst/TscEsoptrolystAgentB",
+      "source": "https://wiki.warframe.com/w/Hokra-Sten",
+      "gameVersion": "45.0.5.1",
+      "faction": "fornax-drowners",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 10000,
+      "baseShield": 0,
+      "baseArmor": 1000,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"],
+      "role": "heavy",
+      "adaptation": {
+        "gates": [0.25, 0.45, 0.65, 0.8],
+        "resistances": [0.9, 0.8, 0.75, 0.7],
+        "lasting": 0.4,
+        "hitCap": [
+          { "above": 0.75, "most": 0.25 },
+          { "above": 0.35, "most": 0.2 },
+          { "above": 0.2, "most": 0.15 }
+        ],
+        "ignores": ["true", "finisher", "cinematic"]
+      }
+    },
+    {
+      "id": "hokra-vekk",
+      "name": "Hokra-Vekk",
+      "uniqueName": "/Lotus/Types/Enemies/TauFornax/Sentients/TscEsoptrolyst/TscEsoptrolystAgentE",
+      "source": "https://wiki.warframe.com/w/Hokra-Vekk",
+      "gameVersion": "45.0.5.1",
+      "faction": "fornax-drowners",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 10000,
+      "baseShield": 0,
+      "baseArmor": 1000,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"],
+      "role": "heavy",
+      "adaptation": {
+        "gates": [0.25, 0.45, 0.65, 0.8],
+        "resistances": [0.9, 0.8, 0.75, 0.7],
+        "lasting": 0.4,
+        "hitCap": [
+          { "above": 0.75, "most": 0.25 },
+          { "above": 0.35, "most": 0.2 },
+          { "above": 0.2, "most": 0.15 }
+        ],
+        "ignores": ["true", "finisher", "cinematic"]
+      }
+    },
+    {
+      "id": "hokra-zef",
+      "name": "Hokra-Zef",
+      "uniqueName": "/Lotus/Types/Enemies/TauFornax/Sentients/TscEsoptrolyst/TscEsoptrolystAgentA",
+      "source": "https://wiki.warframe.com/w/Hokra-Zef",
+      "gameVersion": "45.0.5.1",
+      "faction": "fornax-drowners",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 10000,
+      "baseShield": 0,
+      "baseArmor": 1000,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"],
+      "role": "heavy",
+      "adaptation": {
+        "gates": [0.25, 0.45, 0.65, 0.8],
+        "resistances": [0.9, 0.8, 0.75, 0.7],
+        "lasting": 0.4,
+        "hitCap": [
+          { "above": 0.75, "most": 0.25 },
+          { "above": 0.35, "most": 0.2 },
+          { "above": 0.2, "most": 0.15 }
+        ],
+        "ignores": ["true", "finisher", "cinematic"]
+      }
+    },
+    {
+      "id": "drowner-aerofolis-eximus",
+      "name": "Drowner Aerofolis Eximus",
+      "source": "https://wiki.warframe.com/w/Drowner_Aerofolis",
+      "gameVersion": "45.0.5.1",
+      "faction": "fornax-drowners",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 325,
+      "baseShield": 0,
+      "baseArmor": 50,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"],
+      "role": "eximus"
+    },
+    {
+      "id": "drowner-aeroglabe-eximus",
+      "name": "Drowner Aeroglabe Eximus",
+      "source": "https://wiki.warframe.com/w/Drowner_Aeroglabe",
+      "gameVersion": "45.0.5.1",
+      "faction": "fornax-drowners",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 325,
+      "baseShield": 0,
+      "baseArmor": 50,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"],
+      "role": "eximus"
+    },
+    {
+      "id": "drowner-aerospira-eximus",
+      "name": "Drowner Aerospira Eximus",
+      "source": "https://wiki.warframe.com/w/Drowner_Aerospira",
+      "gameVersion": "45.0.5.1",
+      "faction": "fornax-drowners",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 325,
+      "baseShield": 0,
+      "baseArmor": 50,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"],
+      "role": "eximus"
+    },
+    {
+      "id": "drowner-soldato-eximus",
+      "name": "Drowner Soldato Eximus",
+      "source": "https://wiki.warframe.com/w/Drowner_Soldato",
+      "gameVersion": "45.0.5.1",
+      "faction": "fornax-drowners",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 175,
+      "baseShield": 0,
+      "baseArmor": 25,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"],
+      "role": "eximus"
+    },
+    {
+      "id": "drowner-stevidact-eximus",
+      "name": "Drowner Stevidact Eximus",
+      "source": "https://wiki.warframe.com/w/Drowner_Stevidact",
+      "gameVersion": "45.0.5.1",
+      "faction": "fornax-drowners",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 325,
+      "baseShield": 0,
+      "baseArmor": 50,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"],
+      "role": "eximus"
+    },
+    {
+      "id": "drowner-summulyst-eximus",
+      "name": "Drowner Summulyst Eximus",
+      "source": "https://wiki.warframe.com/w/Drowner_Summulyst",
+      "gameVersion": "45.0.5.1",
+      "faction": "fornax-drowners",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 325,
+      "baseShield": 0,
+      "baseArmor": 50,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"],
+      "role": "eximus"
+    }
+  ]
+}
