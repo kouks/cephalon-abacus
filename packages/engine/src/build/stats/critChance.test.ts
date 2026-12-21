@@ -62,6 +62,23 @@ describe('crit chance', () => {
   });
 });
 
+describe('headshot crit chance: Deadly Maneuvers’ +400% (T-134, ABA-532)', () => {
+  const maneuvers = add('crit.chanceHeadshot', 4);
+  const magnus = { attack: attackWith(0.22), effects: [add('crit.chance', 1.87), maneuvers] };
+
+  it('multiplies the chance by 5 on the head alone', () => {
+    expect(chance({ ...magnus, bodyParts: ['head'] })).toBeCloseTo(3.157, 12);
+    expect(chance(magnus)).toBeCloseTo(0.6314, 12);
+  });
+
+  it('comes after the flat bonuses, as its page’s example has it', () => {
+    const effects = [...magnus.effects, flat(0.45)];
+    const { chance: stat } = measureCrit({ ...magnus, effects, bodyParts: ['head'] });
+    expect(stat.value).toBeCloseTo(5 * 1.0814, 12);
+    expect(stat.steps.at(-1)).toMatchObject({ how: 'stack' });
+  });
+});
+
 describe('a least crit chance: Charm’s 200% (its page, ABA-534)', () => {
   const charm = add('crit.chanceLeast', 2, { op: 'ADD' });
 

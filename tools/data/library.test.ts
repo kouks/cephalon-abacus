@@ -110,11 +110,12 @@ describe('factions.json', () => {
 describe('buckets.json', () => {
   const all = [...buckets.values()];
 
-  it('limits five buckets to a body part', () => {
+  it('limits six buckets to a body part', () => {
     const limited = all.flatMap(({ id, bodyPart }) =>
       bodyPart === undefined ? [] : [[id, bodyPart]],
     );
     expect(limited).toEqual([
+      ['crit.chanceHeadshot', 'head'],
       ['crit.chanceWeakPoint', 'weakPoint'],
       ['weakPoint.damage', 'weakPoint'],
       ['headshot.damage', 'head'],
@@ -144,6 +145,7 @@ describe('buckets.json', () => {
         "crit.chance | STACKING_MULTIPLY | stats | direct 1, proc 1, aoe 1 |  | ",
         "crit.chanceCombo | STACKING_MULTIPLY | stats | direct 1, aoe 1 |  | ",
         "crit.chanceFlat | ADD | crit | direct 1, aoe 1 |  | ",
+        "crit.chanceHeadshot | STACKING_MULTIPLY | crit | direct 1 |  | ",
         "crit.chanceLeast | ADD | crit | direct 1, aoe 1 |  | ",
         "crit.chanceWeakPoint | STACKING_MULTIPLY | crit | direct 1 |  | ",
         "base.critMultiplier | ADD | stats | direct 1, proc 1, aoe 1 |  | ",
@@ -232,6 +234,7 @@ describe('every item', () => {
       'bind 45.0.3',
       'marrow 45.0.3',
       'rend 45.0.3',
+      'crit.chanceHeadshot 45.0.5.1',
       'crit.chanceLeast 45.0.3',
       'status.damageOf 45.0.3',
       'status.most 45.0.3',

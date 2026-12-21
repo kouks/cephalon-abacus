@@ -241,6 +241,19 @@
       "confidence": "W"
     },
     {
+      "id": "crit.chanceHeadshot",
+      "name": "Headshot critical chance",
+      "source": "https://wiki.warframe.com/w/Deadly_Maneuvers",
+      "gameVersion": "45.0.5.1",
+      "op": "STACKING_MULTIPLY",
+      "scope": {
+        "direct": 1
+      },
+      "stage": "crit",
+      "bodyPart": "head",
+      "confidence": "T"
+    },
+    {
       "id": "crit.chanceLeast",
       "name": "Least critical chance",
       "source": "https://wiki.warframe.com/w/Charm",

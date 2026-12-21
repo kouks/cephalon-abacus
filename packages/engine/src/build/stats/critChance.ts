@@ -39,10 +39,9 @@ const raised = (stat: ModdedStat, least: BucketTotal): ModdedStat => {
 };
 
 /**
- * (base + base bonuses) × (1 + relative + per combo tier + on weak points) + flat (BIBLE §7), and no
- * less than `crit.chanceLeast`. Below
- * zero it stays, as the arsenal shows it, so a flat bonus such as Weakened's adds to it (ABA-465);
- * `critTiers` rolls it as zero.
+ * ((base + base bonuses) × (1 + relative + per combo tier + on weak points) + flat) × (1 + on
+ * headshots) (BIBLE §7), and no less than `crit.chanceLeast`. Below zero it stays, as the arsenal
+ * shows it, so a flat bonus such as Weakened's adds to it (ABA-465); `critTiers` rolls it as zero.
  */
 export const modCritChance = (attack: Attack, all: BucketTotals): ModdedStat => {
   const base = attack.critChance;
@@ -54,13 +53,16 @@ export const modCritChance = (attack: Attack, all: BucketTotals): ModdedStat => 
   const combo = totalIn(all, 'crit.chanceCombo');
   const weakPoint = totalIn(all, 'crit.chanceWeakPoint');
   const flat = totalIn(all, 'crit.chanceFlat');
+  const headshot = totalIn(all, 'crit.chanceHeadshot');
 
-  const totals = [...whereAny(added), relative, combo, weakPoint, flat];
+  const totals = [...whereAny(added), relative, combo, weakPoint, flat, ...whereAny(headshot)];
   const joined = joinTotals(relative, combo, weakPoint);
   const modded = aggregate(joined, aggregate(added, base));
   const set = setChance(totals);
-  const value = set ?? aggregate(flat, modded);
+  const value = set ?? aggregate(headshot, aggregate(flat, modded));
   const steps =
-    set === undefined ? chainSteps([added, joined, flat], base) : [setStep(totals, base, set)];
+    set === undefined
+      ? chainSteps([added, joined, flat, headshot], base)
+      : [setStep(totals, base, set)];
   return raised({ base, value, totals, steps }, totalIn(all, 'crit.chanceLeast'));
 };
