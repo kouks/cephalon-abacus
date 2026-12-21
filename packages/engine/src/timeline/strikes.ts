@@ -46,7 +46,10 @@ export const strikesOf = (
   const at = shot === undefined ? {} : { shot };
   return withLinked(attack, loadout.weapon).map((fired) => ({
     built: buildAttack(loadout, fired, at),
-    parts: partsHit(fired, aimed).map((struck) => ({
+    parts: partsHit(fired, {
+      ...aimed,
+      onHead: () => buildAttack(loadout, fired, { ...at, bodyParts: ['head'] }),
+    }).map((struck) => ({
       ...struck,
       built: buildAttack(loadout, fired, { ...at, bodyParts: struck.part.bodyParts }),
     })),

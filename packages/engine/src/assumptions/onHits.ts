@@ -2,6 +2,14 @@ import type { Assumption } from './assumption';
 
 /** The rules of a hit the wiki doesn't settle: its stats, crits, falloff, armor and shields. */
 export const ON_HITS = {
+  explosionsNearHead: {
+    words: 'Half the explosions of shots aimed at a head take headshot damage bonuses.',
+    default: true,
+    settled: false,
+    test: 'T-102',
+    issue: 272,
+    bible: '§11',
+  },
   /** If not: the field steers the bullet to the head, where the scenario aims it. */
   outsideFieldTriples: {
     words: 'A bullet shot into Magnetize’s field from outside it takes ×3 of its own.',

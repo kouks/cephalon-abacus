@@ -22,6 +22,7 @@ type Side = {
   readonly tolerance: Tolerance;
   readonly hitsOf?: string | undefined;
   readonly boosted?: boolean;
+  readonly nearHead?: boolean;
 };
 
 /** The observed keys of a list, each with its value. */
@@ -34,20 +35,28 @@ const observedIn = <Key extends string>(
     return value === undefined ? [] : [[key, value] as const];
   });
 
-/** The one part that a fixture aims at, hit by the shot or by what it sets off. */
-const hitOf = ({ shots, attackId }: AttackMetrics, hitsOf = attackId) => {
+/**
+ * The one part that a fixture aims at, hit by the shot or by what it sets off. An explosion aimed at a
+ * head hits it two ways, the one with headshot bonuses first (T-102).
+ */
+const hitOf = (
+  { shots, attackId }: AttackMetrics,
+  { hitsOf = attackId, nearHead }: Pick<Side, 'hitsOf' | 'nearHead'>,
+) => {
   const fired = shots.find((entry) => entry.attackId === hitsOf);
   const { hits } = must(fired, `The shot sets off no "${hitsOf}"`).shot;
-  if (hits.length !== 1) throw new Error('A fixture aims at one part');
-  return must(hits[0], 'The shot has a hit').hit;
+  const [first, second] = hits;
+  if (hits.length > (hitsOf === attackId ? 1 : 2)) throw new Error('A fixture aims at one part');
+  if (nearHead === true) must(second, `No headshot bonus reaches "${hitsOf}"`);
+  return must(nearHead === true ? first : (second ?? first), 'The shot has a hit').hit;
 };
 
 const compareHit = (
   colour: Colour,
   observed: number,
-  { attack, tolerance, hitsOf, boosted }: Side,
+  { attack, tolerance, boosted, ...which }: Side,
 ): Comparison => {
-  const hit = hitOf(attack, hitsOf);
+  const hit = hitOf(attack, which);
   const tier = hit.tiers.find(
     (entry) =>
       entry.tier === COLOURS.indexOf(colour) && (entry.boost !== undefined) === (boosted ?? false),
@@ -117,7 +126,8 @@ export const compare = (
   tolerance: Tolerance,
 ): readonly Comparison[] => {
   const attack = attackOf(observed, run.result);
-  const side = { attack, tolerance, hitsOf: observed.hitsOf, boosted: observed.boosted === true };
+  const { hitsOf, boosted = false, nearHead = false } = observed;
+  const side = { attack, tolerance, hitsOf, boosted, nearHead };
   return [
     ...observedIn(COLOURS, observed.hits).map(([colour, value]) => compareHit(colour, value, side)),
     ...compareArsenal(observed, side),
@@ -128,7 +138,7 @@ export const compare = (
     ...compareDepleted(observed, run),
     ...compareLayered(observed, run, tolerance),
     ...compareExtras(observed, attack, tolerance),
-    ...compareTicks(observed, () => hitOf(attack, observed.hitsOf), tolerance.hits ?? 0),
+    ...compareTicks(observed, () => hitOf(attack, side), tolerance.hits ?? 0),
     ...comparePulses(observed, run, tolerance),
     ...compareBreaks(observed, attack, tolerance.hits ?? 0),
   ];
