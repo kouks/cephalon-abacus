@@ -9,8 +9,11 @@ import { pathToFileURL } from 'node:url';
 
 import { build } from 'vite';
 
-/** The app's routes but the landing page (`App.tsx`), each a file the server gives its path. */
-const ROUTES = ['build', 'share', 'debug'];
+/**
+ * The app's routes but the landing page (`App.tsx`), each a file the server gives its path, and
+ * `404`, which it gives any other path with that status (`wrangler.jsonc`, ABA-654).
+ */
+const ROUTES = ['build', 'share', 'debug', '404'];
 
 const ROOT = '<div id="root"></div>';
 

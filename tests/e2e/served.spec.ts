@@ -38,7 +38,7 @@ test('has the landing page’s words and links in its HTML, and no other route h
   expect(html).toContain('that shows every factor</h1>');
   expect(html).toContain('DPS and time to kill, simulated</h3>');
   expect(html).toMatch(/<h3[^>]*><a [^>]*href="\/share#/);
-  for (const route of ['/build', '/share', '/debug']) {
+  for (const route of ['/build', '/share', '/debug', '/404']) {
     expect(await (await request.get(route)).text()).toContain('<div id="root"></div>');
   }
 });
@@ -62,4 +62,25 @@ test('keeps the page as served until the live one can open as it is (ABA-653)', 
   await expect(page.getByRole('dialog', { name: 'Add build' })).toBeVisible();
   // Behind the dialog, which hides it from the roles.
   expect(await page.locator('h1').boundingBox()).toEqual(top);
+});
+
+test('gives search engines one address, a sitemap of it and what it is (ABA-654)', async ({
+  request,
+}) => {
+  const html = await (await request.get('/')).text();
+  const address = /<link rel="canonical" href="([^"]*)"/.exec(html)?.[1];
+  expect(address).toBe('https://abacus.idalon.com/');
+  const robots = await request.get('/robots.txt');
+  expect(robots.headers()['content-type']).toContain('text/plain');
+  expect(await robots.text()).toContain(`Sitemap: ${String(address)}sitemap.xml`);
+  const sitemap = await request.get('/sitemap.xml');
+  expect(sitemap.headers()['content-type']).toContain('xml');
+  expect(await sitemap.text()).toContain(`<loc>${String(address)}</loc>`);
+  const data = /<script type="application\/ld\+json">(.*?)<\/script>/s.exec(html)?.[1] ?? '';
+  expect(JSON.parse(data)).toMatchObject({
+    '@graph': [
+      { '@type': 'WebSite', url: address },
+      { '@type': 'WebApplication', url: address },
+    ],
+  });
 });

@@ -11,7 +11,8 @@
   "preview_urls": true,
   "assets": {
     "directory": "./packages/app/dist",
-    // Every path the app doesn't have a file for gets index.html, so its own routes work.
-    "not_found_handling": "single-page-application",
+    // Each route has a file (tools/app/prerender.ts). Any other path gets 404.html, the app again,
+    // which goes to the landing page, with status 404 (ABA-654).
+    "not_found_handling": "404-page",
   },
 }
