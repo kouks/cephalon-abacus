@@ -13,7 +13,7 @@
       "words": "Same game version.\n\nFor headshots, damage numbers are considered when the \"Lethal Rearmament\" buff shows or refreshes.\nShots at head: 6664 yellow, 13328 yellow. 4443 yellow, 13328 yellow. 1440 white, 13328 yellow. 1440 white, 4443 yellow. 4443 yellow, 30240 white. 1440 white, 6664 radiation yellow.\n\nFor shots past the head, the gun is shot at a wall slightly above the head of the runner.\nShots past the head:\n- White numbers: 1386, 1386 radiation, 29247, 1440, 1368, 1387, 932.\n- Yellow numbers: 6378, 6433 radiation, 6664 radiation, 6281, 6262, 6517, 6475, 4287 radiation.\n\nVideo: https://youtu.be/4h5huuSvZmg"
     }
   ],
-  "notes": "Read by rho-94 on 45.0.5, with a video, in https://github.com/kouks/cephalon-abacus/issues/272, and confirmed by Pavel on 2026-12-20. The issue's build: a rank 30 Laetum with Rapid Wrath, Lethal Rearmament, Caput Mortuum and Devouring Attrition, and Hornet Strike, Barrel Diffusion, Primed Pistol Gambit, Primed Target Cracker and Lethal Torrent at max rank, no arcane, at a level 200 Infested Runner about 10 m away, Steel Path off. Caput Mortuum's +50% headshot damage multiplies the head's 3x, in the form and out of it: 2,988 is 664 x 4.5 and 1,440 is 320 x 4.5. Devouring Attrition shows 21 times a white hit, on the form's radial attack too. The yellow headshot, 27,654 three times, is 27,655.09 by the engine, 0.004% high, so its case has a tolerance of 1.1 (ABA-387). The radial attack's numbers aimed at the head are in no case, as they are still open: some show 1.5 times what they do on the body, as if Caput Mortuum counted (6,664 is 4,443 x 1.5; 5,341, 6,330 and 1,215 are 1.5 times a radial hit lowered by falloff), and some don't (4,443 and 960, and 4,119, 3,560, 861 and 18,690 lowered by falloff). 4,892 and 3,221 fit neither within the falloff to 80%. A second run, asked for on the issue and confirmed by Pavel on 2026-12-20, had no Barrel Diffusion and no Lethal Torrent, so each shot was one projectile and one explosion. On the head, 3 of 6 explosions had the 1.5 (6,664 twice, 1,440 white) and 3 didn't (4,443). Off a wall just above the head, 13 of 15 had it, up to 6% lowered by falloff, and 932 and 4,287 didn't. So the bonus may go by the body part nearest the explosion (ABA-605). The engine gives the body's numbers on the head, as the wiki's Enemy Body Parts page gives radial parts \"a 1x headshot multiplier\".",
+  "notes": "Read by rho-94 on 45.0.5, with a video, in https://github.com/kouks/cephalon-abacus/issues/272, and confirmed by Pavel on 2026-12-20. The issue's build: a rank 30 Laetum with Rapid Wrath, Lethal Rearmament, Caput Mortuum and Devouring Attrition, and Hornet Strike, Barrel Diffusion, Primed Pistol Gambit, Primed Target Cracker and Lethal Torrent at max rank, no arcane, at a level 200 Infested Runner about 10 m away, Steel Path off. Caput Mortuum's +50% headshot damage multiplies the head's 3x, in the form and out of it: 2,988 is 664 x 4.5 and 1,440 is 320 x 4.5. Devouring Attrition shows 21 times a white hit, on the form's radial attack too. The yellow headshot, 27,654 three times, is 27,655.09 by the engine, 0.004% high, so its case has a tolerance of 1.1 (ABA-387). The radial attack's numbers aimed at the head come in two kinds: some show 1.5 times what they do on the body, as if Caput Mortuum counted (6,664 is 4,443 x 1.5; 5,341, 6,330 and 1,215 are 1.5 times a radial hit lowered by falloff), and some don't (4,443 and 960, and 4,119, 3,560, 861 and 18,690 lowered by falloff). 4,892 and 3,221 fit neither within the falloff to 80%. A second run, asked for on the issue and confirmed by Pavel on 2026-12-20, had no Barrel Diffusion and no Lethal Torrent, so each shot was one projectile and one explosion. On the head, 3 of 6 explosions had the 1.5 (6,664 twice, 1,440 white) and 3 didn't (4,443). Off a wall just above the head, 13 of 15 had it, up to 6% lowered by falloff, and 932 and 4,287 didn't. So the bonus may go by the body part nearest the explosion. The engine gives it to half the explosions aimed at a head (Pavel, 2026-12-21, ABA-605): of the 22 that could be told, 11 had it. They take no 3x, as the wiki's Enemy Body Parts page gives radial parts \"a 1x headshot multiplier\".",
   "tolerance": {
     "hits": 0.5
   },
@@ -578,6 +578,121 @@
           "white": 30240
         },
         "boosted": true
+      }
+    },
+    {
+      "name": "Phase 4: the radial attack at the head, without the headshot bonus",
+      "scenario": {
+        "build": {
+          "modules": [
+            {
+              "moduleId": "hornet-strike"
+            },
+            {
+              "moduleId": "barrel-diffusion"
+            },
+            {
+              "moduleId": "primed-pistol-gambit"
+            },
+            {
+              "moduleId": "primed-target-cracker"
+            },
+            {
+              "moduleId": "lethal-torrent"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "weaponId": "laetum",
+          "evolutions": [
+            "laetum-rapid-wrath",
+            "laetum-lethal-rearmament",
+            "laetum-caput-mortuum",
+            "laetum-devouring-attrition"
+          ],
+          "attackId": "incarnon-form"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 960,
+          "yellow": 4443
+        },
+        "hitsOf": "auto-radial-attack"
+      }
+    },
+    {
+      "name": "Phase 4: the radial attack at the head, with it",
+      "scenario": {
+        "build": {
+          "modules": [
+            {
+              "moduleId": "hornet-strike"
+            },
+            {
+              "moduleId": "barrel-diffusion"
+            },
+            {
+              "moduleId": "primed-pistol-gambit"
+            },
+            {
+              "moduleId": "primed-target-cracker"
+            },
+            {
+              "moduleId": "lethal-torrent"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "weaponId": "laetum",
+          "evolutions": [
+            "laetum-rapid-wrath",
+            "laetum-lethal-rearmament",
+            "laetum-caput-mortuum",
+            "laetum-devouring-attrition"
+          ],
+          "attackId": "incarnon-form"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 1440,
+          "yellow": 6664
+        },
+        "hitsOf": "auto-radial-attack",
+        "nearHead": true
       }
     }
   ]

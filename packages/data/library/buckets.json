@@ -618,6 +618,7 @@
       "op": "STACKING_MULTIPLY",
       "scope": {
         "direct": 1,
+        "aoe": 1,
         "proc": 2
       },
       "stage": "hit",

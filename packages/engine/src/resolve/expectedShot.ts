@@ -82,7 +82,8 @@ export const expectedShot = (shot: Shot): ExpectedShot => {
   const { stats } = built;
   const pellets = mergesMultishot(built.attack) ? 1 : Math.max(stats.multishot.value, 0);
   const counts = [...countsPicked(built, EXPECTED_ROLLER, 1)];
-  const hits = partsHit(built.attack, shot).flatMap(({ part, share, missBy }) =>
+  const onHead = () => buildFor(['head']);
+  const hits = partsHit(built.attack, { ...shot, onHead }).flatMap(({ part, share, missBy }) =>
     counts.map(([multishot, likely]) => {
       const at = { target, part, distance, reach, missBy, multishot };
       const built = buildFor(part.bodyParts);

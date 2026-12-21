@@ -58,6 +58,8 @@ const observedSchema = object({
   swing: positiveInt.exactOptional(),
   /** The hits read are those that Attrition multiplied (BIBLE §14). Absent: those it didn't. */
   boosted: z.literal(true).exactOptional(),
+  /** The hits read are of the explosions aimed at a head that took headshot bonuses (T-102). Absent: the others. */
+  nearHead: z.literal(true).exactOptional(),
   /** The seconds that some shots took (a timed stance combo's swings from its first), or a magazine. */
   firing: list(
     object({ shots: z.union([positive, z.literal('magazine')]), seconds: positive }),

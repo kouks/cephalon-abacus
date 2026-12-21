@@ -34,12 +34,14 @@ const statusTriggers = (status: string, { damageTypes }: Pick<Library, 'damageTy
     .map(({ id }) => `onStatus:${id}` as const);
 
 const hitCounts = (
-  { hit, part, amount }: PelletHit,
+  { hit, part, amount, built }: PelletHit,
   library: Pick<Library, 'damageTypes'>,
 ): Counts => {
   const on = (bodyPart: BodyPart) => (part.bodyParts.includes(bodyPart) ? amount : 0);
+  // An explosion near a head takes its bonuses, but is no headshot (ABA-605).
+  const isExplosion = built.attack.flags?.includes('isAoE') === true;
   return [
-    ['onHeadshot', on('head')],
+    ['onHeadshot', isExplosion ? 0 : on('head')],
     ['onWeakPointHit', on('weakPoint')],
     ['onCrit', amount * critShare(hit)],
     ['onPlainHit', amount * (1 - critShare(hit)) * noProcShare(hit)],
