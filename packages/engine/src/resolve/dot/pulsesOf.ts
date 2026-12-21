@@ -5,7 +5,9 @@ import type { DotStack } from '@abacus/data/schema/scenario';
 import type { BuiltAttack } from '@/build/buildAttack';
 import type { DotRule } from '@/build/dotRules';
 import { tierMultiplier } from '@/resolve/crit/critTiers';
+import type { Carried } from '@/hooks/registry';
 import type { Defence } from '@/resolve/defence';
+import { dealtBy } from '@/resolve/hookHits';
 import type { Landing } from '@/resolve/chain';
 import type { HitResult } from '@/resolve/resolveHit';
 import { resolveHit } from '@/resolve/resolveHit';
@@ -67,6 +69,26 @@ const joined = (stack: Stacked, first: Stacked, pulse: { dot: DotRule; target: T
 
 const statusesOf = (dots: readonly DotStack[]) => [...new Set(dots.map(({ status }) => status))];
 
+/** What the hits behind the stacks of each status dealt, on average, which Melee Afflictions reads. */
+export const carriedBy = (
+  built: BuiltAttack,
+  struck: Struck,
+  dots: readonly PulseStack[],
+): ReadonlyMap<string, Carried> =>
+  new Map(
+    statusesOf(dots).map((status) => {
+      const stacked = dots
+        .filter((stated) => stated.status === status)
+        .map((stated) => stackedOf(stated, built, struck));
+      const stacks = stacked.reduce((sum, { share }) => sum + share, 0);
+      const dealt = stacked.reduce(
+        (sum, each) => sum + each.share * dealtBy(each.built, status, each.seed),
+        0,
+      );
+      return [status, { stacks, dealt: dealt / stacks }];
+    }),
+  );
+
 /** The seeds added up as the game adds them: one stack at a time, in binary32. */
 const sumOf = (stacks: readonly TickStack[]) =>
   stacks.reduce(
@@ -76,8 +98,7 @@ const sumOf = (stacks: readonly TickStack[]) =>
   );
 
 /**
- * The pulse of each status the stacks are of (BIBLE §8, T-51), which `enemyDots` keeps to those whose
- * stacks tick together: their seeds, each a hit's on the part with its crit tier's multiplier, added
+ * The pulse of each status the stacks are of (BIBLE §8, T-51), if its stacks tick together: their seeds, each a hit's on the part with its crit tier's multiplier, added
  * up, and one +1; then the first stack's bonuses (T-13), the enemy's side on the layer it meets, and
  * what it shows and takes on each.
  */
@@ -89,7 +110,7 @@ export const pulsesOf = (
   const { target } = struck.at;
   return statusesOf(dots).flatMap((status) => {
     const dot = built.dots.get(status);
-    if (dot === undefined) return [];
+    if (dot?.ticksTogether !== true) return [];
     const stacked = dots
       .filter((stated) => stated.status === status)
       .map((stated) => stackedOf(stated, built, struck));

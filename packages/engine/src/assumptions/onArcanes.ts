@@ -11,14 +11,14 @@ export const ON_ARCANES = {
     issue: 327,
     bible: '§13',
   },
-  /** If not, 6, as on the rest. */
+  /** If not, one, as on the rest. Confirmed: 12 stacks after three slams that lift, 6 after a heavy attack. */
   afflictionsTwiceOnLifted: {
     words:
-      'Melee Afflictions adds 12 stacks on Lifted, the bug its page reports, and 6 on the rest.',
+      'Melee Afflictions hits twice on Lifted, for 12 stacks of each status, and once on the rest.',
     default: true,
-    settled: false,
-    test: 'T-111',
-    issue: 354,
+    settled: true,
+    test: 'T-139',
+    issue: 739,
     bible: '§13',
   },
 } as const satisfies Readonly<Record<string, Assumption>>;

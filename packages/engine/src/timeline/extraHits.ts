@@ -6,14 +6,9 @@ import { isSameTier } from '@/resolve/crit/critTiers';
 import type { TierDealt } from '@/resolve/dealtOnLayers';
 import { dealtOnLayers } from '@/resolve/dealtOnLayers';
 import type { Defence } from '@/resolve/defence';
-import {
-  extraAttackOf,
-  extraTraceOf,
-  landingOf,
-  procsOf,
-  spawnsOf,
-  weaponHitOf,
-} from '@/resolve/extraHit';
+import { extraAttackOf } from '@/resolve/extraAttack';
+import { extraTraceOf, landingOf, procsOf, weaponHitOf } from '@/resolve/extraHit';
+import { spawnsOf } from '@/resolve/hookHits';
 import type { HitResult } from '@/resolve/resolveHit';
 import { resolveHit } from '@/resolve/resolveHit';
 import type { Roller } from '@/resolve/roller';

@@ -6,6 +6,7 @@ import type { Assumptions } from '@/assumptions';
 import type { Patched } from '@/hooks/patchAttack';
 import type { ProcHooks } from '@/hooks/procHooks';
 import { patchAttack } from '@/hooks/patchAttack';
+import type { Carried } from '@/hooks/registry';
 
 import type { Composition } from './composition/composeDamage';
 import { momentOf } from './moment';
@@ -50,6 +51,8 @@ export type BuiltAttack = {
   readonly procHooks?: ProcHooks;
   /** The stacks of each status on the enemy its hit meets, which those hooks read. */
   readonly stacks?: ReadonlyMap<string, number>;
+  /** What the hits behind those stacks dealt, where it is known, which hooks read too (T-139). */
+  readonly carried?: ReadonlyMap<string, Carried>;
   /** The combo multiplier its hits are at (BIBLE §12). Absent: not a melee weapon. */
   readonly combo?: number;
   /** The shot combo's multiplier its hits are at (BIBLE §4). Absent: no shot combo. */

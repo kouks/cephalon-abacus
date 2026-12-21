@@ -54,6 +54,23 @@ export type AddedProcs = {
   readonly onExtraHit?: true;
 };
 
+/** A status's stacks on the enemy: how many, and the mean of what the hits behind them dealt. */
+export type Carried = { readonly stacks: number; readonly dealt: number };
+
+/** What a hook that adds hits reads: the statuses on the enemy as the hit left them, its procs among them. */
+export type HitsContext = Pick<ProcContext, 'share' | 'assumptions'> & {
+  readonly on: ReadonlyMap<string, Carried>;
+  /** What a stack of a status counts for once an added hit of this damage has inflicted it. */
+  readonly seeded: (status: string, damage: number) => number;
+};
+
+/** An extra hit a hook adds: how likely, what it deals for each status, and the stacks it forces. */
+export type AddedHit = {
+  readonly likely: number;
+  readonly dealt: ReadonlyMap<string, number>;
+  readonly procs: readonly Proc[];
+};
+
 /** What a hook that spreads a hit reads: the stacks on the enemy hit, and its module's rank share. */
 export type SpreadContext = Pick<ProcContext, 'stacks' | 'share'>;
 
@@ -71,6 +88,7 @@ export type LaterContext = ProcContext & { readonly added: ReadonlyMap<string, n
  * mutating either: `patchAttack` gives the attack a shot fires in place of the weapon's, and
  * `addProcs` the procs a hit adds to those it rolled, `addLaterProcs` those it adds after the others',
  * and `addCritProcs` those it adds then if it crits, as likely as it crits and of its crit tiers alone.
+ * `addHits` gives the extra hits a hit brings, of what is on the enemy once it has landed.
  * `spreadHit` gives what of a shot's hits reach the other enemies around its target, in a group fight.
  */
 export type Hook = {
@@ -78,6 +96,7 @@ export type Hook = {
   readonly addProcs?: (context: ProcContext, procs: readonly Proc[]) => readonly AddedProcs[];
   readonly addLaterProcs?: (context: LaterContext, procs: readonly Proc[]) => readonly AddedProcs[];
   readonly addCritProcs?: (context: LaterContext, procs: readonly Proc[]) => readonly AddedProcs[];
+  readonly addHits?: (context: HitsContext, procs: readonly Proc[]) => readonly AddedHit[];
   readonly spreadHit?: (context: SpreadContext) => SpreadHit | undefined;
 };
 
@@ -86,7 +105,7 @@ export const HOOKS: ReadonlyMap<string, Hook> = new Map<string, Hook>([
   ['weapon.kohm.spool', { patchAttack: kohmSpool }],
   ['arcane.primary-debilitate', { addProcs: debilitate }],
   ['arcane.secondary-encumber', { addProcs: encumber }],
-  ['arcane.melee-afflictions', { addProcs: afflictions }],
+  ['arcane.melee-afflictions', { addHits: afflictions }],
   ['mod.internal-bleeding', { addProcs: onImpact('bleed') }],
   ['mod.hemorrhage', { addProcs: onImpact('bleed') }],
   ['mod.magnetic-welt', { addProcs: onImpact('disrupt') }],

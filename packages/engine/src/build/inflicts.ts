@@ -28,12 +28,19 @@ export const procsBrought = (equipped: readonly Equipped[], weapon: Weapon, libr
   inflicts: collectInflicts(equipped),
   forcedProcs: equipped.flatMap(({ module }) => module.forcedProcs ?? []),
   ...procHooksOf(
-    new Map([
-      ...(weapon.perkHooks ?? []).map((id) => [id, 1] as const),
-      ...equipped.flatMap(({ module, share }) =>
-        (module.hooks ?? []).map((id) => [id, share] as const),
+    {
+      shares: new Map([
+        ...(weapon.perkHooks ?? []).map((id) => [id, 1] as const),
+        ...equipped.flatMap(({ module, share }) =>
+          (module.hooks ?? []).map((id) => [id, share] as const),
+        ),
+      ]),
+      sources: new Map(
+        equipped.flatMap(({ module }) =>
+          (module.hooks ?? []).map((id) => [id, { id: module.id, name: module.name }] as const),
+        ),
       ),
-    ]),
+    },
     library,
   ),
 });

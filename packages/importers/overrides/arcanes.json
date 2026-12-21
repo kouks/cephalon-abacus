@@ -389,7 +389,7 @@
     },
     {
       "module": "melee-afflictions",
-      "reason": "A melee hit that knocks the enemy down, ragdolls or lifts it adds 6 stacks of each status on it, and 12 on Lifted, a bug its page reports (afflictionsTwiceOnLifted, T-111): the hook does it (ABA-306). Its page doesn't say what the added stacks deal; the engine seeds them as the hit's own.",
+      "reason": "A melee hit that knocks the enemy down, ragdolls or lifts it brings an extra hit of the mean damage behind each status's stacks, added up, with 6 more stacks of each status, and two such hits on Lifted (its page; afflictionsTwiceOnLifted, T-119, T-139): the hook does it (ABA-306, ABA-560).",
       "fields": {
         "effects": [],
         "hooks": ["arcane.melee-afflictions"]

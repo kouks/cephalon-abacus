@@ -57,7 +57,7 @@ export type Fight = {
   readonly statusTypes?: number;
   /** The stacks of each status on it, which hooks read (BIBLE §14). Absent: none. */
   readonly stacks?: ReadonlyMap<string, number>;
-  /** The DoT stacks on it that tick on a pulse, whose pulses each hit shows. Absent: none. */
+  /** The DoT stacks on it; each hit shows the pulses of those that tick on one. Absent: none. */
   readonly dots?: readonly PulseStack[];
   /** The enemy at the moment its layers broke, if the scenario says some just did. */
   readonly breaking?: Breaking;

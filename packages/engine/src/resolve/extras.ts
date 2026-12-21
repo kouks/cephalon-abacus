@@ -4,15 +4,9 @@ import type { Landing } from './chain';
 import type { TierDealt } from './dealtOnLayers';
 import { dealtOnLayers } from './dealtOnLayers';
 import type { Defence } from './defence';
-import {
-  extraAttackOf,
-  extraTraceOf,
-  landingOf,
-  procsOf,
-  spawnsOf,
-  weaponHitOf,
-  yellowShareOf,
-} from './extraHit';
+import { extraAttackOf } from './extraAttack';
+import { extraTraceOf, landingOf, procsOf, weaponHitOf, yellowShareOf } from './extraHit';
+import { spawnsOf } from './hookHits';
 import type { HitResult } from './resolveHit';
 import { resolveHit } from './resolveHit';
 

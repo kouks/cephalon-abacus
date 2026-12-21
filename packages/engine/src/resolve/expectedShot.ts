@@ -13,7 +13,7 @@ import { dotDamageOf } from './dot/dotDamage';
 import type { Extra } from './extras';
 import { extrasOf } from './extras';
 import type { PulseResult, PulseStack } from './dot/pulsesOf';
-import { pulsesOf } from './dot/pulsesOf';
+import { carriedBy, pulsesOf } from './dot/pulsesOf';
 
 import type { HitResult } from './resolveHit';
 import { countsPicked, mergesMultishot } from './merged';
@@ -55,7 +55,7 @@ type Shot = {
   readonly distance: number;
   readonly reach?: ModdedStat | undefined;
   readonly defence?: Defence | undefined;
-  /** The DoT stacks on the enemy that tick on a pulse. Absent: none. */
+  /** The DoT stacks on the enemy. Absent: none. */
   readonly dots?: readonly PulseStack[] | undefined;
 };
 
@@ -90,7 +90,11 @@ export const expectedShot = (shot: Shot): ExpectedShot => {
       const dealt = defence === undefined ? [] : dealtOnLayers(built, at, defence);
       const hit = resolveHit(built, { ...at, defence });
       const pulses = defence === undefined ? [] : pulsesOf(built, { hit, at, defence }, dots);
-      const extras = extrasOf(built, { hit, at, defence });
+      const carried =
+        defence === undefined || built.procHooks === undefined || dots.length === 0
+          ? {}
+          : { carried: carriedBy(built, { hit, at, defence }, dots) };
+      const extras = extrasOf({ ...built, ...carried }, { hit, at, defence });
       return { share: share * likely, hit, dealt, pulses, extras };
     }),
   );

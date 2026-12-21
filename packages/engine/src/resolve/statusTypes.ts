@@ -1,5 +1,6 @@
 import type { BuiltAttack } from '@/build/buildAttack';
 import { rebased } from '@/build/composition/composeDamage';
+import type { Carried } from '@/hooks/registry';
 
 import type { Taken } from './taken';
 import { withContributions, withTaken } from './taken';
@@ -8,6 +9,8 @@ type Meets = {
   readonly taken: readonly Taken[];
   readonly statusTypes: number;
   readonly stacks?: ReadonlyMap<string, number> | undefined;
+  /** What the hits behind them dealt, worked out only where the build has a hook to read it. */
+  readonly carried?: (() => ReadonlyMap<string, Carried>) | undefined;
 };
 
 /**
@@ -32,6 +35,7 @@ const withMet = (built: BuiltAttack, { statusTypes, stacks = new Map() }: Meets)
 /** The attack as its hit meets the enemy: what its statuses take, their types and their stacks. */
 export const metEnemy = (built: BuiltAttack, meets: Meets): BuiltAttack => {
   const met = withMet(withTaken(built, meets.taken), meets);
-  const { stacks } = meets;
-  return stacks === undefined || met.procHooks === undefined ? met : { ...met, stacks };
+  const { stacks, carried } = meets;
+  if (stacks === undefined || met.procHooks === undefined) return met;
+  return { ...met, stacks, ...(carried === undefined ? {} : { carried: carried() }) };
 };
