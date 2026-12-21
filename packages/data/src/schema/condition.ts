@@ -98,10 +98,7 @@ const namedTriggerSchema = z.enum([
    * it shot by shot; elsewhere the scenario does.
    */
   'whileLastInMagazine',
-  /**
-   * Shooting into the field around the enemy from outside it, which the scenario says: Magnetize's,
-   * whose bullets from outside take x3 more (T-123, ABA-393).
-   */
+  /** Retired: no effect waits for it (T-129), but a build kept with its switch set must still open. */
   'whileOutsideField',
   'incarnonFormActive',
   ...SHOT_TRIGGERS,

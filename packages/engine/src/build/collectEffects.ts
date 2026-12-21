@@ -26,7 +26,6 @@ import { unknownHooks } from '@/hooks/patchAttack';
 import { DEFAULT_ASSUMPTIONS } from '@/assumptions';
 
 type Exalting = Pick<Assumptions, 'exaltedScalesWithStrength'>;
-type Assumed = Exalting & Pick<Assumptions, 'outsideFieldTriples'>;
 
 /**
  * An exalted weapon deals × its warframe's ability strength, if `exaltedScalesWithStrength` (T-82):
@@ -53,13 +52,6 @@ const zoomOf = ({ aiming = false }: Scenario['build'], { zoomLevels = [] }: Weap
     return { effects: [], warnings: [{ code: 'unknownZoom', zoom: aiming } as const] };
   return { effects: level.effects, warnings: [] };
 };
-
-/**
- * A bullet from outside a field takes the field's own bonus for it, if `outsideFieldTriples`; else the
- * field steers it to the head, where the scenario aims (T-129). The flag is read only where it applies.
- */
-const isKept = (effect: CollectedEffect, assumptions: Assumed) =>
-  effect.condition?.trigger !== 'whileOutsideField' || assumptions.outsideFieldTriples;
 
 /** The weapon's passives and its zoom level's bonuses, scaled by strength where they say so (ABA-435). */
 const ownEffectsOf = (weapon: Weapon, zoom: readonly Effect[], strength: number) => {
@@ -112,7 +104,7 @@ const switchesOf = (
 export const collectEffects = (
   scenario: Scenario,
   library: Library,
-  assumptions: Assumed = DEFAULT_ASSUMPTIONS,
+  assumptions: Exalting = DEFAULT_ASSUMPTIONS,
 ): Collected => {
   const { build, enemy } = scenario;
   const weapon = findWeapon(library, build);
@@ -122,7 +114,7 @@ export const collectEffects = (
   const all = [
     ...ownEffectsOf(weapon, zoom.effects, strength),
     ...collect(weapon, exaltedOf(weapon, strength, assumptions), NONE),
-    ...moduleEffectsOf(equipped, library).filter((effect) => isKept(effect, assumptions)),
+    ...moduleEffectsOf(equipped, library),
   ];
   const locking = equipped.map(({ module }) => module);
   const free = applyLocks(all, locking);

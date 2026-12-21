@@ -4,7 +4,7 @@ import { expect, it, vi } from 'vitest';
 
 import { formatDamage } from '@/format/numbers';
 import { groupFight } from '@/testing/groupFight';
-import { lancerFight, magnetizeFight, resultsOf } from '@/testing/results';
+import { lancerFight, nearHeadFight, resultsOf } from '@/testing/results';
 
 import { ResultsBar } from './ResultsBar';
 
@@ -33,11 +33,11 @@ it('shows each metric and opens what is left out by keyboard', async () => {
 
 it('opens what is left out on the open assumptions the build and its fight read', async () => {
   const handleShowLeftOut = vi.fn();
-  const magnetize = resultsOf(magnetizeFight);
+  const nearHead = resultsOf(nearHeadFight);
   render(
     <ResultsBar
-      result={magnetize.result}
-      fight={magnetize.fight}
+      result={nearHead.result}
+      fight={nearHead.fight}
       onShowWarnings={vi.fn()}
       onShowLeftOut={handleShowLeftOut}
     />,

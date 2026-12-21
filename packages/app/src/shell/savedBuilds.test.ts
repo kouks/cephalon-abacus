@@ -54,6 +54,20 @@ describe('the builds the browser keeps', () => {
     expect(loadBuilds(storage)).toEqual(state);
   });
 
+  it('opens a build kept with Magnetize’s retired switch set, and every build beside it (ABA-656)', () => {
+    const { build, ...shown } = shownBuild(two);
+    const overrides = [
+      { sourceId: 'magnetize', trigger: 'whileOutsideField', state: 'on' } as const,
+    ];
+    const switched = {
+      ...shown,
+      build: { ...build, conditionals: { ...build.conditionals, overrides } },
+    };
+    const storage = memoryStorage();
+    saveBuilds(storage, withShown(two, switched));
+    expect(loadBuilds(storage)?.builds).toHaveLength(2);
+  });
+
   it('keeps a Kuva weapon’s Valence bonus', () => {
     const storage = memoryStorage();
     const added = addBuild(DEFAULT_BUILDS, weaponOf('kuva-hek'));

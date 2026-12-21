@@ -12,10 +12,14 @@ export const lancerFight: Scenario = {
   aim: { head: 0.6, body: 0.4, missBy: 0 },
 };
 
-/** The same with Magnetize on the Lancer, which reads the open rule of a bullet from outside it. */
-export const magnetizeFight: Scenario = {
+/** An Acceltra with Primary Deadhead at the same Lancer: it reads the open rule of blasts near a head. */
+export const nearHeadFight: Scenario = {
   ...lancerFight,
-  enemy: { ...lancerFight.enemy, modifiers: [{ moduleId: 'magnetize' }] },
+  build: {
+    ...lancerFight.build,
+    weaponId: 'acceltra',
+    modules: [{ moduleId: 'primary-deadhead' }],
+  },
 };
 
 /** The engine's result for a scenario, and its fight. */
