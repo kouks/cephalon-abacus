@@ -7,10 +7,19 @@ const project = (name: string, root: string, include: string) => ({
 });
 
 /**
+ * A project whose files share a worker's modules, so each doesn't import the library afresh (ABA-655):
+ * its tests must leave no module state behind. The app's keep a fresh start each.
+ */
+const shared = (...args: Parameters<typeof project>) => {
+  const made = project(...args);
+  return { ...made, test: { ...made.test, isolate: false } };
+};
+
+/**
  * The first lint in each ESLint config test loads the whole config and its plugins, which can take
  * more than Vitest's 5 s on CI (ABA-63).
  */
-const tools = project('tools', 'tools', '**/*.test.ts');
+const tools = shared('tools', 'tools', '**/*.test.ts');
 const LINTING = { ...tools, test: { ...tools.test, testTimeout: 30_000 } };
 
 /**
@@ -39,9 +48,9 @@ const FEATURED_FIGHTS = {
 export default defineConfig({
   test: {
     projects: [
-      project('data', 'packages/data', 'src/**/*.test.ts'),
-      project('engine', 'packages/engine', 'src/**/*.test.ts'),
-      project('importers', 'packages/importers', 'src/**/*.test.ts'),
+      shared('data', 'packages/data', 'src/**/*.test.ts'),
+      shared('engine', 'packages/engine', 'src/**/*.test.ts'),
+      shared('importers', 'packages/importers', 'src/**/*.test.ts'),
       APP,
       FEATURED_FIGHTS,
       LINTING,
