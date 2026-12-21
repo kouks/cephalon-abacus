@@ -37,6 +37,8 @@ test('a stat a featured build changes opens its sums beside it, and axe finds no
   const damage = page
     .getByRole('button', { name: /^Damage: .* → .*, where it comes from$/ })
     .first();
+  // The card is a link before the app is live, so its click can load the page anew (ABA-653).
+  await damage.waitFor();
   // A mouse moves over the page before it reaches the button, which tells React Aria it's a mouse.
   await page.mouse.move(5, 5);
   await damage.hover();
