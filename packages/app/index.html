@@ -8,6 +8,8 @@
       name="description"
       content="Simulate a Warframe build’s DPS and time to kill: mods, crits, statuses and armor, against enemies of any level, Steel Path included. Free and open source."
     />
+    <!-- The one address: the workers.dev copy and shared links count towards it. -->
+    <link rel="canonical" href="https://abacus.idalon.com/" />
     <!-- The card a link to the app shows on Discord, Reddit and the like, a shared build's too. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Cephalon Abacus" />
@@ -29,6 +31,30 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Cephalon Abacus",
+            "url": "https://abacus.idalon.com/"
+          },
+          {
+            "@type": "WebApplication",
+            "name": "Cephalon Abacus",
+            "url": "https://abacus.idalon.com/",
+            "description": "A Warframe DPS calculator and damage simulator that shows every factor",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "sameAs": "https://github.com/kouks/cephalon-abacus"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
