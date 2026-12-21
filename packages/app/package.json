@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node ../../tools/app/prerender.ts",
     "preview": "vite preview",
     "storybook": "storybook dev --port 6006",
     "storybook:build": "storybook build --quiet"

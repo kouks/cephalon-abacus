@@ -41,7 +41,7 @@ Keep the list in step with `package.json`.
 ```bash
 pnpm install              # pnpm runs scripts on Node 24 (devEngines.runtime); `nvm use` for a bare shell
 pnpm dev                  # the app (Vite), with the engine in a Web Worker
-pnpm build                # every package, then the app into packages/app/dist
+pnpm build                # every package, then the app into packages/app/dist, its landing page as HTML (tools/app)
 pnpm storybook            # the design system's workshop, on port 6006
 pnpm storybook:build      # Storybook into packages/app/storybook-static (CI builds it)
 pnpm app:deploy           # build, then put packages/app/dist live on Cloudflare Workers (wrangler.jsonc); CI does it on main
@@ -127,7 +127,8 @@ packages/
 tests/golden/       in-game fixtures, one file per test, and their runner
 tests/e2e/          Playwright tests of the built app (`playwright.config.ts`), each screen with axe; screenshots/ is a
                     player's own, which screenshots.spec.ts reads for real
-tools/              architecture test, ESLint config test, git checks, library checks, data:update (data/update/)
+tools/              architecture test, ESLint config test, git checks, library checks, data:update (data/update/),
+                    the landing page as HTML (app/)
 eslint/             ESLint config modules, composed by eslint.config.ts
 docs/data-updates.md   refreshing the library for a new game version
 .github/            workflows, Dependabot, the shared setup action, the issue forms

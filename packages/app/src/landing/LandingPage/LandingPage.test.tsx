@@ -38,6 +38,12 @@ it('shows the showcase’s runs and shot kept ahead of time, and fights nothing 
   expect(sampleRun).not.toHaveBeenCalled();
 });
 
+it('opens on the library once it is in, with no loading state first (ABA-653)', () => {
+  renderPage();
+  expect(screen.getByRole('heading', { level: 1 })).toBeTruthy();
+  expect(screen.queryByText('Loading the library')).toBeNull();
+});
+
 it('counts the library and the in-game tests in its words', async () => {
   renderPage();
   expect(await screen.findByRole('heading', { level: 1 })).toBeTruthy();

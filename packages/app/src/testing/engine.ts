@@ -20,6 +20,7 @@ export const makeEngineNow = (): Engine => {
   return {
     catalog: () => Promise.resolve(catalogOf(library)),
     library: () => Promise.resolve(library),
+    keptLibrary: () => library,
     onLibrary: (listener) => {
       listeners.add(listener);
       return () => void listeners.delete(listener);

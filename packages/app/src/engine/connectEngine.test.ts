@@ -123,8 +123,10 @@ describe('the bridge', () => {
     await expect(broken).rejects.toThrow('Unexpected response: catalog');
     const first = engine.library();
     expect(engine.library()).toBe(first);
+    expect(engine.keptLibrary()).toBeUndefined();
     answer({ kind: 'library', id: 2, library: library as Library });
     expect(await first).toBe(library);
+    expect(engine.keptLibrary()).toBe(library);
     expect(sent.map(({ kind }) => kind)).toEqual(['library', 'library']);
   });
 
@@ -183,6 +185,7 @@ describe('the user’s items (ABA-351)', () => {
     answer({ kind: 'user', id: 1, reply: loaded });
     expect(await reply).toEqual(loaded);
     expect(await engine.library()).toBe(library);
+    expect(engine.keptLibrary()).toBe(library);
     expect(heard).toEqual([library]);
     stop();
     const again = engine.userFiles([]);

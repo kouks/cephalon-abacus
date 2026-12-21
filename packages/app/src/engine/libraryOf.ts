@@ -14,11 +14,13 @@ type Listener = (library: Library) => void;
  */
 export const libraryOf = (send: Send, onLoaded: (files: readonly LibraryFile[]) => void) => {
   let asked: Promise<Library> | undefined;
+  let kept: Library | undefined;
   const listeners = new Set<Listener>();
   const ask = async () => {
     const response = await send({ kind: 'library' });
     if (response.kind !== 'library') throw unexpected(response);
-    return response.library;
+    kept = response.library;
+    return kept;
   };
   return {
     library: () => {
@@ -28,6 +30,7 @@ export const libraryOf = (send: Send, onLoaded: (files: readonly LibraryFile[]) 
       });
       return asked;
     },
+    keptLibrary: () => kept,
     onLibrary: (listener: Listener) => {
       listeners.add(listener);
       return () => void listeners.delete(listener);
@@ -38,6 +41,7 @@ export const libraryOf = (send: Send, onLoaded: (files: readonly LibraryFile[]) 
       const { reply } = response;
       if (reply.status !== 'loaded') return reply;
       asked = Promise.resolve(reply.library);
+      kept = reply.library;
       onLoaded(files);
       for (const listener of listeners) listener(reply.library);
       return reply;
