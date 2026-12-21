@@ -7,7 +7,7 @@ A damage calculator for Warframe that simulates the game's maths and shows its w
 - **The game changes, the code doesn't.** Damage types, buckets, factions, scaling curves and items live in versioned data files.
 - **Verified against the game.** Worked examples from the wiki are unit tests, and in-game measurements become fixtures that run on every pull request.
 
-Status: early. The engine is being built phase by phase, and there is no UI yet.
+It runs at [abacus.idalon.com](https://abacus.idalon.com). [CHANGELOG.md](CHANGELOG.md) says what each release brings.
 
 ## Getting started
 

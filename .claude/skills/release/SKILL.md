@@ -9,7 +9,7 @@ description: Release the app. It prepares the next version and its changelog ent
 
 A release has three versions. Its entry in `CHANGELOG.md` and the app's footer show them.
 
-- **The app's**, in `packages/app/package.json`, tagged `vX.Y.Z`. A breaking change (a `!` commit) bumps the major, or the minor while it is 0.x. A `feat` bumps the minor, and anything else the patch. A `!` marks a change that breaks what a player keeps: a saved build, a link or a user file. The first release is 0.1.0; 1.0.0 is the public launch, set by hand.
+- **The app's**, in `packages/app/package.json`, tagged `vX.Y.Z`. A breaking change (a `!` commit) bumps the major, or the minor while it is 0.x. A `feat` bumps the minor, and anything else the patch. A `!` marks a change that breaks what a player keeps: a saved build, a link or a user file. The first release, the public launch, is 1.0.0, set by hand.
 - **The engine's**, in `packages/engine/package.json`. It moves by the same rule, but only for the commits that touch `packages/engine/src`, leaving out its tests and `src/testing/`. A release that doesn't touch the engine keeps its version, so two releases with the same engine and game version compute the same way. A library fix at the same game version changes the numbers but moves only the app's version. `API_VERSION` is the Worker's contract, a separate number.
 - **The game's**, which the library targets: `gameVersion` in `packages/data/library/weapons/primary.json`. `data:update` moves it, not a release.
 
@@ -18,7 +18,7 @@ Only a tag goes live. A merge to main goes to staging, `https://main-cephalon-ab
 ## Prepare
 
 1. Work in a worktree from an up-to-date `origin/main`, never in the shared checkout. Check that main's last CI run passed (`gh run list --workflow ci.yml --branch main --limit 1`). If it failed, stop and say so.
-2. Run `pnpm release:prepare`. It reads the commits since the last tag. It sets the next app and engine versions in their `package.json` and puts the entry first in `CHANGELOG.md`. It prints what it did. Pass `--version 1.0.0` only when the user asks for a version, as at launch.
+2. Run `pnpm release:prepare`. It reads the commits since the last tag. It sets the next app and engine versions in their `package.json` and puts the entry first in `CHANGELOG.md`. It prints what it did. Pass `--version X.Y.Z` only when the user asks for a version, as for 1.0.0 at launch.
 3. Read the entry. It lists Breaking, Added, Fixed and Faster from the `!`, `feat`, `fix` and `perf` commits, newest first, each linking its pull request. Keep it as it is, except:
    - merge the lines of one change made over several pull requests into one, keeping every link;
    - drop a line that a later line in the same release undoes;
