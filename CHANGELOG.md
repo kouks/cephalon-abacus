@@ -3,6 +3,19 @@
 Every release of Cephalon Abacus, newest first: the app's version, the engine's, and the game version
 the library targets. `pnpm release:prepare` writes each entry from main's commits.
 
+## 1.1.0 – 2026-12-22
+
+Engine 0.1.0 · Game 45.0.5.1
+
+### Added
+
+- Add mesa's shooting gallery as a damage buff ([#769](https://github.com/kouks/cephalon-abacus/pull/769))
+- Serve five damage guides as pages under /guides ([#768](https://github.com/kouks/cephalon-abacus/pull/768))
+
+### Fixed
+
+- Charge the onos form in 3.3 s and make gorgon forms semi ([#767](https://github.com/kouks/cephalon-abacus/pull/767))
+
 ## 1.0.0 – 2026-12-21
 
 Engine 0.1.0 · Game 45.0.5.1
