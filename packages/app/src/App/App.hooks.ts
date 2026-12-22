@@ -27,6 +27,12 @@ const useRoutedHref = (href: string) => {
   return ABSOLUTE.test(href) ? href : routed;
 };
 
+/**
+ * A guide's address: the build serves its page whole, with its own title and description, and no
+ * script (ABA-651), so a link to one loads it rather than the app drawing it.
+ */
+const GUIDE = /^\/guides(?:\/|$)/;
+
 /** The router's navigate and href, which React Aria's links call, and the weapon the first build is of. */
 export const useApp = () => {
   const navigate = useNavigate();
@@ -40,7 +46,10 @@ export const useApp = () => {
   }, [weapon, navigate, pathname]);
   return {
     // React Aria wants a navigate that returns nothing; the router's may return a promise of nothing.
-    navigate: (path: string) => void navigate(path),
+    navigate: (path: string) => {
+      if (GUIDE.test(path)) window.location.assign(path);
+      else void navigate(path);
+    },
     useHref: useRoutedHref,
     weapon,
     handleStart: ({ id, name }: Weapon, label: string) =>

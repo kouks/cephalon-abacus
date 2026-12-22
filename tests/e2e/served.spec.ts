@@ -1,6 +1,16 @@
+import { readdirSync } from 'node:fs';
+import path from 'node:path';
+
 import { expect, test } from '@playwright/test';
 
 /** What the app serves before any script runs, as search engines and link previews read it. */
+
+/** The guides' addresses, by their files' names. */
+const GUIDES = readdirSync(
+  path.resolve(import.meta.dirname, '../../packages/app/src/guides/content'),
+)
+  .filter((file) => file.endsWith('.md'))
+  .map((file) => `/guides/${file.replace(/\.md$/, '')}`);
 
 /** The content of the page's meta tag of that name or property. */
 const metaIn = (html: string, name: string) =>
@@ -83,4 +93,41 @@ test('gives search engines one address, a sitemap of it and what it is (ABA-654)
       { '@type': 'WebApplication', url: address },
     ],
   });
+});
+
+/** What a page says of itself to search engines: its title, description, address and JSON-LD. */
+const headIn = (html: string) => ({
+  title: /<title>([^<]*)<\/title>/.exec(html)?.[1] ?? '',
+  description: metaIn(html, 'description'),
+  address: /<link rel="canonical" href="([^"]*)"/.exec(html)?.[1],
+  url: metaIn(html, 'og:url'),
+  data: JSON.parse(
+    /<script type="application\/ld\+json">(.*?)<\/script>/s.exec(html)?.[1] ?? '{}',
+  ) as unknown,
+});
+
+test('serves each guide whole, with a head of its own, linked from the landing page and the sitemap (ABA-651)', async ({
+  request,
+}) => {
+  const landing = await (await request.get('/')).text();
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  expect(GUIDES).toHaveLength(5);
+  for (const guide of ['/guides', ...GUIDES]) {
+    const address = `https://abacus.idalon.com${guide}`;
+    expect(sitemap).toContain(`<loc>${address}</loc>`);
+    const html = await (await request.get(guide)).text();
+    expect(html).toMatch(/<h1[^>]*>[^<]+<\/h1>/);
+    expect(html).not.toContain('<script type="module"');
+    const head = headIn(html);
+    expect(head.title).toMatch(/^[^<]{10,} – Cephalon Abacus$/);
+    expect(head.description).toMatch(/^.{100,160}$/);
+    expect([head.address, head.url]).toEqual([address, address]);
+    const last =
+      guide === '/guides' ? [] : [{ '@type': 'Article', dateModified: expect.any(String) }];
+    expect(head.data).toMatchObject({ '@graph': [...last, { '@type': 'BreadcrumbList' }] });
+  }
+  for (const guide of GUIDES) {
+    expect(landing).toContain(`href="${guide}"`);
+    expect(await (await request.get(guide)).text()).toMatch(/<h2 id="[^"]+">/);
+  }
 });

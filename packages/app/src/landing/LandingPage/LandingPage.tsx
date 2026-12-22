@@ -1,6 +1,7 @@
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { Engine } from '@/engine/connectEngine';
+import { GuideList } from '@/guides/GuideList/GuideList';
 import { RivenManager } from '@/mods/RivenManager/RivenManager';
 import { BuildTabs } from '@/shell/BuildTabs/BuildTabs';
 import { Footer } from '@/shell/Footer/Footer';
@@ -115,8 +116,8 @@ const Header = ({ page: { kept, version } }: Of) =>
 
 /**
  * What the app is, shown with its own panels on a real fight, builds featured (ABA-497), the
- * in-game tests it is checked against, and a button that picks a new build's weapon, once the
- * library is in. The header is the build screen's, with their tabs, once the browser keeps builds.
+ * in-game tests it is checked against, a button that picks a new build's weapon, and the guides
+ * (ABA-651). The header is the build screen's, with their tabs, once the browser keeps builds.
  */
 export const LandingPage = (props: LandingPageProps) => {
   const page = useLandingPage(props);
@@ -139,6 +140,7 @@ export const LandingPage = (props: LandingPageProps) => {
           </section>
           <Checked page={page} />
           <Start page={page} />
+          <GuideList id="guides" title="How Warframe damage works" />
         </main>
       )}
       <Footer />

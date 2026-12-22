@@ -16,8 +16,8 @@ export type FooterProps = {
 
 /**
  * The credits on every screen, as `NOTICE.md` words them: the wiki's data and its licence, and DE's
- * polarity marks. After them, the build screen's tutorial, the app's version, which links the
- * changelog, the engine's, and where the source is.
+ * polarity marks. After them, the build screen's tutorial, the guides (ABA-651), the app's version,
+ * which links the changelog, the engine's, and where the source is.
  */
 export const Footer = ({ onTutorial, tutorialRef }: FooterProps) => (
   <footer className={styles.footer}>
@@ -39,6 +39,9 @@ export const Footer = ({ onTutorial, tutorialRef }: FooterProps) => (
           Tutorial
         </Button>
       )}
+      <Link className={styles.link} href="/guides">
+        Guides
+      </Link>
       <Link className={styles.link} href={CHANGELOG}>
         Version {__VERSIONS__.app}
       </Link>

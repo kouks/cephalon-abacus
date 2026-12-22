@@ -1,7 +1,7 @@
 {
   "name": "@abacus/app",
   "private": true,
-  "license": "MIT",
+  "license": "MIT AND CC-BY-NC-SA-3.0",
   "version": "1.0.0",
   "type": "module",
   "scripts": {
@@ -40,6 +40,7 @@
     "@vanilla-extract/vite-plugin": "^5.2.6",
     "@vitejs/plugin-react": "^6.3.1",
     "jsdom": "^31.3.0",
+    "marked": "^18.4.2",
     "storybook": "^11.0.6"
   }
 }
