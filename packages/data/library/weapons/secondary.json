@@ -7583,7 +7583,7 @@
             "statusChance": 0.26,
             "fireRate": 0.25,
             "ammoCost": 50,
-            "chargeTime": 4,
+            "chargeTime": 3.3,
             "afterCharge": "none",
             "forcedProcs": [{ "status": "ignite", "count": 1 }],
             "linkedAttacks": ["incarnon-form-charge-radial-attack"],
@@ -7601,7 +7601,7 @@
             "statusChance": 0.26,
             "fireRate": 0.25,
             "ammoCost": 0,
-            "chargeTime": 4,
+            "chargeTime": 3.3,
             "afterCharge": "none",
             "aoe": { "radius": 3, "centerPct": 1, "edgePct": 0.7 },
             "flags": ["canCrit", "isAoE"]
