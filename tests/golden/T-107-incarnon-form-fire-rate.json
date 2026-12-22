@@ -1,0 +1,101 @@
+{
+  "id": "T-107",
+  "question": "How fast do the charged and Gorgon Incarnon forms fire?",
+  "bible": "§14",
+  "gameVersion": "45.0.5",
+  "reports": [
+    {
+      "on": "2026-12-21",
+      "words": "Game version: 45.0.5\n\nParis Prime\n- Incarnon evolutions: Deadly Pace, Swift Deliverance, Vicious Promise\n- First to last shot time difference: 10.9 seconds\n- Remarks: Have to release trigger to fire.\n\nZylok Prime\n- Incarnon evolutions: Mauler's Magazine, Rapid Reinforcement, Survivor's Edge\n- First to last shot time difference: 9.7 s\n- Remarks: Have to release trigger to fire.\n\nPrisma Gorgon\n- Incarnon evolutions: Hoplite Virtue, Rapid Reinforcement, Absolute Valor\n- First to last shot time difference: 4.3 seconds.\n- Remarks: Have to release trigger to fire.\n\nOnos\n- Incarnon evolutions: Marksman's Hand, Rapid Reinforcement, Incarnon Efficiency, Impaler's Ferocity\n- First to last shot time difference: 6.6 seconds\n- Remarks: No need to release trigger to fire."
+    }
+  ],
+  "notes": "Read by rho-94 in https://github.com/kouks/cephalon-abacus/issues/307, with a video (https://youtu.be/oG1em5M9HYg), and confirmed by Pavel. The issue's setup: Simulacrum, AI paused, Steel Path off, a level 200 enemy, each weapon at rank 30 with no mods, in its Incarnon form; the enemy isn't named, and the cases use a Heavy Gunner, which changes no timing. None of the evolutions taken changes a form's timing: Deadly Pace's fire rate is only while sprinting, and the rest are damage, crit, reload, recoil, projectile speed and the gauge. The Prisma Gorgon's form fired 6 shots in 4.3 s, once every 1 ÷ 1.167 s: 5 ÷ 1.167 = 4.28 s. It charges nothing, but fires only with the trigger released between shots, so the wiki's Auto-Charge is a semi-automatic, where the library had it automatic. The Onos's form fired 3 charged shots in 6.6 s with the trigger held, each as its charge was full: 3.3 s a charge, where the library had the 4 s of 1 ÷ its fire rate of 0.25, so the library now charges it in 3.3 s. The Paris and Zylok forms' readings are not cases. Each charged shot fires on release, so the times include rho's hand: 10.9 s for 5 gaps on Paris Prime's form is 2.18 s a shot, and 9.7 s on Zylok Prime's 1.94 s, where the wiki's rule, a charge plus 1 ÷ the fire rate, gives 0.8 + 1 = 1.8 s and 0.6 + 1 = 1.6 s. Both are over by the same 0.34 to 0.38 s a shot, the time to see a charge full and let go, which the engine doesn't model; Pavel kept the wiki's rule (ABA-278). The arsenal's timings weren't read. The times are to a tenth of a second, so the tolerance is 0.05 s.",
+  "tolerance": {
+    "seconds": 0.05
+  },
+  "cases": [
+    {
+      "name": "Prisma Gorgon's form, 6 shots, the trigger released between them",
+      "scenario": {
+        "build": {
+          "weaponId": "prisma-gorgon",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "evolutions": [
+            "gorgon-hoplite-virtue",
+            "gorgon-rapid-reinforcement",
+            "gorgon-absolute-valor"
+          ],
+          "attackId": "incarnon-form"
+        },
+        "enemy": {
+          "id": "heavy-gunner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "firing": [
+          {
+            "shots": 5,
+            "seconds": 4.3
+          }
+        ]
+      }
+    },
+    {
+      "name": "Onos's form, 3 charged shots, the trigger held",
+      "scenario": {
+        "build": {
+          "weaponId": "onos",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "evolutions": [
+            "onos-marksmans-hand",
+            "onos-rapid-reinforcement",
+            "onos-incarnon-efficiency",
+            "onos-impalers-ferocity"
+          ],
+          "attackId": "incarnon-form-charge-attack"
+        },
+        "enemy": {
+          "id": "heavy-gunner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "firing": [
+          {
+            "shots": 2,
+            "seconds": 6.6
+          }
+        ]
+      }
+    }
+  ]
+}

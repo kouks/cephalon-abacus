@@ -68,25 +68,25 @@
       "entry": "Gorgon",
       "attack": "Incarnon Form",
       "fields": {
-        "Trigger": "Auto"
+        "Trigger": "Semi"
       },
-      "reason": "The wiki's data gives the form an Auto-Charge trigger with no charge time, and its Genesis page describes no charge: \"Fire embedding projectiles that explode\". With only a fire rate to go on, it fires as an automatic does. To be read in game (T-107, ABA-278)."
+      "reason": "The wiki's data gives the form an Auto-Charge trigger with no charge time, and its Genesis page describes no charge: \"Fire embedding projectiles that explode\". T-107 read no charge either: the Prisma Gorgon's form fired 6 shots in 4.3 s, once every 1 ÷ 1.167 s, and only with the trigger released between them, so it is semi-automatic (ABA-278)."
     },
     {
       "entry": "Gorgon Wraith",
       "attack": "Incarnon Form",
       "fields": {
-        "Trigger": "Auto"
+        "Trigger": "Semi"
       },
-      "reason": "The wiki's data gives the form an Auto-Charge trigger with no charge time, and its Genesis page describes no charge: \"Fire embedding projectiles that explode\". With only a fire rate to go on, it fires as an automatic does. To be read in game (T-107, ABA-278)."
+      "reason": "The wiki's data gives the form an Auto-Charge trigger with no charge time, and its Genesis page describes no charge: \"Fire embedding projectiles that explode\". T-107 read no charge either: the Prisma Gorgon's form fired 6 shots in 4.3 s, once every 1 ÷ 1.167 s, and only with the trigger released between them, so it is semi-automatic (ABA-278)."
     },
     {
       "entry": "Prisma Gorgon",
       "attack": "Incarnon Form",
       "fields": {
-        "Trigger": "Auto"
+        "Trigger": "Semi"
       },
-      "reason": "The wiki's data gives the form an Auto-Charge trigger with no charge time, and its Genesis page describes no charge: \"Fire embedding projectiles that explode\". With only a fire rate to go on, it fires as an automatic does. To be read in game (T-107, ABA-278)."
+      "reason": "The wiki's data gives the form an Auto-Charge trigger with no charge time, and its Genesis page describes no charge: \"Fire embedding projectiles that explode\". T-107 read no charge either: the Prisma Gorgon's form fired 6 shots in 4.3 s, once every 1 ÷ 1.167 s, and only with the trigger released between them, so it is semi-automatic (ABA-278)."
     },
     {
       "entry": "Onos",

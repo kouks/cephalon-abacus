@@ -328,14 +328,14 @@
     },
     {
       "weapon": "onos",
-      "reason": "The wiki gives its form's charged shot no charge time, only a fire rate of 0.25, and says Fire Rate mods speed its slow charge-up: so it charges in 4 s and fires as it is full, with no delay after. Its explosion goes off with it. To be read in game (T-107, ABA-278).",
+      "reason": "The wiki gives its form's charged shot no charge time, only a fire rate of 0.25, and says Fire Rate mods speed its slow charge-up. T-107 read 3 charged shots in 6.6 s, each fired as its charge was full with the trigger held: it charges in 3.3 s, not the 4 s of 1 ÷ 0.25, with no delay after. Its explosion goes off with it (ABA-278).",
       "attacks": {
         "incarnon-form-charge-attack": {
-          "chargeTime": 4,
+          "chargeTime": 3.3,
           "afterCharge": "none"
         },
         "incarnon-form-charge-radial-attack": {
-          "chargeTime": 4,
+          "chargeTime": 3.3,
           "afterCharge": "none"
         }
       }
@@ -2092,7 +2092,7 @@
     },
     {
       "weapon": "efv-8-mars",
-      "reason": "The wiki gives its alt-fire's charge no time, only a fire rate of 1.5: as Onos's form's (ABA-278), it charges in 1 ÷ 1.5 s and fires as it is full, with no delay after, its explosion with it (ABA-441).",
+      "reason": "The wiki gives its alt-fire's charge no time, only a fire rate of 1.5: it charges in 1 ÷ 1.5 s and fires as it is full, with no delay after, its explosion with it (ABA-441).",
       "attacks": {
         "alt-fire": {
           "chargeTime": 0.6666666666666666,
