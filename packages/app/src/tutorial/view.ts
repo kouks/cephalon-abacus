@@ -38,7 +38,7 @@ const scrollersOf = (element: HTMLElement) => {
   return rooms;
 };
 
-/** Smooth where motion is welcome. jsdom has no matchMedia. */
+/** Smooth where motion is welcome. */
 const behaviorNow = () =>
   typeof window.matchMedia === 'function' && window.matchMedia(MOTION).matches ? 'smooth' : 'auto';
 

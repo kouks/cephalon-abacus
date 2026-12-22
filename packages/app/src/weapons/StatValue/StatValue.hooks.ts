@@ -3,7 +3,6 @@ import { useState } from 'react';
 /** Below it the mods sit under the weapon (WeaponSection's NARROW): no side to open on. */
 const STACKED = 'screen and (max-width: 80rem)';
 
-// jsdom has none: there, as on a wide screen, it isn't.
 const isStacked = () =>
   typeof window.matchMedia === 'function' && window.matchMedia(STACKED).matches;
 
