@@ -183,3 +183,10 @@ describe('augments and passives on crits (ABA-347)', () => {
     expect(gain(critChance, { modules: ['zephyr-airborne'] })).toBeCloseTo(2.5, 9);
   });
 });
+
+describe('ability buffs on damage', () => {
+  it("Shooting Gallery: its page's Lex with Hornet Strike and Intensify, 130 × (1 + 2.2 + 0.25 × 1.3)", () => {
+    const setup = { weaponId: 'lex', modules: ['hornet-strike', 'shooting-gallery'] };
+    expect(base({ ...setup, abilityStrength: 1.3 })).toBeCloseTo(458.25, 9);
+  });
+});

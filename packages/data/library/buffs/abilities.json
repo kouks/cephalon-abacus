@@ -239,6 +239,24 @@
       ]
     },
     {
+      "id": "shooting-gallery",
+      "name": "Shooting Gallery",
+      "source": "https://wiki.warframe.com/w/Shooting_Gallery",
+      "gameVersion": "45.0.5.1",
+      "kind": "buff",
+      "rank": { "max": 3, "perRank": [0.4, 0.6, 0.8, 1.0] },
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": { "value": 0.25, "times": ["abilityStrength"] }
+        }
+      ]
+    },
+    {
       "id": "covenant",
       "name": "Covenant (at its caps)",
       "source": "https://wiki.warframe.com/w/Covenant",
