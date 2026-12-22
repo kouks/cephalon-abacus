@@ -4,6 +4,8 @@ import { vanillaExtractPlugin } from '@vanilla-extract/vite-plugin';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
+import { guides } from './markdown.ts';
+
 const versionOf = (file: string) =>
   (JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8')) as { version: string }).version;
 
@@ -14,7 +16,7 @@ const build =
     : `+${(process.env['GITHUB_SHA'] ?? 'local').slice(0, 7)}`;
 
 export default defineConfig({
-  plugins: [react(), vanillaExtractPlugin()],
+  plugins: [react(), vanillaExtractPlugin(), guides()],
   // Resolves `@/…` from the importing file's own package, so the app can consume package sources.
   resolve: { tsconfigPaths: true },
   // The footer's versions (ABA-460).

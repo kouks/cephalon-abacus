@@ -42,7 +42,7 @@ Keep the list in step with `package.json`.
 ```bash
 pnpm install              # pnpm runs scripts on Node 24 (devEngines.runtime); `nvm use` for a bare shell
 pnpm dev                  # the app (Vite), with the engine in a Web Worker
-pnpm build                # every package, then the app into packages/app/dist, its landing page as HTML (tools/app)
+pnpm build                # every package, then the app into packages/app/dist, its landing page and guides as HTML (tools/app)
 pnpm storybook            # the design system's workshop, on port 6006
 pnpm storybook:build      # Storybook into packages/app/storybook-static (CI builds it)
 pnpm app:deploy           # build, then put packages/app/dist live on Cloudflare Workers (wrangler.jsonc); CI does it on a release tag
@@ -125,6 +125,7 @@ packages/
                     src/Foundations/ the theme's stories, src/ui/ the controls, src/mods/ the mod components
                     and the game's drain rules, src/shards/ the Archon Shard card and picker, src/damage/ DE's damage type marks and the text
                     that shows them, src/weapons/ the weapon components, src/landing/ the landing page,
+                    src/guides/ the guides and their Markdown,
                     src/compare/ the Compare tab, src/tutorial/ the tutorial's steps and bar, src/links/ how a share link is packed, src/testing/ the library for stories and tests,
                     .storybook/ Storybook's config
 tests/golden/       in-game fixtures, one file per test, and their runner
