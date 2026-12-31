@@ -17,6 +17,7 @@ const buildOf = (weaponId: string, build: Partial<Scenario['build']> = {}) =>
 const Opener = (args: MeleeDialogProps) => {
   const [isOpen, setOpen] = useState(args.isOpen);
   const [build, setBuild] = useState(args.build);
+  const [headshots, setHeadshots] = useState(args.headshots);
   const handleOpenChange = (next: boolean) => {
     setOpen(next);
     args.onOpenChange(next);
@@ -34,6 +35,11 @@ const Opener = (args: MeleeDialogProps) => {
         isOpen={isOpen}
         onOpenChange={handleOpenChange}
         onChange={handleChange}
+        headshots={headshots}
+        onHeadshotsChange={(next) => {
+          setHeadshots(next);
+          args.onHeadshotsChange(next);
+        }}
       />
     </>
   );
@@ -52,6 +58,8 @@ const meta = {
     isOpen: true,
     onOpenChange: fn(),
     onChange: fn(),
+    headshots: 0.15,
+    onHeadshotsChange: fn(),
   },
   render: (args) => <Opener {...args} />,
 } satisfies Meta<typeof MeleeDialog>;

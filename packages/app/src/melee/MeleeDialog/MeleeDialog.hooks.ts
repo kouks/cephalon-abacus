@@ -1,7 +1,4 @@
-import { comboWords } from '@/engine/multipliers';
 import { patchedBuild } from '@/combat/combat';
-import { numberOrNone } from '@/combat/combatFields';
-import { formatShare } from '@/format/numbers';
 
 import {
   attackOf,
@@ -9,17 +6,13 @@ import {
   combosOf,
   hasMeleeForm,
   INPUTS,
-  MELEE_AIM,
   isHeavy,
   isNormal,
   modeLabel,
-  namedStancesOf,
-  slottedOf,
 } from '../meleeSetup';
-import { withAttack, withCombo, withStance } from '../meleeWrites';
+import { withAttack, withCombo } from '../meleeWrites';
+import { headshotsField, NONE, stanceField, startField } from '../setupFields';
 import type { MeleeDialogProps } from './MeleeDialog';
-
-const NONE = 'none';
 
 /** A heavy attack only to turn the Incarnon form on, as the build says it (ABA-377, ABA-604). */
 const FORM = 'form';
@@ -28,32 +21,6 @@ const EVERY = 'every';
 const MOST = 12;
 /** More firing modes than this take a Select, not segments. */
 const MOST_SEGMENTS = 5;
-
-const stanceField = ({ build, context, onChange }: MeleeDialogProps) => {
-  const slotted = slottedOf(build, context);
-  return {
-    label: 'Stance',
-    options: [
-      { id: NONE, label: 'None' },
-      ...namedStancesOf(context).map(({ id, name }) => ({ id, label: name })),
-    ],
-    value: slotted?.id ?? NONE,
-    ...(slotted !== undefined && { description: '+10 capacity' }),
-    onChange: (id: string) => {
-      onChange(withStance(build, id === NONE ? undefined : id, context));
-    },
-  };
-};
-
-const startField = ({ build, context, onChange }: MeleeDialogProps) => ({
-  label: 'Starting combo',
-  description: comboWords(build.combo ?? 0, context.weapon),
-  value: build.combo ?? 0,
-  minValue: 0,
-  onChange: numberOrNone((combo) => {
-    onChange(patchedBuild(build, { combo }));
-  }),
-});
 
 const attackField = ({ build, context, onChange }: MeleeDialogProps) => ({
   label: 'Attack',
@@ -142,9 +109,9 @@ const tennokaiField = ({ build, context, onChange }: MeleeDialogProps) => {
 export const useMeleeDialog = (props: MeleeDialogProps) => ({
   stance: stanceField(props),
   start: startField(props),
+  headshots: headshotsField(props),
   attack: attackField(props),
   combo: comboField(props),
   heavy: heavyField(props),
   tennokai: tennokaiField(props),
-  foot: `Melee hits land on the head ${formatShare(MELEE_AIM.head)} of the time`,
 });

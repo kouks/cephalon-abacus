@@ -14,9 +14,11 @@ const button = (build: Partial<Scenario['build']>) => {
   render(
     <MeleeButton
       build={scenarioOf({ weaponId: 'gram-prime', ...build }).build}
+      headshots={0.15}
       context={meleeContextOf('gram-prime')}
       buildName="A · Gram Prime"
       onChange={onChange}
+      onHeadshotsChange={vi.fn()}
     />,
   );
   return onChange;

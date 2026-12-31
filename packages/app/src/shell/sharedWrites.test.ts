@@ -20,8 +20,9 @@ import {
 import { withWeapon } from './withWeapon';
 
 const shared = { ...DEFAULT_BUILDS.shared, aim: { head: 0.5, body: 0.5, missBy: 2 } };
-const buildOf = (weaponId: string, build: Partial<Scenario['build']> = {}) =>
-  testScenarioOf({ weaponId, ...build }).build;
+const buildOf = (weaponId: string, build: Partial<Scenario['build']> = {}) => ({
+  build: testScenarioOf({ weaponId, ...build }).build,
+});
 
 it('lands a melee build’s hits on the head 15% of the time, wherever the guns aim (ABA-383)', () => {
   expect(scenarioOf(shared, buildOf('gram-prime'), library).aim).toEqual({
@@ -29,6 +30,13 @@ it('lands a melee build’s hits on the head 15% of the time, wherever the guns 
     body: 0.85,
   });
   expect(scenarioOf(shared, buildOf('soma-prime'), library).aim).toEqual(shared.aim);
+});
+
+it('lands them there as often as the build says, a gun’s as the target says (ABA-661)', () => {
+  const aimOf = (weaponId: string) =>
+    scenarioOf(shared, { ...buildOf(weaponId), headshots: 0.6 }, library).aim;
+  expect(aimOf('gram-prime')).toEqual({ head: 0.6, body: 0.4 });
+  expect(aimOf('soma-prime')).toEqual(shared.aim);
 });
 
 it('fights a melee build from beside its target, however far off the guns are (ABA-620)', () => {
@@ -41,7 +49,7 @@ it('swings the class’s own combos where nothing is in the stance slot', () => 
   const bare = scenarioOf(shared, buildOf('gram-prime'), library).build;
   expect(bare.stance).toEqual({ id: 'stanceless-heavy-blade', combo: 'neutral' });
   const named = buildOf('gram-prime', { stance: { id: 'cleaving-whirlwind', combo: 'block' } });
-  expect(scenarioOf(shared, named, library).build.stance).toEqual(named.stance);
+  expect(scenarioOf(shared, named, library).build.stance).toEqual(named.build.stance);
 });
 
 it('keeps the guns’ aim when a melee build’s target or conditionals change', () => {
@@ -63,7 +71,7 @@ const two = addBuild(DEFAULT_BUILDS, weaponOf('braton'));
 /** The state the screen's Change target leaves, from this state. */
 const targeted = (state: Builds, change: Partial<Scenario>) => {
   const setState = vi.fn<(next: Builds) => void>();
-  const scenario = scenarioOf(DEFAULT_BUILDS.shared, shownBuild(state).build, library);
+  const scenario = scenarioOf(DEFAULT_BUILDS.shared, shownBuild(state), library);
   sharedWritesOf(state, setState, weaponOf('braton')).handleTarget({ ...scenario, ...change });
   return must(setState.mock.lastCall?.[0], 'a write');
 };
@@ -84,7 +92,7 @@ it('changes the target of the build on screen alone, the others’ as they were 
 
 it('writes Effort’s aim and distance to the build on screen alone, its combat to every tab', () => {
   const setState = vi.fn<(next: Builds) => void>();
-  const scenario = scenarioOf(DEFAULT_BUILDS.shared, shownBuild(two).build, library);
+  const scenario = scenarioOf(DEFAULT_BUILDS.shared, shownBuild(two), library);
   const writes = sharedWritesOf(two, setState, weaponOf('braton'));
   writes.handleCombat({ ...scenario, distance: 40, killRate: 2 });
   const next = must(setState.mock.lastCall?.[0], 'a write');

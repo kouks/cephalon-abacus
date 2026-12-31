@@ -14,7 +14,7 @@ import { seenOf } from './tutorialSeen';
 const BARE = must(DEFAULT_BUILDS.builds[0], 'The screen starts with a build');
 
 const screenOf = (shown: Build) => {
-  const scenario = scenarioOf(DEFAULT_BUILDS.shared, shown.build, library);
+  const scenario = scenarioOf(DEFAULT_BUILDS.shared, shown, library);
   const attacks = evaluateNow(scenario, library).byAttack;
   return {
     shown,

@@ -38,6 +38,8 @@ const meta = {
     context: meleeContextOf('gram-prime'),
     buildName: 'A · Gram Prime',
     onChange: fn(),
+    headshots: 0.15,
+    onHeadshotsChange: fn(),
   },
   render: (args) => <Kept {...args} />,
 } satisfies Meta<typeof MeleeButton>;

@@ -72,7 +72,7 @@ export const featuredFightOf = async (link: string, index: number): Promise<Feat
   if (typeof library === 'string') throw fail(library);
   const build = must(read.builds.builds[0], 'A featured link carries one build');
   const settings = settingsOf(read.builds.shared, build.target);
-  return { hash, build, scenario: scenarioOf(settings, build.build, library), library };
+  return { hash, build, scenario: scenarioOf(settings, build, library), library };
 };
 
 /** A slot's mod as its tile shows it, or null where it is empty. */

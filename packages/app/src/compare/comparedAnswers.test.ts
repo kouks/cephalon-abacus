@@ -4,17 +4,11 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 
 import type { FightReply } from '@/engine/protocol';
 import { DEFAULT_BUILDS } from '@/shell/builds';
-import { scenarioOf } from '@/shell/sharedWrites';
+import { keptScenarioOf } from '@/shell/keptScenario';
 import { felarx as felarxFight } from '@/testing/fight';
 import { library } from '@/testing/library';
 
-import {
-  comparedScenarioOf,
-  fightsDue,
-  isSameList,
-  medianAsks,
-  withAnswers,
-} from './comparedAnswers';
+import { fightsDue, isSameList, medianAsks, withAnswers } from './comparedAnswers';
 
 const { shared } = DEFAULT_BUILDS;
 const felarx = {
@@ -34,31 +28,14 @@ const SHARED = {
 const entriesIn = (mode: Scenario['mode']) => {
   const on = SHARED[mode];
   return [
-    { id: '1', scenario: comparedScenarioOf(on, felarx, library) },
-    { id: '2', scenario: comparedScenarioOf(on, braton, library) },
+    { id: '1', scenario: keptScenarioOf(on, { build: felarx }, library) },
+    { id: '2', scenario: keptScenarioOf(on, { build: braton }, library) },
   ];
 };
 
 const fought: FightReply = { status: 'simulated', result: felarxFight.fight };
 
 const notKept = () => false;
-
-describe('comparedScenarioOf', () => {
-  it('gives the same scenario while the build, the shared settings and the library are', () => {
-    const scenario = comparedScenarioOf(shared, felarx, library);
-    expect(comparedScenarioOf(shared, felarx, library)).toBe(scenario);
-    expect(comparedScenarioOf({ ...shared }, felarx, library)).not.toBe(scenario);
-    expect(comparedScenarioOf(shared, felarx, { ...library })).not.toBe(scenario);
-    expect(scenario).toEqual({ ...shared, build: felarx });
-  });
-
-  it('makes it as the build screen does, a melee build swinging as melee hits land', () => {
-    const gram = { ...felarx, weaponId: 'gram-prime' };
-    const scenario = comparedScenarioOf(shared, gram, library);
-    expect(scenario).toEqual(scenarioOf(shared, gram, library));
-    expect(scenario.aim).not.toEqual(shared.aim);
-  });
-});
 
 describe('fightsDue', () => {
   it('fights every build in expected value until each is answered', () => {

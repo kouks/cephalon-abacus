@@ -24,7 +24,7 @@ const meta = {
   args: {
     screen: {
       shown,
-      scenario: scenarioOf(DEFAULT_BUILDS.shared, shown.build, library),
+      scenario: scenarioOf(DEFAULT_BUILDS.shared, shown, library),
       attacks: undefined,
       run: { fight: undefined, fightScenario: undefined, isFightOutOfDate: false },
     },

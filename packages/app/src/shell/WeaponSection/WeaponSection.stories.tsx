@@ -26,7 +26,7 @@ const felarx = withSlots(must(DEFAULT_BUILDS.builds[0], 'A default build'), {
 const Live = ({ start, isStale }: { readonly start: Build; readonly isStale?: boolean }) => {
   const [build, setBuild] = useState(start);
   const scenario = {
-    ...scenarioOf(DEFAULT_BUILDS.shared, build.build, library),
+    ...scenarioOf(DEFAULT_BUILDS.shared, build, library),
     mode: 'expected' as const,
   };
   const result = evaluateNow(scenario, library);

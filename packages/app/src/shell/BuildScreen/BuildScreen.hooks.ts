@@ -15,7 +15,8 @@ import { noticesOf, type Shown } from '../notices';
 import { keepBuilds, startingBuilds } from '../savedBuilds';
 import type { Asking, ByTab } from '../answers';
 import { answersTo, attacksOf, FIGHT_WAIT, fightPlanOf, keepAnswer } from '../answers';
-import { scenarioOf, settingsOf } from '../sharedWrites';
+import { keptScenarioOf } from '../keptScenario';
+import { settingsOf } from '../sharedWrites';
 import type { BuildScreenProps } from './BuildScreen';
 
 const useLibrary = (engine: Engine) => {
@@ -110,9 +111,8 @@ const useNotices = (run: ReturnType<typeof useRun>, library: Library | undefined
  * The scenario of the build shown, the same object until it changes, and its tab: held on Compare,
  * its fights paused there, as the screen's asks would replace the comparison's (ABA-408).
  */
-const useScenario = (state: Builds, { build, target }: Build, library: Library | undefined) => {
-  const settings = settingsOf(state.shared, target);
-  const scenario = useMemo(() => scenarioOf(settings, build, library), [settings, build, library]);
+const useScenario = (state: Builds, shown: Build, library: Library | undefined) => {
+  const scenario = keptScenarioOf(settingsOf(state.shared, shown.target), shown, library);
   const live: Asking = { scenario, tab: state.selected };
   const [held, setHeld] = useState(live);
   if (isComparison(state, state.selected)) return held;

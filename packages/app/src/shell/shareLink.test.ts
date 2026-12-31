@@ -54,6 +54,15 @@ const modded = labelBuild(
 );
 
 describe('a share link', () => {
+  it('carries how many of its melee hits land on the head (ABA-661)', async () => {
+    const gram = addBuild(DEFAULT_BUILDS, weaponOf('gram-prime'));
+    const headshotsOf = async (builds: typeof gram) =>
+      (await linkOf(`#${hashOf({ builds, graphs: GRAPHS }, library)}`, library))?.builds.builds[0]
+        ?.headshots;
+    expect(await headshotsOf(gram)).toBeUndefined();
+    expect(await headshotsOf(withShown(gram, { ...shownBuild(gram), headshots: 0.6 }))).toBe(0.6);
+  });
+
   it('carries the build on screen alone, the target, run settings and graphs, after its mark (ABA-403, ABA-617)', async () => {
     const hash = hashOf({ builds: two, graphs: GRAPHS }, library);
     expect(hash).toMatch(/^3\.[\w-]+$/);
