@@ -3,7 +3,7 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import { patchedBuild } from '@/combat/combat';
-import { MELEE_AIM, MELEE_DISTANCE } from '@/melee/meleeSetup';
+import { meleeAim, MELEE_DISTANCE } from '@/melee/meleeSetup';
 import { startingStance } from '@/melee/meleeWrites';
 import { distanceAfter } from '@/target/distance';
 
@@ -15,14 +15,18 @@ import { type Target, targetOf, withTarget } from './targets';
 
 type Settings = Builds['shared'];
 
+/** What of a build's tab its scenario is made of. */
+export type Fought = Pick<Build, 'build'> & { readonly headshots?: number | undefined };
+
 /**
- * A build's scenario, with its tab's settings (`settingsOf`). A melee weapon's hits land as melee
- * hits do, wherever the guns aim, from beside the target, however far off they are (ABA-620), and a build with nothing in its stance slot swings its class's
- * own combos, as the Melee dialog's None does (ABA-383).
+ * A build's scenario, with its tab's settings (`settingsOf`). A melee weapon's hits land on the
+ * head as often as the build says, wherever the guns aim, from beside the target, however far off they
+ * are (ABA-620), and a build with nothing in its stance slot swings its class's own combos, as the
+ * Melee dialog's None does (ABA-383).
  */
 export const scenarioOf = (
   settings: Settings,
-  build: Scenario['build'],
+  { build, headshots }: Fought,
   library: Library | undefined,
 ): Scenario => {
   const weapon = library?.weapons.get(build.weaponId);
@@ -30,7 +34,7 @@ export const scenarioOf = (
   const stance = build.stance ?? startingStance({ weapon, stances: [...library.stances.values()] });
   return {
     ...settings,
-    aim: MELEE_AIM,
+    aim: meleeAim(headshots),
     distance: MELEE_DISTANCE,
     build: patchedBuild(build, { stance }),
   };

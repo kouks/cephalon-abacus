@@ -17,6 +17,8 @@ export type Build = BuildTab & {
   readonly build: Scenario['build'];
   readonly slots: Layout;
   readonly polarities?: SlotPolarities;
+  /** The share of its melee hits that land on the head: 15% where it doesn't say (ABA-661). */
+  readonly headshots?: number;
   /** Its Warframe's aura and arcanes, whose modules follow the weapon's. */
   readonly warframe?: WarframeLayout;
   /** The pieces of sets its Warframe wears, whose modules follow the aura and arcanes (ABA-531). */

@@ -13,6 +13,8 @@ import { useMeleeDialog } from './MeleeDialog.hooks';
 
 export type MeleeDialogProps = {
   readonly build: Scenario['build'];
+  /** The share of its hits that land on the head. */
+  readonly headshots: number;
   readonly context: MeleeContext;
   /** What the build's tab says, beside the title: "A · Gram Prime". */
   readonly buildName: string;
@@ -20,6 +22,7 @@ export type MeleeDialogProps = {
   readonly onOpenChange: (isOpen: boolean) => void;
   /** Each change at once: there is no Save. */
   readonly onChange: (build: Scenario['build']) => void;
+  readonly onHeadshotsChange: (headshots: number) => void;
 };
 
 type Fields = ReturnType<typeof useMeleeDialog>;
@@ -38,8 +41,8 @@ const AttackField = ({ attack: { isSelect, ...attack } }: Pick<Fields, 'attack'>
   );
 
 /**
- * A melee weapon's setup in one place (ABA-383): the stance in its slot and the combo the fight starts
- * at on the left; the attack, the stance's combo where it has a choice of them, and when to heavy
+ * A melee weapon's setup in one place (ABA-383): the stance in its slot, the combo the fight starts at
+ * and how many hits land on the head on the left; the attack, the stance's combo where it has a choice of them, and when to heavy
  * attack, on Tennokai too with a Tennokai mod, on the right. Each change applies at once.
  */
 export const MeleeDialog = (props: MeleeDialogProps) => {
@@ -58,6 +61,7 @@ export const MeleeDialog = (props: MeleeDialogProps) => {
           <Select {...fields.stance} />
           <div className={styles.start}>
             <NumberField {...fields.start} />
+            <NumberField {...fields.headshots} />
           </div>
         </div>
         <div className={styles.swings}>
@@ -71,7 +75,6 @@ export const MeleeDialog = (props: MeleeDialogProps) => {
           )}
         </div>
       </div>
-      <p className={styles.foot}>{fields.foot}</p>
     </Dialog>
   );
 };

@@ -38,7 +38,7 @@ const rowsOf = (weaponId: string, moduleIds: readonly string[], change: object =
     ...change,
   } as const;
   const shared = { ...SHARED, enemy: { ...SHARED.enemy, id: 'neutral-dummy', level: 1 } };
-  const [attack] = evaluateNow(scenarioOf(shared, build, library), library).byAttack;
+  const [attack] = evaluateNow(scenarioOf(shared, { build }, library), library).byAttack;
   const damage = weaponOf(weaponId).attacks[0]?.damage ?? {};
   return attack === undefined ? [] : attackRowsOf(attack, damage);
 };
@@ -48,7 +48,7 @@ const sumsOf = (rows: ReturnType<typeof rowsOf>, label: string) =>
 
 it('closes every changed row of a real build on its value, as its row shows it (ABA-583)', async () => {
   const featured = await Promise.all(FEATURED_LINKS.map(featuredFightOf));
-  const own = DEFAULT_BUILDS.builds.map(({ build }) => ({
+  const own = DEFAULT_BUILDS.builds.map((build) => ({
     scenario: scenarioOf(SHARED, build, library),
     library,
   }));

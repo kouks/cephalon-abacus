@@ -1,4 +1,4 @@
-import { array, int, literal, object, record, string, union, type output } from 'zod';
+import { array, int, literal, number, object, record, string, union, type output } from 'zod';
 
 import { polaritySchema } from '@abacus/data/schema/module';
 import { moduleInstanceSchema, scenarioSchema } from '@abacus/data/schema/scenario';
@@ -17,7 +17,6 @@ import { warframeSchema } from './warframe';
 export const BUILDS_KEY = 'abacus.builds.v1';
 
 const scenario = scenarioSchema.unwrap();
-const slotsSchema = record(string(), moduleInstanceSchema);
 /** What a build and a comparison both have: an id, a label, and a target of its own (ABA-585). */
 const tabSchema = object({
   id: string(),
@@ -28,8 +27,9 @@ const tabSchema = object({
 const buildSchema = tabSchema.extend({
   name: string(),
   build: scenario.shape.build,
-  slots: slotsSchema,
+  slots: record(string(), moduleInstanceSchema),
   polarities: record(string(), union([polaritySchema, literal('none')])).exactOptional(),
+  headshots: number().min(0).max(1).exactOptional(),
   warframe: warframeSchema.exactOptional(),
   pieces: array(moduleInstanceSchema).exactOptional(),
   buffs: array(moduleInstanceSchema).exactOptional(),

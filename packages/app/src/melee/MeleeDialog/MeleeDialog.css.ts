@@ -28,8 +28,13 @@ export const setup = style([
 
 export const swings = style([column]);
 
-/** A number of a few digits. */
-export const start = style({ width: '7rem' });
+/** Numbers of a few digits, one over the other. */
+export const start = style({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: theme.space[5],
+  width: '7rem',
+});
 
 /**
  * The heavy rule in half the column, as its options are short, and Heavy on Tennokai beside it; under
@@ -41,13 +46,4 @@ export const heavy = style({
   gap: theme.space[4],
   alignItems: 'start',
   '@media': { [PHONE]: { gridTemplateColumns: 'minmax(0, 1fr)' } },
-});
-
-/** One muted line across the foot. */
-export const foot = style({
-  margin: 0,
-  padding: `${theme.space[3]} ${theme.space[5]}`,
-  borderTop: `1px solid ${theme.color.line.default}`,
-  color: theme.color.text.muted,
-  fontSize: theme.size.sm,
 });

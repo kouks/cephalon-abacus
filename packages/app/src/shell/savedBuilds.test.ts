@@ -68,6 +68,14 @@ describe('the builds the browser keeps', () => {
     expect(loadBuilds(storage)?.builds).toHaveLength(2);
   });
 
+  it('keeps how many of a build’s melee hits land on the head, a share alone (ABA-661)', () => {
+    const with60 = withShown(two, { ...shownBuild(two), headshots: 0.6 });
+    const storage = memoryStorage();
+    saveBuilds(storage, with60);
+    expect(loadBuilds(storage)).toEqual(with60);
+    expect(loadBuilds(kept(JSON.stringify(with60).replace('0.6', '1.6')))).toBeUndefined();
+  });
+
   it('keeps a Kuva weapon’s Valence bonus', () => {
     const storage = memoryStorage();
     const added = addBuild(DEFAULT_BUILDS, weaponOf('kuva-hek'));

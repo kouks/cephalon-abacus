@@ -19,7 +19,7 @@ const { shared } = DEFAULT_BUILDS;
 
 /** The build as the screen has it, evaluated and not fought. */
 const onScreen = (shown: Build): OnScreen => {
-  const scenario = scenarioOf(shared, shown.build, library);
+  const scenario = scenarioOf(shared, shown, library);
   const attacks = evaluateNow(scenario, library).byAttack;
   return {
     shown,

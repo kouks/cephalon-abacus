@@ -2,7 +2,7 @@ import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
-import { slottedOf } from '@/melee/meleeSetup';
+import { MELEE_HEADSHOTS, slottedOf } from '@/melee/meleeSetup';
 import { STANCE_CAPACITY } from '@/mods/capacity';
 
 import type { WeaponSectionProps } from './WeaponSection/WeaponSection';
@@ -24,6 +24,7 @@ export const meleePartsOf = (props: WeaponSectionProps, weapon: Weapon) => {
   const isSlotted = slottedOf(build.build, { weapon, stances }) !== undefined;
   const melee = attacks && {
     build: build.build,
+    headshots: build.headshots ?? MELEE_HEADSHOTS,
     context: {
       weapon,
       modes: attacks,
@@ -33,6 +34,9 @@ export const meleePartsOf = (props: WeaponSectionProps, weapon: Weapon) => {
     buildName: props.buildName,
     onChange: (next: Scenario['build']) => {
       onChange({ ...build, build: next });
+    },
+    onHeadshotsChange: (headshots: number) => {
+      onChange({ ...build, headshots });
     },
   };
   return { capacityBonus: isSlotted ? STANCE_CAPACITY : 0, melee };

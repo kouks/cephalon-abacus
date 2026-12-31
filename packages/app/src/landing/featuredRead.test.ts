@@ -39,7 +39,7 @@ describe('a featured link (ABA-497)', () => {
   it('is read into its one build, the scenario the build screen fights, and its riven', async () => {
     const read = await featuredFightOf(linkTo(felarx), 0);
     expect(read.build.label).toBe('Viral crit');
-    expect(read.scenario).toEqual(scenarioOf(felarx.shared, read.build.build, read.library));
+    expect(read.scenario).toEqual(scenarioOf(felarx.shared, read.build, read.library));
     expect(read.library.modules.get(felarxRiven.id)?.name).toBe(felarxRiven.name);
   });
 

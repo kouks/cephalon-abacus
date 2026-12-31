@@ -5,37 +5,12 @@ import type { SimulationResult } from '@abacus/engine';
 import type { Engine } from '@/engine/connectEngine';
 import type { FightReply, GainsReply, Reply } from '@/engine/protocol';
 import { type Answer, fightPlanOf } from '@/shell/answers';
-import type { Builds } from '@/shell/builds';
-import { scenarioOf } from '@/shell/sharedWrites';
 
 /** A compared build's id and the scenario it fights in. */
 export type Entry = { readonly id: string; readonly scenario: Scenario };
 
 /** Each compared build's latest answer, by its id. */
 export type ById<T> = ReadonlyMap<string, Answer<T>>;
-
-type Made = { readonly library: Library; readonly scenario: Scenario };
-
-const scenarios = new WeakMap<Builds['shared'], WeakMap<Scenario['build'], Made>>();
-
-/**
- * A build's scenario as the build screen makes it (`scenarioOf`), the same object while its build,
- * the comparison's settings and the library are, as the engine's answers are matched to the scenario
- * they answer, and a fight kept from the build's own tab is found.
- */
-export const comparedScenarioOf = (
-  settings: Builds['shared'],
-  build: Scenario['build'],
-  library: Library,
-): Scenario => {
-  const byBuild = scenarios.get(settings) ?? new WeakMap<Scenario['build'], Made>();
-  scenarios.set(settings, byBuild);
-  const made = byBuild.get(build);
-  if (made?.library === library) return made.scenario;
-  const scenario = scenarioOf(settings, build, library);
-  byBuild.set(build, { library, scenario });
-  return scenario;
-};
 
 /** One kind of answer the Compare page has in, by build, kept with the engine it came from. */
 export type Kept<T> = WeakMap<Engine, ById<T>>;

@@ -16,7 +16,7 @@ const buildOf = (weaponId: string, build: Partial<Build> = {}) =>
 
 const STANCELESS = { stance: { id: 'stanceless-heavy-blade', combo: 'neutral' as const } };
 
-const dialog = (build: Build, { hasTennokai = false } = {}) => {
+const dialog = (build: Build, { hasTennokai = false, onHeadshotsChange = vi.fn() } = {}) => {
   const onChange = vi.fn<(next: Build) => void>();
   render(
     <MeleeDialog
@@ -26,6 +26,8 @@ const dialog = (build: Build, { hasTennokai = false } = {}) => {
       isOpen
       onOpenChange={vi.fn()}
       onChange={onChange}
+      headshots={0.15}
+      onHeadshotsChange={onHeadshotsChange}
     />,
   );
   return onChange;
@@ -151,7 +153,15 @@ it('lists a glaive’s six firing modes in a Select', async () => {
   expect(onChange.mock.lastCall?.[0].attackId).toBe('charged-throw');
 });
 
-it('says where melee hits land', () => {
-  dialog(buildOf('gram-prime', STANCELESS));
-  expect(screen.getByText('Melee hits land on the head 15% of the time')).toBeTruthy();
+it('sets how many hits land on the head, 15% again where it is cleared (ABA-661)', async () => {
+  const onHeadshotsChange = vi.fn();
+  dialog(buildOf('gram-prime', STANCELESS), { onHeadshotsChange });
+  const field = screen.getByRole<HTMLInputElement>('textbox', { name: /Headshots/ });
+  expect(field.value).toBe('15%');
+  await userEvent.click(field);
+  await userEvent.keyboard('{ArrowUp}');
+  expect(onHeadshotsChange).toHaveBeenLastCalledWith(0.2);
+  await userEvent.clear(field);
+  await userEvent.tab();
+  expect(onHeadshotsChange).toHaveBeenLastCalledWith(0.15);
 });

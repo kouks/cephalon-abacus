@@ -4,8 +4,11 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 
 type Build = Scenario['build'];
 
-/** Where melee hits land, wherever a gun aims: on the head 15% of the time (ABA-383). */
-export const MELEE_AIM = { head: 0.15, body: 0.85 } as const;
+/** The share of melee hits that land on the head, where a build doesn't say (ABA-383). */
+export const MELEE_HEADSHOTS = 0.15;
+
+/** Where a build's melee hits land, wherever a gun aims: on the head as often as it says (ABA-661). */
+export const meleeAim = (headshots = MELEE_HEADSHOTS) => ({ head: headshots, body: 1 - headshots });
 
 /** Metres a melee player stands from its target, whatever a gun's distance: within every reach (ABA-620). */
 export const MELEE_DISTANCE = 1;
