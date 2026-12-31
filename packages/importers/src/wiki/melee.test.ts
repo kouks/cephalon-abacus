@@ -219,6 +219,17 @@ describe('a wiki melee weapon, as our weapon (ABA-156)', () => {
     expect(second('Exalted Weapon')).toEqual([]);
   });
 
+  it('knocks down with both of a scythe’s heavy attacks, as Pavel’s Harmony does (ABA-659)', () => {
+    const { attacks } = meleeFrom(weaponOf('Scythe'));
+    const forcedProcs = [
+      { status: 'bleed', count: 1 },
+      { status: 'knockdown', count: 1 },
+    ];
+    for (const id of ['heavy', 'second-heavy']) {
+      expect(attacks.find((attack) => attack['id'] === id)).toMatchObject({ forcedProcs });
+    }
+  });
+
   it('makes an Incarnon weapon’s unmapped attack its form, as the Incarnon page times it', () => {
     const innodem = weaponOf('Dagger')
       .replace('Name = "Sharp Thing"', 'Name = "Innodem", Traits = { "Zariman", "Incarnon" }')

@@ -40,7 +40,9 @@ export type HeavyHit = readonly [share: number, procs?: readonly string[]];
 
 /**
  * A class's heavy attack's forced procs, where it is one hit, from the wiki's Melee page (BIBLE
- * §12): Lifted on a heavy blade, which the weapon data lacks (Pavel saw it).
+ * §12): Lifted on a heavy blade, which the weapon data lacks (Pavel saw it), and Knockdown on a
+ * scythe, which the page lacks (ABA-659): Pavel's Melee Afflictions brings a Harmony's 1 Slash to 7,
+ * which takes a knockdown.
  */
 export const HEAVY_PROCS: Readonly<Record<string, readonly string[]>> = {
   'blade-and-whip': ['knockdown'],
@@ -53,7 +55,7 @@ export const HEAVY_PROCS: Readonly<Record<string, readonly string[]>> = {
   nunchaku: ['knockdown'],
   polearm: ['knockdown'],
   rapier: ['bleed'],
-  scythe: ['bleed'],
+  scythe: ['bleed', 'knockdown'],
   sparring: [],
   staff: ['knockdown'],
   sword: ['lifted'],
@@ -96,7 +98,7 @@ export const SECOND_HEAVY_HITS: Readonly<Record<string, readonly HeavyHit[]>> = 
   nunchaku: [[5, ['knockdown']]],
   polearm: [[6, ['knockdown']]],
   rapier: [[4.5, ['bleed']]],
-  scythe: [[6, ['bleed']]],
+  scythe: [[6, ['bleed', 'knockdown']]],
   sparring: [[3], [3], [3], [3, ['bleed']], [3, ['bleed']]],
   staff: [[5, ['knockdown']]],
   sword: [[5, ['knockdown']]],
