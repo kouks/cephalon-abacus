@@ -22,11 +22,13 @@ const unspent = (totals: BucketTotals, spawn: Spawn): BucketTotals =>
   );
 
 /**
- * A flat one can't crit, as none of the weapon's bonuses but faction changes it (Cascadia Empowered's
- * page, Concealed Explosives').
+ * The combo multiplies the weapon hit already (ABA-662). A flat one can't crit, as none of the weapon's
+ * bonuses but faction changes it (Cascadia Empowered's page, Concealed Explosives').
  */
-const flagsOf = ({ flags = [] }: BuiltAttack['attack'], { flat }: Spawn) =>
-  flat === undefined ? flags : flags.filter((flag) => flag !== 'canCrit');
+const flagsOf = ({ flags = [] }: BuiltAttack['attack'], { flat }: Spawn): typeof flags => [
+  ...flags.filter((flag) => flag !== 'abilityCombo' && (flat === undefined || flag !== 'canCrit')),
+  'noCombo',
+];
 
 /** Its type alone, or each type's share of it (Melee Afflictions'). */
 const typesOf = (
@@ -74,8 +76,9 @@ export const extraAttackOf = (built: BuiltAttack, spawn: Spawn, weaponHit: numbe
     ...built,
     attack: { ...built.attack, flags: flagsOf(built.attack, spawn), forcedProcs: forcedBy(spawn) },
     totals: unspent(built.totals, spawn),
-    // The weapon hit has the stance's multipliers in it already.
+    // The weapon hit has the stance's multipliers and the shot combo in it already.
     stance: undefined,
+    sniperCombo: undefined,
     composition: {
       moddedBase: unmodded(base),
       damage: unmodded(base),

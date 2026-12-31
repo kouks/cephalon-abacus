@@ -5,6 +5,7 @@ import { enemy } from '@abacus/data/testing/fixtures';
 
 import { add, mod } from '@/testing/build';
 import { attackOf, measureBuild, simulateBuild } from '@/testing/metrics';
+import type { HitTrace } from '@/trace/hitTrace';
 
 /** The test rifle as a sword: the same numbers, in the melee slot. */
 const SWORD = { slot: 'melee', class: ['sword'] };
@@ -150,6 +151,48 @@ describe('Toxic Lash on a gun and on a melee weapon (the wiki’s Toxic Lash pag
   it('is 30% of each hit on a gun, and doubled to 60% on melee', () => {
     expect(shareOf({})).toBeCloseTo(0.3, 12);
     expect(shareOf(SWORD)).toBeCloseTo(0.6, 12);
+  });
+});
+
+describe('an extra hit at a combo (the wiki’s Extra Hit page, ABA-662)', () => {
+  const COMBO = 80;
+  const COUNTED = {
+    ...SWORD,
+    melee: { range: 2.9, comboDuration: 5, followThrough: 0.6, stanceClass: 'heavy-blade' },
+  };
+  const comboOf = ({ trace }: { readonly trace: HitTrace }) =>
+    trace.factors.find(({ name }) => name === 'combo')?.value;
+
+  const heavyAt = (combo: number, spawner: { readonly id: string }) =>
+    hitOf({
+      modules: [spawner],
+      weapon: COUNTED,
+      change: {
+        attacks: [{ ...swing(1), flags: ['canCrit', 'heavy'] }],
+        build: { combo, modules: [{ moduleId: spawner.id }] },
+      },
+    });
+
+  it('is its share of a heavy at 5x, not × the combo again', () => {
+    const { hit, extras } = heavyAt(COMBO, XATA);
+    expect(comboOf(hit)).toBe(5);
+    expect((extras[0]?.hit.total ?? 0) / hit.total).toBeCloseTo(0.26, 12);
+  });
+
+  it('is the heavy again where it is a copy, combo and all', () => {
+    const { hit, extras } = heavyAt(COMBO, DUPLICATE);
+    expect(extras[0]?.hit.total).toBeCloseTo(hit.total, 9);
+  });
+
+  it('is its share of a sniper rifle’s shot at 2.5x', () => {
+    const { hit, extras } = hitOf({
+      modules: [XATA],
+      critChance: 0,
+      weapon: { sniperCombo: { minHits: 1, reset: 2 } },
+      change: { build: { aiming: true, sniperCombo: 15, modules: [{ moduleId: 'xata' }] } },
+    });
+    expect(hit.trace.factors.find(({ name }) => name === 'sniperCombo')?.value).toBe(2.5);
+    expect((extras[0]?.hit.total ?? 0) / hit.total).toBeCloseTo(0.26, 12);
   });
 });
 

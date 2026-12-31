@@ -55,8 +55,8 @@ export type BuiltAttack = {
   readonly carried?: ReadonlyMap<string, Carried>;
   /** The combo multiplier its hits are at (BIBLE §12). Absent: not a melee weapon. */
   readonly combo?: number;
-  /** The shot combo's multiplier its hits are at (BIBLE §4). Absent: no shot combo. */
-  readonly sniperCombo?: number;
+  /** The shot combo's multiplier its hits are at (BIBLE §4). Absent: no shot combo, as an extra hit has. */
+  readonly sniperCombo?: number | undefined;
   /** The build's switches, at the stacks it was built with (BIBLE §13). Absent: it has none. */
   readonly switches?: readonly Switched[];
   /** The stance hit it is (BIBLE §12). Absent: none, as an extra hit of its own type has. */
