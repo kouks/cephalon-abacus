@@ -11,3 +11,7 @@ allowBuilds:
   lefthook: false
   tesseract.js: false
   workerd: false
+
+# Wrangler's miniflare pins a ws with known vulnerabilities (ABA-663). Drop this once it asks for 8.23.4 or later itself.
+overrides:
+  miniflare>ws: ^8.23.4
