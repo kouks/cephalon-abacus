@@ -1,0 +1,289 @@
+{
+  "id": "T-141",
+  "question": "Does a full Harmony build's heavy attack hit for what the engine says, every mod and buff at once?",
+  "bible": "§14",
+  "gameVersion": "45.0.5.1",
+  "reports": [
+    {
+      "on": "2026-12-31",
+      "words": "This is my full build's hit against a Steel Path Corrupted Heavy Gunner level 210. The red 164k is the base hit and the white 3.2m is the Afflictions \"base\" hit. [The screenshot shows 164,169 in red with !!, and 3,193,511 in white, each with the Slash mark.]"
+    },
+    {
+      "on": "2026-12-31",
+      "words": "The strength might have been slightly lower, around 185% because I didn't have Molt Augmented stacked."
+    },
+    {
+      "on": "2026-12-31",
+      "words": "Also the frame has Corrosive Projection."
+    },
+    {
+      "on": "2026-12-31",
+      "words": "Pretty sure it wasn't a headshot. Also I did have _some_ Molt Augmented stacks but 10-15 at most I would say."
+    }
+  ],
+  "notes": "Read by Pavel off a screenshot, with one of the arsenal and one of the riven's card. The build is his share link's, whose conditionals are all on (5x combo from Galvanized Reflex, 4 stacks of Galvanized Steel), with the riven's stats as the card shows them. The link has 243% ability strength; without the 60% of a full Molt Augmented it is 183%, which is inferred: Roar and Wrathful Advance keep the strength they were cast at, so his 10 to 15 stacks came after them (at 186% the engine gives 164,869 and 3,220,761). The ratio of the two numbers says the same without the combo, the crit or the armor, 183.03%. The riven's card shows a tenth of a percent: half of one is 0.011% of the heavy hit, by its crit damage, and 0.029% of the extra hit, by its status damage too, which are the tolerances. The extra hit follows the crit of the heavy that made it, a red!!, so a made-up mod makes every hit one in its case. The bleed both hits land at once wasn't read, as the extra hit alone is over 4 times the gunner's health.",
+  "modules": [
+    {
+      "id": "harmony-plaga-acrides",
+      "name": "Harmony Plaga-acrides",
+      "source": "https://wiki.warframe.com/w/Riven_Mods",
+      "gameVersion": "45.0.5.1",
+      "kind": "riven",
+      "compat": {
+        "slots": ["melee"]
+      },
+      "effects": [
+        {
+          "bucket": "crit.damage",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.092
+        },
+        {
+          "bucket": "status.damage",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.096
+        },
+        {
+          "bucket": "status.duration",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.194
+        },
+        {
+          "bucket": "damage.ips.puncture",
+          "op": "STACKING_MULTIPLY",
+          "value": -1.59
+        }
+      ]
+    },
+    {
+      "id": "always-red-2",
+      "name": "Every hit red!!, as the one read: the build's 430% crit chance to 500%",
+      "source": "https://wiki.warframe.com/w/Critical_Hit",
+      "gameVersion": "45.0.5.1",
+      "kind": "mod",
+      "rank": {
+        "max": 0,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["melee"]
+      },
+      "effects": [
+        {
+          "bucket": "crit.chanceFlat",
+          "op": "ADD",
+          "value": 0.7
+        }
+      ]
+    }
+  ],
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "the heavy attack, a tier 5 crit",
+      "tolerance": {
+        "hits": 19
+      },
+      "scenario": {
+        "build": {
+          "weaponId": "harmony",
+          "attackId": "heavy",
+          "modules": [
+            {
+              "moduleId": "killing-blow",
+              "rank": 5
+            },
+            {
+              "moduleId": "primed-pressure-point",
+              "rank": 10
+            },
+            {
+              "moduleId": "primed-smite-orokin",
+              "rank": 10
+            },
+            {
+              "moduleId": "lasting-sting",
+              "rank": 10
+            },
+            {
+              "moduleId": "galvanized-reflex",
+              "rank": 10
+            },
+            {
+              "moduleId": "galvanized-steel",
+              "rank": 10
+            },
+            {
+              "moduleId": "harmony-plaga-acrides"
+            },
+            {
+              "moduleId": "galvanized-elementalist",
+              "rank": 10
+            },
+            {
+              "moduleId": "melee-afflictions",
+              "rank": 5
+            },
+            {
+              "moduleId": "tauforged-violet-shard-melee-critical-damage",
+              "rank": 0
+            },
+            {
+              "moduleId": "tauforged-violet-shard-melee-critical-damage",
+              "rank": 0
+            },
+            {
+              "moduleId": "wrathful-advance"
+            },
+            {
+              "moduleId": "roar-subsumed"
+            },
+            {
+              "moduleId": "corrosive-projection",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "on",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "abilityStrength": 1.83,
+          "player": {
+            "energy": 501,
+            "maxEnergy": 501
+          },
+          "stance": {
+            "id": "reaping-spiral"
+          }
+        },
+        "enemy": {
+          "id": "corrupted-heavy-gunner",
+          "level": 210,
+          "steelPath": true,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "red!!": 164169
+        }
+      }
+    },
+    {
+      "name": "Melee Afflictions' extra hit",
+      "tolerance": {
+        "hits": 920
+      },
+      "scenario": {
+        "build": {
+          "weaponId": "harmony",
+          "attackId": "heavy",
+          "modules": [
+            {
+              "moduleId": "killing-blow",
+              "rank": 5
+            },
+            {
+              "moduleId": "primed-pressure-point",
+              "rank": 10
+            },
+            {
+              "moduleId": "primed-smite-orokin",
+              "rank": 10
+            },
+            {
+              "moduleId": "lasting-sting",
+              "rank": 10
+            },
+            {
+              "moduleId": "galvanized-reflex",
+              "rank": 10
+            },
+            {
+              "moduleId": "galvanized-steel",
+              "rank": 10
+            },
+            {
+              "moduleId": "harmony-plaga-acrides"
+            },
+            {
+              "moduleId": "galvanized-elementalist",
+              "rank": 10
+            },
+            {
+              "moduleId": "melee-afflictions",
+              "rank": 5
+            },
+            {
+              "moduleId": "tauforged-violet-shard-melee-critical-damage",
+              "rank": 0
+            },
+            {
+              "moduleId": "tauforged-violet-shard-melee-critical-damage",
+              "rank": 0
+            },
+            {
+              "moduleId": "wrathful-advance"
+            },
+            {
+              "moduleId": "roar-subsumed"
+            },
+            {
+              "moduleId": "corrosive-projection",
+              "rank": 5
+            },
+            {
+              "moduleId": "always-red-2"
+            }
+          ],
+          "conditionals": {
+            "all": "on",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "abilityStrength": 1.83,
+          "player": {
+            "energy": 501,
+            "maxEnergy": 501
+          },
+          "stance": {
+            "id": "reaping-spiral"
+          }
+        },
+        "enemy": {
+          "id": "corrupted-heavy-gunner",
+          "level": 210,
+          "steelPath": true,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "extras": [
+          {
+            "colour": "white",
+            "shown": {
+              "health": 3193511
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
