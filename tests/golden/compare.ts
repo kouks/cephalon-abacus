@@ -5,6 +5,7 @@ import type { Colour } from '@abacus/data/schema/goldenObserved';
 import { COLOURS } from '@abacus/data/schema/goldenObserved';
 import type { AttackMetrics } from '@abacus/engine';
 
+import { compareAtOnce } from './atOnce';
 import type { Comparison } from './comparison';
 import { compareBreaks } from './breaks';
 import { comparePulses } from './pulses';
@@ -141,6 +142,7 @@ export const compare = (
     ...compareDepleted(observed, run),
     ...compareLayered(observed, run, tolerance),
     ...compareExtras(observed, attack, tolerance),
+    ...compareAtOnce(observed, attack, tolerance),
     ...compareTicks(observed, () => hitOf(attack, side), tolerance.hits ?? 0),
     ...comparePulses(observed, run, tolerance),
     ...compareBreaks(observed, attack, tolerance.hits ?? 0),

@@ -84,6 +84,8 @@ const observedSchema = object({
   extras: list(extraSchema).exactOptional(),
   /** What the DoTs of all a hit's extra hits ticked, as the one number the game showed (T-119). */
   extrasTick: pulseSchema.exactOptional(),
+  /** All the ticks of a hit's procs and of its extra hits', as the one number Harmony shows (T-140). */
+  atOnce: pulseSchema.exactOptional(),
 })
   .refine((observed) => Object.keys(observed).length > 0, 'Expected something observed')
   .refine(({ hits, hitsOf }) => hitsOf === undefined || hits !== undefined, 'hitsOf needs hits');
@@ -93,6 +95,8 @@ const toleranceSchema = object({
   arsenal: nonNegative.exactOptional(),
   hits: nonNegative.exactOptional(),
   seconds: nonNegative.exactOptional(),
+  /** Of `atOnce` alone, as a share of the number, which many ticks add up to. */
+  atOnce: nonNegative.exactOptional(),
 });
 
 const reportSchema = object({
