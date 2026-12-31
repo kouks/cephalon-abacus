@@ -3,6 +3,20 @@
 Every release of Cephalon Abacus, newest first: the app's version, the engine's, and the game version
 the library targets. `pnpm release:prepare` writes each entry from main's commits.
 
+## 1.2.0 – 2026-12-31
+
+Engine 0.2.0 · Game 45.0.5.1
+
+### Added
+
+- Set how often melee hits land on the head ([#775](https://github.com/kouks/cephalon-abacus/pull/775))
+- Land harmony's slash at once on a heavy attack ([#774](https://github.com/kouks/cephalon-abacus/pull/774))
+
+### Fixed
+
+- Count the combo once on a heavy attack's extra hits ([#773](https://github.com/kouks/cephalon-abacus/pull/773))
+- Make melee afflictions work on scythe heavy attacks ([#772](https://github.com/kouks/cephalon-abacus/pull/772))
+
 ## 1.1.0 – 2026-12-22
 
 Engine 0.1.0 · Game 45.0.5.1
