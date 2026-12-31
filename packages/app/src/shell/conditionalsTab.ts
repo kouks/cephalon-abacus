@@ -1,3 +1,4 @@
+import type { Trigger } from '@abacus/data/schema/condition';
 import type { Conditionals } from '@abacus/data/schema/conditionals';
 import type { Scenario } from '@abacus/data/schema/scenario';
 import type { HitTrace } from '@abacus/engine';
@@ -35,14 +36,14 @@ export const conditionalsOf = (
     readonly write: Write;
     readonly onSetStatuses: () => void;
     readonly weaponName: string;
-    readonly isMelee: boolean;
+    readonly kills: readonly Trigger[];
     /** What spends a conditional's stacks: a shot, or a melee weapon's swing. */
     readonly shot: string;
   },
 ) => {
   const { library, scenario } = props;
   const { build } = props.build;
-  const { write, onSetStatuses, weaponName, isMelee, shot } = options;
+  const { write, onSetStatuses, weaponName, kills, shot } = options;
   const switches = hit?.switches ?? [];
   return {
     switches,
@@ -51,8 +52,8 @@ export const conditionalsOf = (
     onChange: (conditionals: Conditionals) => {
       write({ conditionals });
     },
-    isMelee,
-    ...ratesOf({ switches, scenario, isMelee, onChange: props.onScenarioChange }),
+    kills,
+    ...ratesOf({ switches, scenario, kills, onChange: props.onScenarioChange }),
     statusNotes: statusNotesOf({ library, scenario, ...defined({ hit }) }),
     onSetStatuses,
     readers: playerReadersOf({

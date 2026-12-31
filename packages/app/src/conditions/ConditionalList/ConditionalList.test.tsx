@@ -2,6 +2,8 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
+import type { Trigger } from '@abacus/data/schema/condition';
+
 import { switchesOf } from '@/testing/switches';
 
 import { ConditionalList } from './ConditionalList';
@@ -158,17 +160,34 @@ it('earns on-cast stacks at the Casts rate, under the rows, no longer kept all f
 });
 
 it('keeps on-melee-kill stacks all fight with a gun, and not with a melee weapon (ABA-424)', () => {
-  const listed = (isMelee: boolean) => (
+  const listed = (kills: readonly Trigger[]) => (
     <ConditionalList
       switches={switchesOf({ weaponId: 'okina-prime', moduleIds: ['berserker-fury'] })}
       conditionals={{ all: 'off', overrides: [] }}
       isAiming={false}
       onChange={vi.fn()}
-      isMelee={isMelee}
+      kills={kills}
     />
   );
-  const { rerender } = render(listed(false));
+  const { rerender } = render(listed([]));
   expect(screen.getByText('kept all fight')).toBeTruthy();
-  rerender(listed(true));
+  rerender(listed(['onMeleeKill']));
+  expect(screen.queryByText('kept all fight')).toBeNull();
+});
+
+it('lists Harmony’s own buff, which only heavy attack kills earn (ABA-667)', () => {
+  const listed = (kills: readonly Trigger[]) => (
+    <ConditionalList
+      switches={switchesOf({ weaponId: 'harmony', moduleIds: [] })}
+      conditionals={{ all: 'off', overrides: [] }}
+      isAiming={false}
+      onChange={vi.fn()}
+      kills={kills}
+    />
+  );
+  const { rerender } = render(listed(['onMeleeKill']));
+  expect(screen.getByText('on heavy attack kill')).toBeTruthy();
+  expect(screen.getByText('kept all fight')).toBeTruthy();
+  rerender(listed(['onMeleeKill', 'onHeavyAttackKill']));
   expect(screen.queryByText('kept all fight')).toBeNull();
 });

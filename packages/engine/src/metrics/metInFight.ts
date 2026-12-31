@@ -7,20 +7,21 @@ import type { InFight } from '@/timeline/switches';
 type Casting = Pick<Scenario, 'castRate'>;
 
 type Fought = {
-  readonly isMelee: boolean;
+  /** What its kills are besides kills (`killTriggersOf`). */
+  readonly kills: readonly Trigger[];
   /** A module is cast in place of a reload (ABA-388). */
   readonly castsToReload: boolean;
 };
 
 /**
  * The triggers a fight holds as the scenario sets them that this one meets: an ability cast, where
- * it has casts (ABA-341), and a melee kill with a melee weapon, whose stacks run out as on-kill ones
- * do, kills or none (ABA-608, ABA-424).
+ * it has casts (ABA-341), and a melee or heavy attack kill with an attack whose kills are, whose stacks
+ * run out as on-kill ones do, kills or none (ABA-608, ABA-424, ABA-667).
  */
-const metOf = ({ castRate = 0 }: Casting, { isMelee, castsToReload }: Fought) =>
+const metOf = ({ castRate = 0 }: Casting, { kills, castsToReload }: Fought) =>
   new Set<Trigger>([
     ...(castRate > 0 || castsToReload ? (['onAbilityCast'] as const) : []),
-    ...(isMelee ? (['onMeleeKill'] as const) : []),
+    ...kills,
   ]);
 
 /** The build's conditionals in a fight: those on a trigger it meets earn stacks, not stay as set. */

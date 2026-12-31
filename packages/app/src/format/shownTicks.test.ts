@@ -46,10 +46,11 @@ const wordsOf = (weaponId: string) => {
   return { counts, totals, ticks, log: log?.replace(/^[\d.]+ stacks?/, 'stacks') };
 };
 
+/** Its 6 s is 7.8 s with Harmonic Resonance on, as its conditionals are by default (ABA-667). */
 it('shows the Slash of a Harmony’s heavy attack as one tick (ABA-660)', () => {
   expect(wordsOf('harmony')).toEqual({
     counts: ['1 tick', '1 tick'],
-    totals: ['One tick', 'The 6 ticks, at once'],
+    totals: ['One tick', 'The 7 ticks, at once'],
     ticks: '1',
     log: 'stacks, all their ticks at once',
   });

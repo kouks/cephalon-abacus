@@ -14275,6 +14275,18 @@
       "family": "harmony",
       "maxRank": 30,
       "polarities": ["madurai", "vazarin"],
+      "innatePassives": [
+        {
+          "bucket": "status.duration",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.3,
+          "condition": {
+            "trigger": "onHeavyAttackKill",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "decay": "all", "duration": 30 }
+          }
+        }
+      ],
       "perkHooks": ["weapon.harmony.collapse"],
       "melee": {
         "range": 2.6,
