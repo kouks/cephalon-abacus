@@ -1,6 +1,13 @@
 {
   "overrides": [
     {
+      "weapon": "harmony",
+      "reason": "Its heavy attacks deal every tick left of Slash, Heat, Toxin, Electricity and Gas on the enemy at once, and end them (the wiki's Harmony page, ABA-660), which its hook does. The weapon data doesn't list it. Its Harmonic Resonance, +30% status duration on a heavy attack kill, isn't in it.",
+      "fields": {
+        "perkHooks": ["weapon.harmony.collapse"]
+      }
+    },
+    {
       "weapon": "innodem",
       "reason": "Its Incarnon form's +3 range and +40% attack speed (the wiki's Innodem page, ABA-147), which the weapon data doesn't list.",
       "fields": {

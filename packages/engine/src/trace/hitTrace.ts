@@ -91,10 +91,19 @@ export type DotTrace = {
   readonly damage: number;
   /** The seconds after the hit that it ticks. */
   readonly times: readonly number[];
+  /** Its ticks all land with the hit instead, as one: Harmony's heavy attacks' (ABA-660). */
+  readonly atOnce?: true;
 };
 
-/** A stack a tick is of: how much of one, and its seed. */
-export type TickStack = { readonly share: number; readonly seed: number };
+/**
+ * A stack a tick is of: how much of one, and its seed. `ticks`: how many of its ticks land in this one,
+ * where a hit collapsed them (Harmony's, ABA-660). Absent: its own alone.
+ */
+export type TickStack = {
+  readonly share: number;
+  readonly seed: number;
+  readonly ticks?: number;
+};
 
 /**
  * One tick in a fight over time, on the enemy as it was then (BIBLE §8, §9): of one DoT proc, or of

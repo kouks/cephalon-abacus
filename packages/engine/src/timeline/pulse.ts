@@ -18,8 +18,8 @@ export type PulseTick = {
 /** The statuses whose pulse is running, with its next pulse to come. */
 export type Pulsing = ReadonlySet<string>;
 
-/** A stack with a seed, as a pulse or a burst adds it in. */
-export type OnPulse = Stack & { readonly dot: StackDot };
+/** A stack with a seed, as a pulse or a burst adds it in: one tick of it, or `ticks` of them. */
+export type OnPulse = Stack & { readonly dot: StackDot; readonly ticks?: number };
 
 /** Seconds within which two moments are one: a pulse's times add up a second at a time. */
 const MOMENT = 1e-9;
@@ -113,8 +113,12 @@ export const oneTickOf = (stacks: readonly OnPulse[], { dot, target }: Together)
   const traced = stacks.map((stack) => ({
     share: stack.amount,
     seed: seedIn(stack, { dot, first, target }),
+    ...(stack.ticks === undefined ? {} : { ticks: stack.ticks }),
   }));
-  const total = traced.reduce((sum, stack) => Math.fround(sum + stack.share * stack.seed), 0);
+  const total = traced.reduce(
+    (sum, { share: stacked, seed: each, ticks = 1 }) => Math.fround(sum + stacked * each * ticks),
+    0,
+  );
   const seed = total / share;
   const { built } = first.dot;
   const { procTotals, assumptions } = built;

@@ -36,6 +36,8 @@ export type EnemyState = {
   readonly adaptation?: Adapted;
   /** What its parts with health of their own have left (BIBLE §11). Absent: it has none. */
   readonly parts?: PartsLeft;
+  /** When each status's stacks last collapsed (ABA-660): their ticks have landed. Absent: none has. */
+  readonly collapsed?: ReadonlyMap<string, number>;
   /** The base armor hits took off for good: Shattering Impact's (ABA-507). Absent: none. */
   readonly shattered?: number;
 };

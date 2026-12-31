@@ -3,6 +3,7 @@ import type { Proc } from '@abacus/data/schema/status';
 import type { Assumptions } from '@/assumptions';
 import type { BuiltAttack } from '@/build/buildAttack';
 import type { DotRule } from '@/build/dotRules';
+import { collapsedBy } from '@/hooks/procHooks';
 import type { TierChance } from '@/resolve/crit/critTiers';
 import { shareMultiplier } from '@/resolve/crit/critTiers';
 import type { HitCrit } from '@/resolve/crit/hitCrit';
@@ -92,6 +93,7 @@ export const dotsOf = (built: BuiltAttack, inflicted: Inflicted): readonly DotTr
   const kept = keptOf(chain, assumptions);
   const hitSeed = seedOf(chain, assumptions);
   const context = { procTotals, totals, target, met, assumptions };
+  const collapsed = built.procHooks === undefined ? [] : collapsedBy(built.procHooks);
   return seededOf(inflicted).flatMap(({ status, count, extraFaction, critOnly = false }) => {
     const seed = hitSeed * (extraFaction ?? 1);
     const dot = built.dots.get(status);
@@ -112,6 +114,7 @@ export const dotsOf = (built: BuiltAttack, inflicted: Inflicted): readonly DotTr
           seed: tierSeed,
           made: { kept, tier: multiplier, procs: many },
           times,
+          ...(collapsed.includes(status) ? { atOnce: true } : {}),
           ...tickOf(dot, tierSeed, context),
         };
       }),

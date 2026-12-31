@@ -38,7 +38,10 @@ const typesOf = ({ damageTypes }: Library): ReadonlyMap<string, DamageType> =>
     ),
   );
 
-const ON_HITS = ['addProcs', 'addLaterProcs', 'addCritProcs', 'addHits', 'spreadHit'] as const;
+const ON_HITS = [
+  ...(['addProcs', 'addLaterProcs', 'addCritProcs', 'addHits', 'spreadHit'] as const),
+  'collapses',
+] as const;
 
 const actsOnHits = (hook: Hook | undefined) => ON_HITS.some((kind) => hook?.[kind] !== undefined);
 
@@ -60,3 +63,7 @@ export const procHooksOf = (
         },
       };
 };
+
+/** The statuses whose ticks still to come the attack's hits land at once: Harmony's heavy attacks'. */
+export const collapsedBy = ({ ids, attackTags = new Set() }: ProcHooks): readonly string[] =>
+  ids.flatMap((id) => HOOKS.get(id)?.collapses?.({ attackTags }) ?? []);
