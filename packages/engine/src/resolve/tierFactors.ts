@@ -7,6 +7,7 @@ import { hitCapped } from './adaptation';
 import { attenuated } from './attenuation';
 import { type TierChance, tierMultiplier } from './crit/critTiers';
 import type { Defence } from './defence';
+import { instanceCapped } from './instanceCap';
 import { leastFactors, tierTypes, type TypeDamage } from './leastDamage';
 
 /** A type's damage: the product of the factors for it, and of those for every type. */
@@ -39,7 +40,10 @@ export const tierDamage = ({ types, multiplier, after }: Shared, tiers: readonly
 
 type Tier = ReturnType<typeof tierDamage>[number];
 
-/** A boss's cap on the trigger, then a Sentient's on its health, each tier on its own (BIBLE §10). */
+/**
+ * A boss's cap on the trigger, then a Sentient's on its health, then the most any instance deals, each
+ * tier on its own (BIBLE §10).
+ */
 export const capsOf = (
   built: BuiltAttack,
   defence: Defence | undefined,
@@ -49,10 +53,11 @@ export const capsOf = (
   const health = defence?.left.health ?? Number.POSITIVE_INFINITY;
   const where = { ...defence, layer: defence?.layer ?? 'health', health } as const;
   const most = hitCapped(attenuation.tiers, where);
-  return { tiers: most.tiers, factors: [...attenuation.factors, ...most.factors] };
+  const { tiers: left, factors } = instanceCapped(most.tiers, built.assumptions);
+  return { tiers: left, factors: [...attenuation.factors, ...most.factors, ...factors] };
 };
 
-const CAPS: ReadonlySet<Factor['name']> = new Set(['attenuation', 'hitCap']);
+const CAPS: ReadonlySet<Factor['name']> = new Set(['attenuation', 'hitCap', 'instanceCap']);
 
 /** Each type before crits, and whether armor reduced it, from the factors before the least of 1. */
 export const typesOf = (
@@ -96,7 +101,7 @@ export const tierFactors = (factors: readonly Factor[], tier: Drawn): readonly F
   const one = { ...tier, chance: 1 };
   const least = leastFactors(types, { tiers: [one], multiplier: tier.multiplier });
   const uncapped = tierDamage({ types, multiplier: tier.multiplier, after }, [one])[0]?.total ?? 0;
-  // shortcut: both caps on one hit (a Sentient boss) put the tier's whole cap on the last; split them if one comes.
+  // shortcut: several caps on one hit (a Sentient boss) put the tier's whole cap on the last; split them if one comes.
   const capped = caps.map((cap, index) => ({
     ...cap,
     value: index < caps.length - 1 || uncapped === 0 ? 1 : tier.total / uncapped,

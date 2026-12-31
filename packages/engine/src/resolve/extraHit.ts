@@ -15,6 +15,7 @@ const NOT_THE_WEAPONS: ReadonlySet<FactorName> = new Set([
   'reduction',
   'least',
   'gate',
+  'instanceCap',
 ]);
 
 const productOf = (factors: readonly Factor[]) =>

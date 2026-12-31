@@ -8,6 +8,7 @@ import type { TierChance } from '@/resolve/crit/critTiers';
 import { shareMultiplier } from '@/resolve/crit/critTiers';
 import type { HitCrit } from '@/resolve/crit/hitCrit';
 import type { Met } from '@/resolve/factors/layerFactors';
+import { tickCapped } from '@/resolve/instanceCap';
 import type { Target } from '@/resolve/target';
 import type { DotTrace, Factor } from '@/trace/hitTrace';
 
@@ -99,6 +100,8 @@ export const dotsOf = (built: BuiltAttack, inflicted: Inflicted): readonly DotTr
     const dot = built.dots.get(status);
     if (dot === undefined) return [];
     const times = tickTimes(dot, stats.statusDuration.value, assumptions);
+    const isAtOnce = collapsed.includes(status);
+    const together = isAtOnce ? times.length : 1;
     return stacksOf(dot, count, assumptions).flatMap(({ procs: many, share }) =>
       tiersOf(crit.tiers, critOnly).map((entry): DotTrace => {
         const { tier, chance, boost } = entry;
@@ -114,8 +117,8 @@ export const dotsOf = (built: BuiltAttack, inflicted: Inflicted): readonly DotTr
           seed: tierSeed,
           made: { kept, tier: multiplier, procs: many },
           times,
-          ...(collapsed.includes(status) ? { atOnce: true } : {}),
-          ...tickOf(dot, tierSeed, context),
+          ...(isAtOnce ? { atOnce: true } : {}),
+          ...tickCapped(tickOf(dot, tierSeed, context), together, assumptions),
         };
       }),
     );

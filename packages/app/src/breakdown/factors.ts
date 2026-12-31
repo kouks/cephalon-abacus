@@ -45,6 +45,8 @@ const FACTOR_WORDS: Readonly<Record<Exclude<Factor['name'], Final>, string>> = {
   attenuation: 'Attenuation',
   adaptation: 'Adaptation',
   hitCap: 'Hit cap',
+  // The most any one hit or tick deals, 2,147,483,647 (ABA-665).
+  instanceCap: 'Damage cap',
   // The seed and the tick's +1 (BIBLE §8), where the stacks show the seed alone.
   seed: 'Seed + 1',
   onBreak: 'On break',

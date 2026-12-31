@@ -30,6 +30,7 @@ export type FactorName =
   | 'attenuation'
   | 'adaptation'
   | 'hitCap'
+  | 'instanceCap'
   | 'seed'
   | 'onBreak'
   | 'coefficient'

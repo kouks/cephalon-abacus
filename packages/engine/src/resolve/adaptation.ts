@@ -6,6 +6,7 @@ import type { Factor } from '@/trace/hitTrace';
 
 import type { TierChance } from './crit/critTiers';
 import { factor } from './factors/factor';
+import { cappedAt } from './instanceCap';
 
 /** A Sentient's adaptation as a hit meets it: its rule, its most health, and the types it resists. */
 export type Adapting = {
@@ -49,9 +50,6 @@ type Tier = TierChance & {
   readonly perType: ReadonlyMap<DamageType, number>;
 };
 
-const expected = (tiers: readonly Tier[]) =>
-  tiers.reduce((sum, { chance, total }) => sum + chance * total, 0);
-
 /**
  * Each crit tier at most the cap on its health, and the factor: what it leaves of the expected hit
  * (BIBLE §10). No cap: the tiers as they are, and no factor.
@@ -62,13 +60,8 @@ export const hitCapped = <T extends Tier>(
 ): { readonly tiers: readonly T[]; readonly factors: readonly Factor[] } => {
   const cap = capOn(where);
   if (cap === undefined) return { tiers, factors: [] };
-  const left = tiers.map((tier) => {
-    const share = tier.total > cap ? cap / tier.total : 1;
-    const perType = new Map([...tier.perType].map(([type, damage]) => [type, damage * share]));
-    return { ...tier, total: tier.total * share, perType };
-  });
-  const before = expected(tiers);
-  return { tiers: left, factors: [factor('hitCap', before === 0 ? 1 : expected(left) / before)] };
+  const { tiers: left, share } = cappedAt(tiers, cap);
+  return { tiers: left, factors: [factor('hitCap', share)] };
 };
 
 /** A tick's cap: a tick is a damage instance of its own. */

@@ -138,4 +138,12 @@ export const ON_HITS = {
     issue: 91,
     bible: '§5',
   },
+  /** If not, in full: the wiki says the game shows a negative number and deals the damage. */
+  instancesCapped: {
+    words: 'One hit or tick deals at most 2,147,483,647.',
+    default: true,
+    settled: false,
+    test: 'T-141',
+    bible: '§10',
+  },
 } as const satisfies Readonly<Record<string, Assumption>>;
