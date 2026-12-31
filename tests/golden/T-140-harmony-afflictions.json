@@ -1,0 +1,524 @@
+{
+  "id": "T-140",
+  "question": "What does Harmony's heavy attack deal at once with Melee Afflictions?",
+  "bible": "§14",
+  "gameVersion": "45.0.5.1",
+  "reports": [
+    {
+      "on": "2026-12-31",
+      "words": "Phase | The heavy | The arcane's hit | Every Slash number\n-- | -- | -- | --\n1, no arcane | 194 white | - | 3025 (one instance, always - unique perk) sometimes double because of status chance slash proc\n1, no arcane | 426 yellow | - | 6666 (one instance, always - unique perk) sometimes double because of status chance slash proc\n2, Melee Afflictions | 194 white | 144 | 21178\n2, Melee Afflictions | 426 yellow | 317 | 46664\n3, Corrupt Charge, 2x | 387 white | 288 | 42357\n4, Melee Elementalist | 194 white | 274 | 71276\n5, Smite Orokin | 252 white | 243 | 44990\n6, Lasting Sting | 194 white | 144 | 42357\n7, level 100 Lancer, 2x | 1161 white | 864 | 148248\ngame version: current as of posting this comment"
+    }
+  ],
+  "notes": "Read by Pavel in https://github.com/kouks/cephalon-abacus/issues/778 on the live version, 45.0.5.1, who confirmed the conditions the issue asked for: Simulacrum, AI paused, Steel Path off, a level 150 Corrupted Heavy Gunner's body, a rank 30 Harmony with no mods but the phase's, and Melee Afflictions at rank 5 from phase 2 on. The heavy's one Slash and the arcane's 6 show as one number, all their ticks at once, and combo, status damage, faction damage and status duration count as the wiki's Melee Afflictions page has them. The Slash numbers are 0.02% to 0.05% above the engine's, which is unexplained, so the tolerance of a number at once is a share of it. The made-up mods keep the heavy's own chance of a second Slash out and fix the colour read. Phase 7 has no case: its 148,248 on a level 100 Corrupted Lancer is a headshot with 7 ticks a stack, not 6, which Harmony's own +30% status duration after a heavy attack kill gives to the digit, but nobody has said that it was up. It still shows that the number doesn't stop at the health an enemy has left, 25,088.",
+  "modules": [
+    {
+      "id": "no-own-status",
+      "name": "The heavy attack procced no status of its own but its forced ones",
+      "source": "https://github.com/kouks/cephalon-abacus/issues/778",
+      "gameVersion": "45.0.5.1",
+      "kind": "mod",
+      "rank": {
+        "max": 0,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["melee"]
+      },
+      "effects": [
+        {
+          "bucket": "status.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": -1
+        }
+      ]
+    },
+    {
+      "id": "always-white",
+      "name": "Every hit white, as those read",
+      "source": "https://github.com/kouks/cephalon-abacus/issues/778",
+      "gameVersion": "45.0.5.1",
+      "kind": "mod",
+      "rank": {
+        "max": 0,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["melee"]
+      },
+      "effects": [
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": -1
+        }
+      ]
+    },
+    {
+      "id": "always-yellow",
+      "name": "Every hit yellow, as those read",
+      "source": "https://github.com/kouks/cephalon-abacus/issues/778",
+      "gameVersion": "45.0.5.1",
+      "kind": "mod",
+      "rank": {
+        "max": 0,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["melee"]
+      },
+      "effects": [
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 4
+        }
+      ]
+    }
+  ],
+  "tolerance": {
+    "hits": 0.5,
+    "atOnce": 0.0005
+  },
+  "cases": [
+    {
+      "name": "Phase 1: no arcane, white",
+      "scenario": {
+        "build": {
+          "weaponId": "harmony",
+          "attackId": "heavy",
+          "modules": [
+            {
+              "moduleId": "no-own-status"
+            },
+            {
+              "moduleId": "always-white"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "corrupted-heavy-gunner",
+          "level": 150,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 0,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 194
+        },
+        "atOnce": {
+          "status": "bleed",
+          "shown": 3025
+        }
+      }
+    },
+    {
+      "name": "Phase 1: no arcane, yellow",
+      "scenario": {
+        "build": {
+          "weaponId": "harmony",
+          "attackId": "heavy",
+          "modules": [
+            {
+              "moduleId": "no-own-status"
+            },
+            {
+              "moduleId": "always-yellow"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "corrupted-heavy-gunner",
+          "level": 150,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 0,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 426
+        },
+        "atOnce": {
+          "status": "bleed",
+          "shown": 6666
+        }
+      }
+    },
+    {
+      "name": "Phase 2: Melee Afflictions, white",
+      "scenario": {
+        "build": {
+          "weaponId": "harmony",
+          "attackId": "heavy",
+          "modules": [
+            {
+              "moduleId": "melee-afflictions",
+              "rank": 5
+            },
+            {
+              "moduleId": "no-own-status"
+            },
+            {
+              "moduleId": "always-white"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "corrupted-heavy-gunner",
+          "level": 150,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 0,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 194
+        },
+        "extras": [
+          {
+            "colour": "white",
+            "shown": {
+              "health": 144
+            }
+          }
+        ],
+        "atOnce": {
+          "status": "bleed",
+          "shown": 21178
+        }
+      }
+    },
+    {
+      "name": "Phase 2: Melee Afflictions, yellow",
+      "scenario": {
+        "build": {
+          "weaponId": "harmony",
+          "attackId": "heavy",
+          "modules": [
+            {
+              "moduleId": "melee-afflictions",
+              "rank": 5
+            },
+            {
+              "moduleId": "no-own-status"
+            },
+            {
+              "moduleId": "always-yellow"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "corrupted-heavy-gunner",
+          "level": 150,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 0,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 426
+        },
+        "extras": [
+          {
+            "colour": "white",
+            "shown": {
+              "health": 317
+            }
+          }
+        ],
+        "atOnce": {
+          "status": "bleed",
+          "shown": 46664
+        }
+      }
+    },
+    {
+      "name": "Phase 3: Corrupt Charge, 2x combo",
+      "scenario": {
+        "build": {
+          "weaponId": "harmony",
+          "attackId": "heavy",
+          "modules": [
+            {
+              "moduleId": "melee-afflictions",
+              "rank": 5
+            },
+            {
+              "moduleId": "corrupt-charge",
+              "rank": 3
+            },
+            {
+              "moduleId": "no-own-status"
+            },
+            {
+              "moduleId": "always-white"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "corrupted-heavy-gunner",
+          "level": 150,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 0,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 387
+        },
+        "extras": [
+          {
+            "colour": "white",
+            "shown": {
+              "health": 288
+            }
+          }
+        ],
+        "atOnce": {
+          "status": "bleed",
+          "shown": 42357
+        }
+      }
+    },
+    {
+      "name": "Phase 4: Melee Elementalist",
+      "scenario": {
+        "build": {
+          "weaponId": "harmony",
+          "attackId": "heavy",
+          "modules": [
+            {
+              "moduleId": "melee-afflictions",
+              "rank": 5
+            },
+            {
+              "moduleId": "melee-elementalist",
+              "rank": 5
+            },
+            {
+              "moduleId": "no-own-status"
+            },
+            {
+              "moduleId": "always-white"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "corrupted-heavy-gunner",
+          "level": 150,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 0,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 194
+        },
+        "extras": [
+          {
+            "colour": "white",
+            "shown": {
+              "health": 274
+            }
+          }
+        ],
+        "atOnce": {
+          "status": "bleed",
+          "shown": 71276
+        }
+      }
+    },
+    {
+      "name": "Phase 5: Smite Orokin",
+      "scenario": {
+        "build": {
+          "weaponId": "harmony",
+          "attackId": "heavy",
+          "modules": [
+            {
+              "moduleId": "melee-afflictions",
+              "rank": 5
+            },
+            {
+              "moduleId": "smite-orokin",
+              "rank": 5
+            },
+            {
+              "moduleId": "no-own-status"
+            },
+            {
+              "moduleId": "always-white"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "corrupted-heavy-gunner",
+          "level": 150,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 0,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 252
+        },
+        "extras": [
+          {
+            "colour": "white",
+            "shown": {
+              "health": 243
+            }
+          }
+        ],
+        "atOnce": {
+          "status": "bleed",
+          "shown": 44990
+        }
+      }
+    },
+    {
+      "name": "Phase 6: Lasting Sting",
+      "scenario": {
+        "build": {
+          "weaponId": "harmony",
+          "attackId": "heavy",
+          "modules": [
+            {
+              "moduleId": "melee-afflictions",
+              "rank": 5
+            },
+            {
+              "moduleId": "lasting-sting",
+              "rank": 10
+            },
+            {
+              "moduleId": "no-own-status"
+            },
+            {
+              "moduleId": "always-white"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "corrupted-heavy-gunner",
+          "level": 150,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 0,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 194
+        },
+        "extras": [
+          {
+            "colour": "white",
+            "shown": {
+              "health": 144
+            }
+          }
+        ],
+        "atOnce": {
+          "status": "bleed",
+          "shown": 42357
+        }
+      }
+    }
+  ]
+}
