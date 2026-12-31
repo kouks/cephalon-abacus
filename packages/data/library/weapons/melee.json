@@ -677,7 +677,10 @@
           "ammoCost": 0,
           "chargeTime": 1,
           "afterCharge": "fireDelay",
-          "forcedProcs": [{ "status": "bleed", "count": 1 }],
+          "forcedProcs": [
+            { "status": "bleed", "count": 1 },
+            { "status": "knockdown", "count": 1 }
+          ],
           "flags": ["canHeadshot", "canCrit", "heavy"]
         },
         {
@@ -694,7 +697,10 @@
           "ammoCost": 0,
           "chargeTime": 1,
           "afterCharge": "fireDelay",
-          "forcedProcs": [{ "status": "bleed", "count": 1 }],
+          "forcedProcs": [
+            { "status": "bleed", "count": 1 },
+            { "status": "knockdown", "count": 1 }
+          ],
           "flags": ["canHeadshot", "canCrit", "heavy"]
         },
         {
@@ -2811,7 +2817,10 @@
           "ammoCost": 0,
           "chargeTime": 1,
           "afterCharge": "fireDelay",
-          "forcedProcs": [{ "status": "bleed", "count": 1 }],
+          "forcedProcs": [
+            { "status": "bleed", "count": 1 },
+            { "status": "knockdown", "count": 1 }
+          ],
           "linkedAttacks": ["corrosive-wave"],
           "flags": ["canHeadshot", "canCrit", "heavy"]
         },
@@ -2829,7 +2838,10 @@
           "ammoCost": 0,
           "chargeTime": 1,
           "afterCharge": "fireDelay",
-          "forcedProcs": [{ "status": "bleed", "count": 1 }],
+          "forcedProcs": [
+            { "status": "bleed", "count": 1 },
+            { "status": "knockdown", "count": 1 }
+          ],
           "linkedAttacks": ["corrosive-wave"],
           "flags": ["canHeadshot", "canCrit", "heavy"]
         },
@@ -3918,7 +3930,10 @@
           "ammoCost": 0,
           "chargeTime": 1,
           "afterCharge": "fireDelay",
-          "forcedProcs": [{ "status": "bleed", "count": 1 }],
+          "forcedProcs": [
+            { "status": "bleed", "count": 1 },
+            { "status": "knockdown", "count": 1 }
+          ],
           "linkedAttacks": ["corrosive-wave"],
           "flags": ["canHeadshot", "canCrit", "heavy"]
         },
@@ -3936,7 +3951,10 @@
           "ammoCost": 0,
           "chargeTime": 1,
           "afterCharge": "fireDelay",
-          "forcedProcs": [{ "status": "bleed", "count": 1 }],
+          "forcedProcs": [
+            { "status": "bleed", "count": 1 },
+            { "status": "knockdown", "count": 1 }
+          ],
           "linkedAttacks": ["corrosive-wave"],
           "flags": ["canHeadshot", "canCrit", "heavy"]
         },
@@ -9885,7 +9903,10 @@
           "ammoCost": 0,
           "chargeTime": 1,
           "afterCharge": "fireDelay",
-          "forcedProcs": [{ "status": "bleed", "count": 1 }],
+          "forcedProcs": [
+            { "status": "bleed", "count": 1 },
+            { "status": "knockdown", "count": 1 }
+          ],
           "flags": ["canHeadshot", "canCrit", "heavy"]
         },
         {
@@ -9902,7 +9923,10 @@
           "ammoCost": 0,
           "chargeTime": 1,
           "afterCharge": "fireDelay",
-          "forcedProcs": [{ "status": "bleed", "count": 1 }],
+          "forcedProcs": [
+            { "status": "bleed", "count": 1 },
+            { "status": "knockdown", "count": 1 }
+          ],
           "flags": ["canHeadshot", "canCrit", "heavy"]
         },
         {
@@ -11680,7 +11704,10 @@
           "ammoCost": 0,
           "chargeTime": 1,
           "afterCharge": "fireDelay",
-          "forcedProcs": [{ "status": "bleed", "count": 1 }],
+          "forcedProcs": [
+            { "status": "bleed", "count": 1 },
+            { "status": "knockdown", "count": 1 }
+          ],
           "flags": ["canHeadshot", "canCrit", "heavy"]
         },
         {
@@ -11697,7 +11724,10 @@
           "ammoCost": 0,
           "chargeTime": 1,
           "afterCharge": "fireDelay",
-          "forcedProcs": [{ "status": "bleed", "count": 1 }],
+          "forcedProcs": [
+            { "status": "bleed", "count": 1 },
+            { "status": "knockdown", "count": 1 }
+          ],
           "flags": ["canHeadshot", "canCrit", "heavy"]
         },
         {
@@ -14282,7 +14312,10 @@
           "ammoCost": 0,
           "chargeTime": 1,
           "afterCharge": "fireDelay",
-          "forcedProcs": [{ "status": "bleed", "count": 1 }],
+          "forcedProcs": [
+            { "status": "bleed", "count": 1 },
+            { "status": "knockdown", "count": 1 }
+          ],
           "flags": ["canHeadshot", "canCrit", "heavy"]
         },
         {
@@ -14299,7 +14332,10 @@
           "ammoCost": 0,
           "chargeTime": 1,
           "afterCharge": "fireDelay",
-          "forcedProcs": [{ "status": "bleed", "count": 1 }],
+          "forcedProcs": [
+            { "status": "bleed", "count": 1 },
+            { "status": "knockdown", "count": 1 }
+          ],
           "flags": ["canHeadshot", "canCrit", "heavy"]
         },
         {
@@ -14576,7 +14612,10 @@
           "ammoCost": 0,
           "chargeTime": 1,
           "afterCharge": "fireDelay",
-          "forcedProcs": [{ "status": "bleed", "count": 1 }],
+          "forcedProcs": [
+            { "status": "bleed", "count": 1 },
+            { "status": "knockdown", "count": 1 }
+          ],
           "flags": ["canHeadshot", "canCrit", "heavy"]
         },
         {
@@ -14593,7 +14632,10 @@
           "ammoCost": 0,
           "chargeTime": 1,
           "afterCharge": "fireDelay",
-          "forcedProcs": [{ "status": "bleed", "count": 1 }],
+          "forcedProcs": [
+            { "status": "bleed", "count": 1 },
+            { "status": "knockdown", "count": 1 }
+          ],
           "flags": ["canHeadshot", "canCrit", "heavy"]
         },
         {
@@ -27245,7 +27287,10 @@
           "ammoCost": 0,
           "chargeTime": 1,
           "afterCharge": "fireDelay",
-          "forcedProcs": [{ "status": "bleed", "count": 1 }],
+          "forcedProcs": [
+            { "status": "bleed", "count": 1 },
+            { "status": "knockdown", "count": 1 }
+          ],
           "flags": ["canHeadshot", "canCrit", "heavy"]
         },
         {
@@ -27262,7 +27307,10 @@
           "ammoCost": 0,
           "chargeTime": 1,
           "afterCharge": "fireDelay",
-          "forcedProcs": [{ "status": "bleed", "count": 1 }],
+          "forcedProcs": [
+            { "status": "bleed", "count": 1 },
+            { "status": "knockdown", "count": 1 }
+          ],
           "flags": ["canHeadshot", "canCrit", "heavy"]
         },
         {
@@ -33611,7 +33659,10 @@
           "ammoCost": 0,
           "chargeTime": 1,
           "afterCharge": "fireDelay",
-          "forcedProcs": [{ "status": "bleed", "count": 1 }],
+          "forcedProcs": [
+            { "status": "bleed", "count": 1 },
+            { "status": "knockdown", "count": 1 }
+          ],
           "flags": ["canHeadshot", "canCrit", "heavy"]
         },
         {
@@ -33628,7 +33679,10 @@
           "ammoCost": 0,
           "chargeTime": 1,
           "afterCharge": "fireDelay",
-          "forcedProcs": [{ "status": "bleed", "count": 1 }],
+          "forcedProcs": [
+            { "status": "bleed", "count": 1 },
+            { "status": "knockdown", "count": 1 }
+          ],
           "linkedAttacks": ["energy-disk"],
           "flags": ["canHeadshot", "canCrit", "heavy"]
         },
@@ -35517,7 +35571,10 @@
           "ammoCost": 0,
           "chargeTime": 1,
           "afterCharge": "fireDelay",
-          "forcedProcs": [{ "status": "bleed", "count": 1 }],
+          "forcedProcs": [
+            { "status": "bleed", "count": 1 },
+            { "status": "knockdown", "count": 1 }
+          ],
           "flags": ["canHeadshot", "canCrit", "heavy"]
         },
         {
@@ -35534,7 +35591,10 @@
           "ammoCost": 0,
           "chargeTime": 1,
           "afterCharge": "fireDelay",
-          "forcedProcs": [{ "status": "bleed", "count": 1 }],
+          "forcedProcs": [
+            { "status": "bleed", "count": 1 },
+            { "status": "knockdown", "count": 1 }
+          ],
           "flags": ["canHeadshot", "canCrit", "heavy"]
         },
         {
@@ -35636,7 +35696,10 @@
           "ammoCost": 0,
           "chargeTime": 1,
           "afterCharge": "fireDelay",
-          "forcedProcs": [{ "status": "bleed", "count": 1 }],
+          "forcedProcs": [
+            { "status": "bleed", "count": 1 },
+            { "status": "knockdown", "count": 1 }
+          ],
           "flags": ["canHeadshot", "canCrit", "heavy"]
         },
         {
@@ -35653,7 +35716,10 @@
           "ammoCost": 0,
           "chargeTime": 1,
           "afterCharge": "fireDelay",
-          "forcedProcs": [{ "status": "bleed", "count": 1 }],
+          "forcedProcs": [
+            { "status": "bleed", "count": 1 },
+            { "status": "knockdown", "count": 1 }
+          ],
           "flags": ["canHeadshot", "canCrit", "heavy"]
         },
         {
