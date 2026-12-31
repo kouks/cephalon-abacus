@@ -2,6 +2,7 @@ import type { DotTrace, HitTrace } from '@abacus/engine';
 
 import { statusTypeOf } from '@/damage/damageIcons';
 import { formatShort, formatMultiplier, formatPartial } from '@/format/numbers';
+import { shownTicks } from '@/format/shownTicks';
 import type { NameOf } from '@/format/warnings';
 
 import { type ChainRow, fromOf, isOne, product } from './chain';
@@ -39,13 +40,14 @@ const groupOf = (own: readonly Ticked[], index: number, nameOf: NameOf): TickGro
   const likeliest = own.reduce((top, each) => (each.weight > top.weight ? each : top));
   const { dot, hit } = likeliest;
   const tick =
-    sum(own.map((each) => each.weight * each.dot.damage)) / sum(own.map((each) => each.weight));
+    sum(own.map((each) => each.weight * shownTicks(each.dot).damage)) /
+    sum(own.map((each) => each.weight));
   const name = nameOf(dot.status);
   const isExtra = dot.extraFaction !== undefined;
   return {
     id: `tick-${String(index)}`,
     label: isExtra ? `${name} · from the extra hit` : name,
-    detail: `${formatShort(tick)} a tick · ${counted(dot.times.length, 'tick')}`,
+    detail: `${formatShort(tick)} a tick · ${counted(shownTicks(dot).ticks, 'tick')}`,
     title: `${articleOf(name)} ${name} tick${isExtra ? ', off the extra hit' : ''}`,
     status: name,
     dot,
@@ -110,7 +112,12 @@ export const tickTableOf = (group: TickGroup, nameOf: NameOf) => {
     totals: [
       { label: 'One tick', cells: [formatPartial(dot.damage)] },
       ...(ticks > 1
-        ? [{ label: `The ${String(ticks)} ticks`, cells: [formatPartial(dot.damage * ticks)] }]
+        ? [
+            {
+              label: `The ${String(ticks)} ticks${dot.atOnce === true ? ', at once' : ''}`,
+              cells: [formatPartial(dot.damage * ticks)],
+            },
+          ]
         : []),
     ],
   };

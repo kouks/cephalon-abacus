@@ -1,6 +1,7 @@
 import type { HitTrace } from '@abacus/engine';
 
 import { formatShort, formatStat } from '@/format/numbers';
+import { shownTicks } from '@/format/shownTicks';
 import type { NameOf } from '@/format/warnings';
 
 const sum = (values: Iterable<number>) => [...values].reduce((total, value) => total + value, 0);
@@ -24,14 +25,14 @@ const ticksOf = (pellets: readonly HitTrace[], status: string) => {
   const dots = pellets.flatMap(({ dots: own, share = 1 }) =>
     own
       .filter((dot) => dot.status === status)
-      .map((dot) => ({ ...dot, weight: share * dot.chance * dot.count })),
+      .map((dot) => ({ ...shownTicks(dot), weight: share * dot.chance * dot.count })),
   );
   const weight = sum(dots.map((dot) => dot.weight));
   if (weight === 0) return undefined;
   return {
     tick: formatShort(sum(dots.map((dot) => dot.weight * dot.damage)) / weight),
-    ticks: String(Math.max(...dots.map(({ times }) => times.length))),
-    all: formatShort(sum(dots.map((dot) => dot.weight * dot.damage * dot.times.length))),
+    ticks: String(Math.max(...dots.map(({ ticks }) => ticks))),
+    all: formatShort(sum(dots.map((dot) => dot.weight * dot.damage * dot.ticks))),
   };
 };
 

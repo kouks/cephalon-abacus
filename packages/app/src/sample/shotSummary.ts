@@ -3,6 +3,7 @@ import type { SimulationResult } from '@abacus/engine';
 
 import { type AttackWords, counted } from '@/format/attackWords';
 import { formatShort } from '@/format/numbers';
+import { shownTicks } from '@/format/shownTicks';
 import { tierOf } from '@/graphs/tiers';
 
 import { typeColor } from './bars';
@@ -10,7 +11,6 @@ import { sum } from './dealtIn';
 import { dealtBy, pelletsIn, type Shot } from './shots';
 
 type Hit = SimulationResult['trace'][number];
-type Dot = Hit['dots'][number];
 
 /** A part of the shot's damage, as a share of its bar, and what it dealt. */
 const partOf = (
@@ -45,37 +45,39 @@ const typePartsOf = (hits: readonly Hit[], library: Library, total: number) =>
 const statusName = (status: string, library: Library) =>
   library.statuses.get(status)?.name ?? status;
 
-const ticksWords = (damage: number, times: number) =>
-  `${formatShort(damage)} a tick, ${counted(times, 'tick')}`;
+const ticksWords = ({ damage, ticks }: ReturnType<typeof shownTicks>) =>
+  `${formatShort(damage)} a tick, ${counted(ticks, 'tick')}`;
 
 type Naming = { readonly library: Library; readonly words: AttackWords };
 
 /** Drawn, each DoT a pellet set off: "Bleed from pellet 9 · 62 a tick, 6 ticks", or hit 9 of a swing. */
 const drawnDots = (hits: readonly Hit[], { library, words }: Naming) =>
   hits.flatMap(({ dots, pellet }) =>
-    dots.map(({ status, count, tier, damage, times }) => ({
+    dots.map(({ status, count, tier, ...dot }) => ({
       id: `${String(pellet)}-${status}-${String(tier)}`,
       label: `${count === 1 ? '' : `${String(count)} `}${statusName(status, library)} from ${words.pellet} ${String(pellet + 1)}`,
-      detail: ticksWords(damage, times.length),
+      detail: ticksWords(shownTicks(dot)),
     })),
   );
 
 /** In expected value, each status's DoTs together: how many procs, and their average tick. */
 const expectedDots = (hits: readonly Hit[], library: Library) => {
   const dots = hits.flatMap(({ dots: own, share = 1 }) =>
-    own.map((dot): Dot & { weight: number } => ({
-      ...dot,
+    own.map((dot) => ({
+      ...shownTicks(dot),
+      status: dot.status,
       weight: share * dot.chance * dot.count,
     })),
   );
   return [...new Set(dots.map(({ status }) => status))].map((status) => {
     const own = dots.filter((dot) => dot.status === status);
     const procs = sum(own.map(({ weight }) => weight));
-    const tick = procs > 0 ? sum(own.map(({ weight, damage }) => weight * damage)) / procs : 0;
+    const damage =
+      procs > 0 ? sum(own.map(({ weight, damage: tick }) => weight * tick)) / procs : 0;
     return {
       id: status,
       label: `${counted(procs, 'proc')} of ${statusName(status, library)}`,
-      detail: ticksWords(tick, Math.max(0, ...own.map(({ times }) => times.length))),
+      detail: ticksWords({ damage, ticks: Math.max(0, ...own.map(({ ticks }) => ticks)) }),
     };
   });
 };

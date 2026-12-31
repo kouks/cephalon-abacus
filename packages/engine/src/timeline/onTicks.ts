@@ -7,6 +7,7 @@ import type { Context, Fighting } from './fighting';
 import { foeNow, foeOf, withFoe } from './foes';
 import { type Bursts, onBurst } from './burst';
 import { type Cloud, onCloud } from './cloud';
+import { hasCollapsed } from './collapse';
 import type { FuseEnd } from './fuse';
 import { onFuseEnd } from './fuse';
 import { landTick } from './landTick';
@@ -34,9 +35,10 @@ const landed = (context: Context, state: Fighting, { at, proc, enemy }: Landing)
   return after.state;
 };
 
-/** A proc's tick, and its next tick (BIBLE §8). */
+/** A proc's tick, and its next tick (BIBLE §8): neither once a hit has landed them all at once. */
 export const onTick = (context: Context, state: Fighting, event: Placed<ProcTick>) => {
   const { at, proc, enemy: index } = event;
+  if (hasCollapsed(foeNow(state, index).enemy, proc)) return { state, next: [] };
   const enemy = landed(context, state, { at, proc, enemy: index });
   const started = pulsesStarted(enemy, foeNow(state, index).pulsing);
   const combo = tickedCombo(context, state, { kind: 'procTick', at, proc });

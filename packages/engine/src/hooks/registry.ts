@@ -9,6 +9,7 @@ import { archonVitality } from './archonVitality';
 import { hunterMunitions } from './critProcs';
 import { debilitate } from './debilitate';
 import { encumber } from './encumber';
+import { harmony } from './harmony';
 import { onImpact, pointAttraction } from './impactProcs';
 import { irradiate } from './irradiate';
 import { kohmSpool } from './kohmSpool';
@@ -90,6 +91,7 @@ export type LaterContext = ProcContext & { readonly added: ReadonlyMap<string, n
  * and `addCritProcs` those it adds then if it crits, as likely as it crits and of its crit tiers alone.
  * `addHits` gives the extra hits a hit brings, of what is on the enemy once it has landed.
  * `spreadHit` gives what of a shot's hits reach the other enemies around its target, in a group fight.
+ * `collapses` names the statuses whose ticks still to come a hit lands at once, ending their stacks.
  */
 export type Hook = {
   readonly patchAttack?: (context: AttackContext, attack: Attack) => Attack;
@@ -98,11 +100,13 @@ export type Hook = {
   readonly addCritProcs?: (context: LaterContext, procs: readonly Proc[]) => readonly AddedProcs[];
   readonly addHits?: (context: HitsContext, procs: readonly Proc[]) => readonly AddedHit[];
   readonly spreadHit?: (context: SpreadContext) => SpreadHit | undefined;
+  readonly collapses?: (context: Pick<ProcContext, 'attackTags'>) => readonly string[];
 };
 
 /** Every hook, by the id weapons and modules name it by. */
 export const HOOKS: ReadonlyMap<string, Hook> = new Map<string, Hook>([
   ['weapon.kohm.spool', { patchAttack: kohmSpool }],
+  ['weapon.harmony.collapse', { collapses: harmony }],
   ['arcane.primary-debilitate', { addProcs: debilitate }],
   ['arcane.secondary-encumber', { addProcs: encumber }],
   ['arcane.melee-afflictions', { addHits: afflictions }],

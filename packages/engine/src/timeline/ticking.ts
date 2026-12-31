@@ -29,6 +29,8 @@ export type Ticking = {
   readonly attacker: readonly Factor[];
   /** When the ticks after the next one land, in simulated seconds. */
   readonly later: readonly number[];
+  /** When the hit that inflicted it landed. Absent: a pulse's, which no hit alone did. */
+  readonly since?: number;
 };
 
 /** The next tick of a DoT proc. */
@@ -66,7 +68,7 @@ export const firstTicks = (
       target,
     });
     const stacks = [{ share, seed }];
-    const proc = { dot, built, seed, share, stacks, attacker, later: [] };
+    const proc = { dot, built, seed, share, stacks, attacker, later: [], since: at };
     return nextTick(
       proc,
       times.map((time) => at + time),

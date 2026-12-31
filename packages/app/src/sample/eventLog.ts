@@ -1,3 +1,5 @@
+import type { TickTrace } from '@abacus/engine';
+
 import { capitalised } from '@/format/attackWords';
 import { formatShort, formatStat } from '@/format/numbers';
 import type { Range } from '@/graphs/time';
@@ -12,6 +14,12 @@ import { dealtBy, shotsOf } from './shots';
 
 const stacksWords = (count: number) => `${formatStat(count)} ${count === 1 ? 'stack' : 'stacks'}`;
 
+/** What a tick is of: its stacks, which a Harmony's heavy attack takes every tick left of (ABA-660). */
+const tickedWords = ({ stacks }: TickTrace) =>
+  stacks.length === 0
+    ? 'On a break'
+    : `${stacksWords(stacks.reduce((sum, { share }) => sum + share, 0))}${stacks.some(({ ticks }) => ticks !== undefined) ? ', all their ticks at once' : ''}`;
+
 /** Each tick of a DoT in the range, a kind for each status. */
 const tickRows = ({ fight, library }: Context, range: Range) =>
   dealtIn(fight, library, range).ticks.map((tick, index) =>
@@ -21,10 +29,7 @@ const tickRows = ({ fight, library }: Context, range: Range) =>
       t: tick.t,
       order: 4,
       label: `${nameOf(library, tick.status)} tick`,
-      what:
-        tick.stacks.length === 0
-          ? 'On a break'
-          : stacksWords(tick.stacks.reduce((sum, { share }) => sum + share, 0)),
+      what: tickedWords(tick),
       stacks: [],
       damage: formatShort(tick.damage * tick.share),
     }),

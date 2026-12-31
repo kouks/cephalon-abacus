@@ -6,6 +6,7 @@ import type { Broken } from './broken';
 import { bothBroken, NOTHING_BROKEN } from './broken';
 import type { EnemyState } from './enemyState';
 import { atTheirMost, type Burst } from './fuse';
+import { collapsedAfter } from './collapse';
 import type { Fight, PelletHit } from './pellet';
 import type { Strike } from './strikes';
 import { strikePellet } from './pellet';
@@ -56,7 +57,8 @@ const seenOf = (state: EnemyState, { strikes }: Shot) =>
  * order: a direct hit, then its explosion (BIBLE §3, §5). Each meets the procs of those before it,
  * unless `pelletsSeeEarlierProcs` is off: then all of them, explosions too, meet the statuses from
  * before the pull, and their procs go on as they land, for the next pull. A status's stacks that go
- * off, as Blast's, go off all at once as soon as a pellet brings them to their most.
+ * off, as Blast's, go off all at once as soon as a pellet brings them to their most. Last, what its hits
+ * collapse of the statuses on the enemy, their own procs among them (Harmony's heavy attacks).
  */
 export const pullTrigger = (state: EnemyState, shot: Shot, fight: Fight): Pulled => {
   const { strikes, weight } = shot;
@@ -91,5 +93,7 @@ export const pullTrigger = (state: EnemyState, shot: Shot, fight: Fight): Pulled
       ? { state: pulled.state, ticks: [] }
       : afterBreaks(pulled.state, pulled.broken, { built: first.built, fight });
   const { hits, pellets, bursts } = pulled;
-  return { state: after.state, hits, ticks: [...pulled.ticks, ...after.ticks], pellets, bursts };
+  const last = collapsedAfter(after.state, hits, fight);
+  const ticks = [...pulled.ticks, ...after.ticks, ...last.ticks];
+  return { state: last.state, hits, ticks, pellets, bursts };
 };

@@ -14275,6 +14275,7 @@
       "family": "harmony",
       "maxRank": 30,
       "polarities": ["madurai", "vazarin"],
+      "perkHooks": ["weapon.harmony.collapse"],
       "melee": {
         "range": 2.6,
         "comboDuration": 5,
