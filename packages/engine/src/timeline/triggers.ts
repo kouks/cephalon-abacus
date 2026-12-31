@@ -91,8 +91,8 @@ type Reading = {
   readonly roller: Roller;
   /** How much of a kill elsewhere is on a weak point: as much as the shots aim at one. */
   readonly weakPoint: number;
-  /** A melee weapon's kills are melee kills too (ABA-608). */
-  readonly isMelee: boolean;
+  /** What a kill is besides one: a melee kill (ABA-608), a heavy attack kill (ABA-667). */
+  readonly kills: readonly Trigger[];
   /** The build casts a module in place of each reload, which isn't one (Blood Forge's page). */
   readonly castsToReload?: boolean;
 };
@@ -107,10 +107,10 @@ const reloadMet = (event: TimelineEvent, { castsToReload }: Reading): Counts => 
   ];
 };
 
-const killMet = ({ kind }: TimelineEvent, { roller, weakPoint, isMelee }: Reading): Counts => {
+const killMet = ({ kind }: TimelineEvent, { roller, weakPoint, kills }: Reading): Counts => {
   if (kind !== 'kill') return [];
   const onWeakPoint = ['onWeakPointKill', roller.count(weakPoint)] as const;
-  return [['onKill', 1], onWeakPoint, ['onMeleeKill', isMelee ? 1 : 0]];
+  return [['onKill', 1], onWeakPoint, ...kills.map((trigger) => [trigger, 1] as const)];
 };
 
 /**
@@ -118,7 +118,7 @@ const killMet = ({ kind }: TimelineEvent, { roller, weakPoint, isMelee }: Readin
  * that it did neither (crits and procs are rolled apart), as likely as each; a normal melee attack
  * that hits; a shot that hits, with a big crit or three pellets in one place; a fuse that runs out; a
  * break of shields, by a hit or a tick; a reload's end but a cast's; a cast; and a kill, as likely on
- * a weak point as aimed, and a melee one with a melee weapon.
+ * a weak point as aimed, and a melee or a heavy attack one by the attack.
  */
 export const metAt = ({ event, before, after, hits, fuses }: Happened, reading: Reading): Met =>
   tally([

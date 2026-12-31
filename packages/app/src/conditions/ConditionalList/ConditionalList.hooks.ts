@@ -24,7 +24,7 @@ type IsSpent = NonNullable<ConditionalListProps['isSpent']>;
 type Noting = {
   readonly isSpent: IsSpent;
   readonly buffIds: readonly string[];
-  /** The triggers held otherwise that the fight meets: casts at a rate, a melee weapon's kills. */
+  /** The triggers held otherwise that the fight meets: casts at a rate, a melee attack's kills. */
   readonly met: readonly Trigger[];
   /** What spends the stacks: a shot, or a melee weapon's swing (ABA-384). */
   readonly shot: string;
@@ -37,10 +37,10 @@ const notesOf = (switched: Switched, { isSpent, buffIds, met, shot }: Noting) =>
   return { note: isSpent(switched) ? `the next ${shot} spends them` : NEVER_MET };
 };
 
-/** The triggers the fight meets though it holds them otherwise (ABA-341, ABA-424). */
-const metIn = ({ castRate, isMelee }: ConditionalListProps): readonly Trigger[] => [
+/** The triggers the fight meets though it holds them otherwise (ABA-341, ABA-424, ABA-667). */
+const metIn = ({ castRate, kills = [] }: ConditionalListProps): readonly Trigger[] => [
   ...((castRate?.value ?? 0) > 0 ? (['onAbilityCast'] as const) : []),
-  ...(isMelee === true ? (['onMeleeKill'] as const) : []),
+  ...kills,
 ];
 
 /** The stats a module reads, on its row. */

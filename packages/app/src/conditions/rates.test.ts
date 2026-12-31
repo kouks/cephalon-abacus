@@ -45,9 +45,9 @@ it('is off for a battle group, whose own kills count (ABA-593)', () => {
 it('is there for a melee weapon’s on-melee-kill conditional, but not for a gun’s (ABA-608)', () => {
   const fury = switchesOf({ weaponId: 'okina-prime', moduleIds: ['berserker-fury'] });
   const onChange = vi.fn();
-  const melee = killRateOf({ switches: fury, scenario, isMelee: true, onChange });
+  const melee = killRateOf({ switches: fury, scenario, kills: ['onMeleeKill'], onChange });
   expect(melee.killRate?.label).toBe('Kills elsewhere');
-  expect(killRateOf({ switches: fury, scenario, isMelee: false, onChange })).toEqual({});
+  expect(killRateOf({ switches: fury, scenario, onChange })).toEqual({});
 });
 
 const onCast = switchesOf({ weaponId: 'felarx', moduleIds: ['fractalized-reset'] });

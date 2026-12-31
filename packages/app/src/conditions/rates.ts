@@ -1,3 +1,4 @@
+import type { Trigger } from '@abacus/data/schema/condition';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
 import { withScenario } from '@/combat/combat';
@@ -22,9 +23,6 @@ const KILLS: Rate = {
   meets: new Set(['onKill', 'onWeakPointKill']),
 };
 
-/** A melee weapon's kills are melee kills too (ABA-608). */
-const MELEE_KILLS: Rate = { ...KILLS, meets: new Set([...KILLS.meets, 'onMeleeKill']) };
-
 /** Ability casts: what the engine's `cast` event meets (ABA-341). */
 const CASTS: Rate = {
   field: 'castRate',
@@ -36,8 +34,8 @@ const CASTS: Rate = {
 type RateOptions = {
   readonly switches: readonly Switched[];
   readonly scenario: Scenario;
-  /** The weapon is melee, so the fight's kills are melee kills (ABA-608). */
-  readonly isMelee?: boolean;
+  /** What the fight's kills are besides kills: melee kills, heavy attack kills (`killTriggersOf`). */
+  readonly kills?: readonly Trigger[];
   readonly onChange: (scenario: Scenario) => void;
 };
 
@@ -63,7 +61,8 @@ const fieldOf = (rate: Rate, { switches, scenario, onChange }: RateOptions) => {
  * a battle group, whose fight the engine gives no others (ABA-593).
  */
 export const killRateOf = (options: RateOptions) => {
-  const field = fieldOf(options.isMelee === true ? MELEE_KILLS : KILLS, options);
+  const meets = new Set([...KILLS.meets, ...(options.kills ?? [])]);
+  const field = fieldOf({ ...KILLS, meets }, options);
   if (field === undefined || options.scenario.group === undefined) {
     return defined({ killRate: field });
   }

@@ -1,3 +1,4 @@
+import type { Trigger } from '@abacus/data/schema/condition';
 import type { Conditionals } from '@abacus/data/schema/conditionals';
 
 import { DamageText } from '@/damage/DamageText/DamageText';
@@ -22,8 +23,8 @@ export type ConditionalListProps = {
   readonly killRate?: NumberFieldProps;
   /** Ability casts, which earn on-cast stacks in a fight (`castRateOf`). Absent: none earn any. */
   readonly castRate?: NumberFieldProps;
-  /** The weapon is melee, so its kills are melee kills (ABA-424). Absent: it isn't. */
-  readonly isMelee?: boolean;
+  /** What the fight's kills are besides kills (`killTriggersOf`, ABA-424, ABA-667). Absent: nothing. */
+  readonly kills?: readonly Trigger[];
   /** A note for each module that counts a status on the target, which is set there (`statusNotesOf`). */
   readonly statusNotes?: readonly { readonly key: string; readonly text: string }[];
   /** Opens the target, where its statuses are set. */

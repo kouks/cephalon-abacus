@@ -1,3 +1,4 @@
+import type { Trigger } from '@abacus/data/schema/condition';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { Stacks } from '@/build/contributions';
@@ -79,8 +80,8 @@ export type Switching = {
   readonly armedAt: (stacks: Stacks) => Armed;
   /** How much of a kill elsewhere is on a weak point: as much as the shots aim at one. */
   readonly weakPoint: number;
-  /** The weapon is melee, so its kills are melee kills (ABA-608). */
-  readonly isMelee: boolean;
+  /** What its kills are besides kills: melee kills, heavy attack kills (`killTriggersOf`). */
+  readonly kills: readonly Trigger[];
   /** Seconds from one kill elsewhere to the next, at the scenario's kill rate. Absent: none. */
   readonly killEvery?: number;
   /** Seconds from one ability cast to the next, at the scenario's cast rate. Absent: none. */

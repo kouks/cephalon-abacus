@@ -1,13 +1,13 @@
 import { must } from '@abacus/data/assert';
 import { roleOf } from '@abacus/data/schema/enemy';
+import { killTriggersOf } from '@abacus/data/schema/neverMet';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
 import type { Loadout } from '@/build/loadout';
 import { refillsFor } from '@/build/refills';
 import { reloadCaster } from '@/build/reloadByCast';
 import type { Conditional } from '@/build/types';
-import type { Defence } from '@/resolve/defence';
-import { fullOf } from '@/resolve/defence';
+import { type Defence, fullOf } from '@/resolve/defence';
 import type { Roller } from '@/resolve/roller';
 import type { AimedPart } from '@/resolve/target';
 import { stateOf } from '@/timeline/enemyState';
@@ -57,8 +57,8 @@ const switchingOf = (scenario: Scenario, { loadout, arming, armed, castsToReload
   const { castRate = 0 } = scenario;
   // A group's own kills meet on-kill triggers in place of the kill rate (BIBLE §18).
   const killRate = scenario.group === undefined ? (scenario.killRate ?? 0) : 0;
-  const isMelee = loadout.weapon.melee !== undefined;
-  const fought = { isMelee, castsToReload };
+  const kills = killTriggersOf(loadout.weapon, arming.attack.flags);
+  const fought = { kills, castsToReload };
   const conditionals = metInFight(loadout.collected.conditionals, scenario, fought);
   const refills = refillsFor(loadout, arming.attack);
   if (refills.length === 0 && !isSwitching(conditionals, loadout, castRate)) return undefined;
@@ -67,7 +67,7 @@ const switchingOf = (scenario: Scenario, { loadout, arming, armed, castsToReload
     refills,
     armedAt: armedAtStacks(loadout, arming),
     weakPoint: weakPointOf(armed),
-    isMelee,
+    kills,
   };
   return {
     ...switching,

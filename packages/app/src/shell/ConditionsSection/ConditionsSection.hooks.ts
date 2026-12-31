@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 
 import { must } from '@abacus/data/assert';
+import { killTriggersOf } from '@abacus/data/schema/neverMet';
 import type { HitTrace } from '@abacus/engine';
 
 import { attackWordsOf } from '@/format/attackWords';
@@ -27,6 +28,7 @@ const contentsOf = (
   const { library, build: shown, scenario, onChange } = props;
   const { build } = shown;
   const weapon = must(library.weapons.get(build.weaponId), 'The build’s weapon is in the library');
+  const attack = weapon.attacks.find(({ id }) => id === build.attackId) ?? weapon.attacks[0];
   const write: Write = (next) => {
     onChange({ ...shown, build: { ...build, ...next } });
   };
@@ -39,7 +41,7 @@ const contentsOf = (
       write,
       onSetStatuses,
       weaponName: weapon.name,
-      isMelee: weapon.melee !== undefined,
+      kills: killTriggersOf(weapon, attack?.flags),
       shot: attackWordsOf(weapon).shot,
     }),
     chips: chipsOf(props, hit),

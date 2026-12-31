@@ -94,3 +94,37 @@ describe('on-melee-kill stacks (ABA-608)', () => {
     expect(heldAt(fightWith(gun))).toEqual(new Set([0]));
   });
 });
+
+/** +30% status duration for 1.2 s, on a heavy attack kill: Harmony's Harmonic Resonance, cut short. */
+const ON_HEAVY_KILL = mod('on-heavy-kill', [
+  add('status.duration', 0.3, {
+    condition: {
+      trigger: 'onHeavyAttackKill',
+      target: 'self',
+      stacks: { max: 1, perTrigger: 1, decay: 'all', duration: 1.2 },
+    },
+  }),
+]);
+
+const heldWith = (flags: readonly string[], state: 'on' | 'off') =>
+  heldAt(
+    simulateBuild({
+      attacks: [{ ...SWING, flags }],
+      modules: [ON_HEAVY_KILL],
+      scenario: { duration: 10, killRate: 0.25 },
+      weaponChange: { melee: MELEE },
+      build: { conditionals: { all: state, overrides: [] } },
+    }),
+  );
+
+describe('on-heavy-attack-kill stacks (ABA-667)', () => {
+  it('come from the kills of a fight of heavy attacks, and run out', () => {
+    expect(heldWith(['heavy'], 'off')).toEqual(new Set([0, 1]));
+    expect(heldWith(['heavy'], 'on')).toEqual(new Set([1, 0]));
+  });
+
+  it('stay as set with a light attack, whose kills are none', () => {
+    expect(heldWith([], 'off')).toEqual(new Set([0]));
+    expect(heldWith([], 'on')).toEqual(new Set([1]));
+  });
+});

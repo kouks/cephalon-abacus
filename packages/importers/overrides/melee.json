@@ -2,9 +2,21 @@
   "overrides": [
     {
       "weapon": "harmony",
-      "reason": "Its heavy attacks deal every tick left of Slash, Heat, Toxin, Electricity and Gas on the enemy at once, and end them (the wiki's Harmony page, ABA-660), which its hook does. The weapon data doesn't list it. Its Harmonic Resonance, +30% status duration on a heavy attack kill, isn't in it.",
+      "reason": "Its heavy attacks deal every tick left of Slash, Heat, Toxin, Electricity and Gas on the enemy at once, and end them (the wiki's Harmony page, ABA-660), which its hook does. Its heavy attack kills give Harmonic Resonance, +30% status duration for 30 s (ABA-667), added to the mods' as the page doesn't say otherwise. The weapon data lists neither.",
       "fields": {
-        "perkHooks": ["weapon.harmony.collapse"]
+        "perkHooks": ["weapon.harmony.collapse"],
+        "innatePassives": [
+          {
+            "bucket": "status.duration",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.3,
+            "condition": {
+              "trigger": "onHeavyAttackKill",
+              "target": "self",
+              "stacks": { "max": 1, "perTrigger": 1, "decay": "all", "duration": 30 }
+            }
+          }
+        ]
       }
     },
     {
